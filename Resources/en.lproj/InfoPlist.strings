@@ -1,0 +1,3 @@
+"NSCameraUsageDescription" = "Google Meet calls need the camera.";
+"NSMicrophoneUsageDescription" = "Google Meet calls need the microphone.";
+"NSCalendarsFullAccessUsageDescription" = "Shows upcoming meetings and reminds you before they start.";

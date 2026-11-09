@@ -1,0 +1,6 @@
+build/
+.DS_Store
+TERV.md
+*.iconset/
+dist/
+memory.md

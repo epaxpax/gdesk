@@ -1,0 +1,3 @@
+"NSCameraUsageDescription" = "A Google Meet hívásokhoz kell a kamera.";
+"NSMicrophoneUsageDescription" = "A Google Meet hívásokhoz kell a mikrofon.";
+"NSCalendarsFullAccessUsageDescription" = "A közelgő meetingek kijelzéséhez és a riasztáshoz kell a naptár.";
