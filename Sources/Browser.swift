@@ -18,7 +18,12 @@ enum Browser {
         return candidates.first { $0.lastPathComponent == "Safari.app" } ?? candidates.first
     }
 
+    static func isWeb(_ url: URL) -> Bool {
+        ["http", "https", "mailto"].contains(url.scheme?.lowercased() ?? "")
+    }
+
     static func openExternal(_ url: URL) {
+        guard isWeb(url) else { return }
         if isDefault, let browser = fallbackBrowser {
             NSWorkspace.shared.open([url], withApplicationAt: browser, configuration: NSWorkspace.OpenConfiguration())
         } else {

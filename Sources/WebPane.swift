@@ -227,7 +227,9 @@ final class WebPane: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessa
     }
 
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
-        guard let dict = message.body as? [String: Any] else { return }
+        let origin = message.frameInfo.securityOrigin
+        guard origin.protocol == "https", GoogleHosts.isTrusted(origin.host),
+              let dict = message.body as? [String: Any] else { return }
         guard message.name == "gdeskWatch" else {
             let title = dict["title"] as? String ?? ""
             let body = dict["body"] as? String ?? ""
@@ -535,16 +537,14 @@ final class WebPane: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessa
     func webView(_ webView: WKWebView, requestMediaCapturePermissionFor origin: WKSecurityOrigin,
                  initiatedByFrame frame: WKFrameInfo, type: WKMediaCaptureType,
                  decisionHandler: @escaping (WKPermissionDecision) -> Void) {
-        let host = origin.host.lowercased()
-        decisionHandler(host == "google.com" || host.hasSuffix(".google.com") ? .grant : .prompt)
+        decisionHandler(GoogleHosts.mediaHosts.contains(origin.host.lowercased()) ? .grant : .prompt)
     }
 
     @objc(_webView:requestDisplayCapturePermissionForOrigin:initiatedByFrame:withSystemAudio:decisionHandler:)
     func _webView(_ webView: WKWebView, requestDisplayCapturePermissionFor origin: WKSecurityOrigin,
                   initiatedByFrame frame: WKFrameInfo, withSystemAudio: Bool,
                   decisionHandler: @escaping (Int) -> Void) {
-        let host = origin.host.lowercased()
-        decisionHandler(host == "google.com" || host.hasSuffix(".google.com") ? 1 : 0)
+        decisionHandler(origin.host.lowercased() == "meet.google.com" ? 1 : 0)
     }
 
     // MARK: Dialogs

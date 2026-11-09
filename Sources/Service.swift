@@ -80,9 +80,17 @@ enum GoogleHosts {
               url.path == "/url",
               let comps = URLComponents(url: url, resolvingAgainstBaseURL: false),
               let target = comps.queryItems?.first(where: { $0.name == "q" || $0.name == "url" })?.value,
-              let targetURL = URL(string: target)
+              let targetURL = URL(string: target),
+              Browser.isWeb(targetURL)
         else { return url }
         return targetURL
+    }
+
+    static let mediaHosts: Set = ["meet.google.com", "chat.google.com", "mail.google.com"]
+
+    static func isTrusted(_ host: String) -> Bool {
+        let host = host.lowercased()
+        return host == "google.com" || host.hasSuffix(".google.com")
     }
 }
 
