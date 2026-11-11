@@ -7,7 +7,7 @@ final class ChatPopout: NSPanel, WKNavigationDelegate, WKUIDelegate {
     private var titleObservation: NSKeyValueObservation?
 
     init(conversationID: String, title: String, zoom: CGFloat) {
-        webView = WKWebView(frame: .zero, configuration: WebPane.makeConfiguration(for: .chat))
+        webView = DropWebView(frame: .zero, configuration: WebPane.makeConfiguration(for: .chat))
         let size = NSSize(width: 420, height: 620)
         let screen = NSScreen.main?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1440, height: 900)
         let origin = NSPoint(x: screen.maxX - size.width - 32, y: screen.maxY - size.height - 32)

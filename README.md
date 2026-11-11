@@ -40,7 +40,7 @@ Google API key, and no OAuth app is involved.
 
 ## Requirements
 
-- macOS 14.6 or later on Apple Silicon
+- macOS 26 or later on Apple Silicon
 - Xcode Command Line Tools (`xcode-select --install`). The full Xcode IDE isn't needed.
 - For meetings in the menu bar: add your Google account to the macOS **Calendar** app
   (System Settings → Internet Accounts → Google). GDesk reads events through EventKit.

@@ -29,6 +29,7 @@ final class WebPane: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessa
     private var popupCatchers = Set<PopupCatcher>()
     private(set) var isLoaded = false
     private(set) var loadedAt = Date.distantPast
+    var baselineMB: Int?
     private var didFinishFirstLoad = false
     private var crashes: [Date] = []
     private var downloads: [ObjectIdentifier: URL] = [:]
@@ -72,7 +73,7 @@ final class WebPane: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessa
         self.service = service
         let config = WebPane.makeConfiguration(for: service)
         configuration = config
-        webView = WKWebView(frame: .zero, configuration: config)
+        webView = DropWebView(frame: .zero, configuration: config)
         super.init()
         config.userContentController.addUserScript(
             WKUserScript(source: Self.notificationShim, injectionTime: .atDocumentStart, forMainFrameOnly: false))
@@ -101,6 +102,7 @@ final class WebPane: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessa
         view.allowsBackForwardNavigationGestures = true
         view.translatesAutoresizingMaskIntoConstraints = false
         view.isInspectable = true
+        (view as? DropWebView)?.dropsToComposer = service == .chat
         if service == .meet { Self.setPrivate(view, "windowOcclusionDetectionEnabled", false) }
         titleObservation = view.observe(\.title, options: [.new]) { [weak self] _, _ in
             guard let self else { return }
@@ -135,7 +137,7 @@ final class WebPane: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessa
         popupConfiguration.userContentController = configuration.userContentController
         popupConfiguration.preferences = configuration.preferences
         popupConfiguration.applicationNameForUserAgent = configuration.applicationNameForUserAgent
-        let view = WKWebView(frame: .zero, configuration: popupConfiguration)
+        let view = DropWebView(frame: .zero, configuration: popupConfiguration)
         replaceWebView(with: view)
         isAdopted = true
         isLoaded = true
@@ -153,15 +155,17 @@ final class WebPane: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessa
         Self.log.notice("load \(self.service.title, privacy: .public)")
         isLoaded = true
         loadedAt = Date()
+        baselineMB = nil
         webView.load(URLRequest(url: url))
     }
 
     func hibernate() {
         Self.log.notice("hibernate \(self.service.title, privacy: .public)")
         isLoaded = false
+        baselineMB = nil
         if isAdopted {
             isAdopted = false
-            replaceWebView(with: WKWebView(frame: .zero, configuration: configuration))
+            replaceWebView(with: DropWebView(frame: .zero, configuration: configuration))
             return
         }
         let kill = NSSelectorFromString("_killWebContentProcessAndResetState")
@@ -375,10 +379,8 @@ final class WebPane: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessa
         for key in ["screenCaptureEnabled", "mediaDevicesEnabled"] {
             setPrivate(prefs, key, true)
         }
-        if #available(macOS 14.0, *) {
-            prefs.inactiveSchedulingPolicy = service == .chat || service == .meet ? .none : .suspend
-        }
-        if service == .meet {
+        prefs.inactiveSchedulingPolicy = service == .chat || service == .meet ? .none : .suspend
+        if service == .meet || service == .chat {
             for key in ["hiddenPageDOMTimerThrottlingEnabled", "hiddenPageDOMTimerThrottlingAutoIncreases",
                         "pageVisibilityBasedProcessSuppressionEnabled"] {
                 setPrivate(prefs, key, false)
@@ -401,6 +403,7 @@ final class WebPane: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessa
     func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction,
                  decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
         if navigationAction.shouldPerformDownload { return decisionHandler(.download) }
+        if navigationAction.request.url?.isFileURL == true { return decisionHandler(.cancel) }
         guard let url = navigationAction.request.url,
               navigationAction.targetFrame?.isMainFrame ?? true,
               navigationAction.navigationType == .linkActivated
@@ -456,7 +459,12 @@ final class WebPane: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessa
     func downloadDidFinish(_ download: WKDownload) {
         guard let file = downloads.removeValue(forKey: ObjectIdentifier(download)) else { return }
         DistributedNotificationCenter.default().post(name: .init("com.apple.DownloadFileFinished"), object: file.path)
-        Notifier.shared.downloaded(file)
+        Self.log.notice("download done \(file.lastPathComponent, privacy: .public) from \(download.originalRequest?.url?.path ?? "-", privacy: .public)")
+        if service == .chat {
+            FilePreview.shared.show(file)
+        } else {
+            Notifier.shared.downloaded(file)
+        }
     }
 
     func download(_ download: WKDownload, didFailWithError error: Error, resumeData: Data?) {

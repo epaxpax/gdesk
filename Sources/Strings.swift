@@ -97,12 +97,14 @@ enum L {
     static var inCall: String { t("In a call", "Hívásban") }
     static var now: String { t("Now", "Most") }
     static var min: String { t("min", "p") }
+    static var meeting: String { t("Meeting", "Meeting") }
+    static var hour: String { t("h", "ó") }
+    static var hideMeetingTitles: String { t("Hide Meeting Titles in Menu Bar", "Meeting-címek elrejtése a menüsorban") }
     static var untitled: String { t("(no title)", "(nincs cím)") }
 
     static func unread(_ count: Int) -> String { t("\(count) unread", "\(count) olvasatlan") }
     static func noUnread() -> String { t("no unread", "nincs olvasatlan") }
 
-    static var meeting: String { t("Meeting", "Meeting") }
     static func startsAt(_ time: String) -> String { t("Starts at \(time)", "\(time)-kor kezdődik") }
     static func startedAt(_ time: String) -> String { t("Started at \(time)", "Most kezdődött (\(time))") }
     static func startsIn(_ minutes: Int) -> String {

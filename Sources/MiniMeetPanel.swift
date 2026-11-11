@@ -14,6 +14,8 @@ final class MiniMeetPanel: NSWindow {
     private var cropBottom: NSLayoutConstraint!
     private var detachButton: NSButton!
     private(set) var isDetached = false
+    private var miniFrame: NSRect?
+    private static let detachSize = NSSize(width: 640, height: 420)
 
     init() {
         let size = NSSize(width: 360, height: 220)
@@ -28,7 +30,7 @@ final class MiniMeetPanel: NSWindow {
         level = .floating
         isExcludedFromWindowsMenu = true
         isMovableByWindowBackground = true
-        collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
+        collectionBehavior = [.managed, .fullScreenAuxiliary]
         minSize = NSSize(width: 240, height: 150)
         isReleasedWhenClosed = false
         setFrameAutosaveName("MiniMeet")
@@ -68,6 +70,19 @@ final class MiniMeetPanel: NSWindow {
             host.bottomAnchor.constraint(equalTo: root.bottomAnchor),
         ])
         update(micMuted: nil, cameraOff: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(liveResizeStarted),
+                                               name: NSWindow.willStartLiveResizeNotification, object: self)
+        NotificationCenter.default.addObserver(self, selector: #selector(liveResizeEnded),
+                                               name: NSWindow.didEndLiveResizeNotification, object: self)
+    }
+
+    @objc private func liveResizeStarted() {
+        if !isDetached { miniFrame = frame }
+    }
+
+    @objc private func liveResizeEnded() {
+        guard !isDetached, frame.width > Self.detachSize.width || frame.height > Self.detachSize.height else { return }
+        setDetached(true, keepFrame: true)
     }
 
     private var shownState: (mic: Bool, cam: Bool)?
@@ -83,6 +98,40 @@ final class MiniMeetPanel: NSWindow {
         cameraButton.image = NSImage(systemSymbolName: cam ? "video.slash.fill" : "video.fill", accessibilityDescription: L.toggleCamera)?
             .withSymbolConfiguration(.init(pointSize: 14, weight: .semibold))
         cameraButton.contentTintColor = cam ? .systemRed : .labelColor
+        miniwindowImage = Self.dockImage(micMuted: mic, cameraOff: cam)
+    }
+
+    private static func dockImage(micMuted: Bool, cameraOff: Bool) -> NSImage {
+        NSImage(size: NSSize(width: 256, height: 256), flipped: false) { rect in
+            let card = rect.insetBy(dx: 16, dy: 16)
+            let path = NSBezierPath(roundedRect: card, xRadius: 52, yRadius: 52)
+            NSGradient(colors: [NSColor(srgbRed: 0.13, green: 0.16, blue: 0.24, alpha: 1),
+                                NSColor(srgbRed: 0.05, green: 0.06, blue: 0.1, alpha: 1)])!.draw(in: path, angle: -90)
+            let badges: [(String, Bool)] = [(micMuted ? "mic.slash.fill" : "mic.fill", micMuted),
+                                            (cameraOff ? "video.slash.fill" : "video.fill", cameraOff)]
+            let d: CGFloat = 92, gap: CGFloat = 20
+            var x = card.midX - d - gap / 2
+            for (name, off) in badges {
+                let circle = NSRect(x: x, y: card.midY - d / 2 + 16, width: d, height: d)
+                (off ? NSColor.systemRed : NSColor.white.withAlphaComponent(0.18)).setFill()
+                NSBezierPath(ovalIn: circle).fill()
+                let config = NSImage.SymbolConfiguration(pointSize: 40, weight: .semibold).applying(.init(paletteColors: [.white]))
+                if let glyph = NSImage(systemSymbolName: name, accessibilityDescription: nil)?.withSymbolConfiguration(config) {
+                    let s = glyph.size
+                    glyph.draw(in: NSRect(x: circle.midX - s.width / 2, y: circle.midY - s.height / 2, width: s.width, height: s.height))
+                }
+                x += d + gap
+            }
+            let pill = NSRect(x: card.midX - 70, y: card.minY + 24, width: 140, height: 40)
+            NSColor.systemRed.setFill()
+            NSBezierPath(roundedRect: pill, xRadius: 20, yRadius: 20).fill()
+            let config = NSImage.SymbolConfiguration(pointSize: 22, weight: .bold).applying(.init(paletteColors: [.white]))
+            if let glyph = NSImage(systemSymbolName: "phone.down.fill", accessibilityDescription: nil)?.withSymbolConfiguration(config) {
+                let s = glyph.size
+                glyph.draw(in: NSRect(x: pill.midX - s.width / 2, y: pill.midY - s.height / 2, width: s.width, height: s.height))
+            }
+            return true
+        }
     }
 
     @objc private func micClicked() { onMic?() }
@@ -108,6 +157,9 @@ final class MiniMeetPanel: NSWindow {
             webView.trailingAnchor.constraint(equalTo: host.trailingAnchor),
             cropTop, cropBottom,
         ])
+        if !isDetached, frame.width > Self.detachSize.width || frame.height > Self.detachSize.height {
+            setFrame(NSRect(x: frame.maxX - 360, y: frame.minY, width: 360, height: 220), display: false)
+        }
         orderFrontRegardless()
     }
 
@@ -124,19 +176,23 @@ final class MiniMeetPanel: NSWindow {
 
     @objc private func detachClicked() { setDetached(!isDetached) }
 
-    func setDetached(_ on: Bool) {
+    func setDetached(_ on: Bool, keepFrame: Bool = false) {
         guard on != isDetached else { return }
         if styleMask.contains(.fullScreen) { toggleFullScreen(nil) }
-        saveFrame(usingName: frameAutosaveName)
+        if !keepFrame { saveFrame(usingName: frameAutosaveName) }
         isDetached = on
         isExcludedFromWindowsMenu = !on
         level = on ? .normal : .floating
         if !on && isMiniaturized { deminiaturize(nil) }
-        collectionBehavior = on ? [.fullScreenPrimary, .managed] : [.canJoinAllSpaces, .fullScreenAuxiliary]
+        collectionBehavior = on ? [.fullScreenPrimary, .managed] : [.managed, .fullScreenAuxiliary]
         minSize = on ? NSSize(width: 480, height: 320) : NSSize(width: 240, height: 150)
         let name = on ? "MeetWindow" : "MiniMeet"
         setFrameAutosaveName(name)
-        if !setFrameUsingName(name), on, let screen = (screen ?? NSScreen.main)?.visibleFrame {
+        if keepFrame {
+            saveFrame(usingName: name)
+        } else if !on, let miniFrame {
+            setFrame(miniFrame, display: true)
+        } else if !setFrameUsingName(name), on, let screen = (screen ?? NSScreen.main)?.visibleFrame {
             setFrame(NSRect(x: screen.midX - 480, y: screen.midY - 300, width: 960, height: 600), display: true)
         }
         detachButton.image = NSImage(systemSymbolName: on ? "pip.enter" : "macwindow", accessibilityDescription: nil)?
@@ -154,7 +210,9 @@ private final class DragStrip: NSView {
     override var mouseDownCanMoveWindow: Bool { true }
 
     override func mouseDown(with event: NSEvent) {
-        if event.clickCount == 2 {
+        if event.clickCount == 2, let panel = window as? MiniMeetPanel, !panel.isDetached {
+            panel.setDetached(true)
+        } else if event.clickCount == 2 {
             window?.zoom(nil)
         } else {
             window?.performDrag(with: event)

@@ -62,7 +62,7 @@ final class QuickSwitcher: NSPanel, NSTableViewDataSource, NSTableViewDelegate, 
             scroll.trailingAnchor.constraint(equalTo: stack.trailingAnchor, constant: -8),
             scroll.bottomAnchor.constraint(equalTo: stack.bottomAnchor, constant: -8),
         ])
-        let glass = Glass.wrap(stack, cornerRadius: 18, fallback: .hudWindow)
+        let glass = Glass.wrap(stack, cornerRadius: 18)
         let root = NSView()
         root.addSubview(glass)
         glass.pinEdges(to: root)

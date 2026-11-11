@@ -52,7 +52,7 @@
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.productivity</string>
 	<key>LSMinimumSystemVersion</key>
-	<string>14.6</string>
+	<string>26.0</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>Shows upcoming meetings and reminds you before they start.</string>
 	<key>NSCameraUsageDescription</key>

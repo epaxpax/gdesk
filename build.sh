@@ -9,8 +9,8 @@ rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 
 swiftc -O \
-  -target arm64-apple-macosx14.6 \
-  -framework AppKit -framework WebKit -framework EventKit -framework UserNotifications \
+  -target arm64-apple-macosx26.0 \
+  -framework AppKit -framework WebKit -framework EventKit -framework UserNotifications -framework Quartz \
   Sources/*.swift \
   -o "$APP/Contents/MacOS/GDesk"
 

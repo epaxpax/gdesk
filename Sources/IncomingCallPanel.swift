@@ -55,7 +55,7 @@ final class IncomingCallPanel: NSPanel {
             decline.centerYAnchor.constraint(equalTo: content.centerYAnchor),
         ])
         name.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
-        let glass = Glass.wrap(content, cornerRadius: 22, fallback: .hudWindow)
+        let glass = Glass.wrap(content, cornerRadius: 22)
         let root = NSView()
         root.addSubview(glass)
         glass.pinEdges(to: root)

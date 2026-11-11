@@ -28,6 +28,7 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
 
     private(set) var inCall = false
     private var meetCall = false
+    private let systemMic = SystemMic()
     private var chatCall = false
     private var chatCallFrames = Set<String>()
     private var lastTransfer = Date.distantPast
@@ -37,8 +38,9 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
     private var memoryPressure: DispatchSourceMemoryPressure?
     private var hiddenSince: [Service: Date] = [:]
     private static let hibernatable: Set<Service> = [.calendar, .mail, .meet, .drive]
-    private static let chatRecycleMB = 800
-    private static let chatRecycleAfter: TimeInterval = 1800
+    private static let recycleGrowthMB = 600
+    private static let recycleAfter: TimeInterval = 1800
+    private var inactiveSince: Date?
     let mailFeed = MailFeed()
     private static let hibernateAfter: TimeInterval = 600
     private static let leaveButton = "[jsname=\"CQylAd\"]"
@@ -84,6 +86,8 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
             self.onUnreadChange?(.mail, count)
         }
         mailFeed.start()
+        systemMic.onChange = { [weak self] muted in self?.syncMeetMic(muted: muted) }
+        systemMic.start()
         hibernateTimer = Timer.repeating(60) { [weak self] in
             self?.hibernateIdle()
             self?.checkChatHealth()
@@ -94,6 +98,12 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
         memoryPressure = pressure
         NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(didWake),
                                                           name: NSWorkspace.didWakeNotification, object: nil)
+        NotificationCenter.default.addObserver(forName: NSApplication.didResignActiveNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.inactiveSince = Date() }
+        }
+        NotificationCenter.default.addObserver(forName: NSApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.inactiveSince = nil }
+        }
         for name in [NSWindow.willCloseNotification, NSWindow.willMiniaturizeNotification] {
             NotificationCenter.default.addObserver(self, selector: #selector(mainWindowWillGoAway), name: name, object: window)
         }
@@ -116,21 +126,33 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
             WebPane.log.notice("mailfeed down, waking Levelek")
             mail.loadHome()
         }
+        for pane in panes.values where pane.isLoaded && pane.baselineMB == nil {
+            if now.timeIntervalSince(pane.loadedAt) > 180 { pane.baselineMB = pane.processFootprintMB }
+        }
+        if let since = inactiveSince, now.timeIntervalSince(since) > Self.recycleAfter,
+           current != .meet, let pane = panes[current], pane.isLoaded {
+            recycleIfBloated(current, pane)
+        }
         for (service, pane) in panes where service != current && pane.isLoaded {
             guard let since = hiddenSince[service] else { hiddenSince[service] = now; continue }
             let idle = now.timeIntervalSince(since)
             if Self.hibernatable.contains(service) {
                 let limit = service == .meet ? 60 : Self.hibernateAfter
                 if idle > limit { hibernateIfIdle(service, pane) }
-            } else if service == .chat, !inCall, idle > Self.chatRecycleAfter,
-                      let mb = pane.processFootprintMB, mb > Self.chatRecycleMB {
-                pane.hasUnsavedWork { [weak self] busy in
-                    guard !busy, let self, !self.inCall else { return }
-                    WebPane.log.notice("recycle Chat \(mb)MB")
-                    self.hiddenSince[service] = Date()
-                    pane.loadHome()
-                }
+            } else if idle > Self.recycleAfter {
+                recycleIfBloated(service, pane)
             }
+        }
+    }
+
+    private func recycleIfBloated(_ service: Service, _ pane: WebPane) {
+        guard !inCall, let base = pane.baselineMB, let mb = pane.processFootprintMB,
+              mb > base + Self.recycleGrowthMB else { return }
+        pane.hasUnsavedWork { [weak self] busy in
+            guard !busy, let self, !self.inCall else { return }
+            WebPane.log.notice("recycle \(service.title, privacy: .public) \(mb)MB base \(base)MB")
+            if service != self.current { self.hiddenSince[service] = Date() }
+            pane.loadHome()
         }
     }
 
@@ -187,7 +209,9 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
         else { meetCall = false; return setInCall(anyCall) }
         pane.webView.evaluateJavaScript(Self.inCallJS) { [weak self] result, _ in
             guard let self else { return }
+            let joined = (result as? Bool) == true && !self.meetCall
             self.meetCall = (result as? Bool) == true
+            if joined && self.systemMic.isMuted { self.syncMeetMic(muted: true) }
             self.setInCall(self.anyCall)
             self.refreshMiniControls()
         }
@@ -259,6 +283,19 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
         webView.isHidden = current != .meet
     }
 
+    private func syncMeetMic(muted: Bool) {
+        guard meetCall else { return }
+        WebPane.log.notice("system mic \(muted ? "muted" : "unmuted", privacy: .public), syncing Meet")
+        let js = """
+        (() => { const b = [...document.querySelectorAll('[data-is-muted]')].find(e =>
+            /microphone|mikrofon/i.test(e.getAttribute('aria-label') || ''));
+          if (!b || (b.getAttribute('data-is-muted') === 'true') === \(muted)) return; b.click(); })()
+        """
+        panes[.meet]?.webView.evaluateJavaScript(js) { [weak self] _, _ in
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { self?.refreshMiniControls() }
+        }
+    }
+
     func toggleMeetControl(_ kind: String) {
         let js = """
         (() => { const b = [...document.querySelectorAll('[data-is-muted]')].find(e =>
@@ -297,7 +334,7 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
         sidebarView.addSubview(stack)
         NSLayoutConstraint.activate([
             stack.topAnchor.constraint(equalTo: sidebarView.safeAreaLayoutGuide.topAnchor, constant: 8),
-            stack.centerXAnchor.constraint(equalTo: sidebarView.centerXAnchor, constant: Glass.isAvailable ? 4 : 0),
+            stack.centerXAnchor.constraint(equalTo: sidebarView.centerXAnchor, constant: 4),
         ])
         let sidebarController = NSViewController()
         sidebarController.view = sidebarView
@@ -318,7 +355,7 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
         contentController.view = contentView
 
         let sidebarItem = NSSplitViewItem(sidebarWithViewController: sidebarController)
-        sidebarItem.minimumThickness = Glass.isAvailable ? 88 : 84
+        sidebarItem.minimumThickness = 88
         sidebarItem.maximumThickness = sidebarItem.minimumThickness
         sidebarItem.canCollapse = false
         let contentItem = NSSplitViewItem(viewController: contentController)

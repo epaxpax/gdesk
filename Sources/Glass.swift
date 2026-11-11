@@ -13,33 +13,13 @@ extension NSView {
 }
 
 enum Glass {
-    static var isAvailable: Bool {
-        if #available(macOS 26.0, *) { return true }
-        return false
-    }
-
-    static func wrap(_ content: NSView, cornerRadius: CGFloat,
-                     fallback material: NSVisualEffectView.Material = .hudWindow) -> NSView {
-        let host: NSView
-        if #available(macOS 26.0, *) {
-            let glass = NSGlassEffectView()
-            glass.cornerRadius = cornerRadius
-            glass.contentView = content
-            host = glass
-        } else {
-            let effect = NSVisualEffectView()
-            effect.material = material
-            effect.blendingMode = .withinWindow
-            effect.state = .active
-            effect.wantsLayer = true
-            effect.layer?.cornerRadius = cornerRadius
-            effect.layer?.masksToBounds = true
-            effect.addSubview(content)
-            host = effect
-        }
-        host.translatesAutoresizingMaskIntoConstraints = false
-        content.pinEdges(to: host)
-        return host
+    static func wrap(_ content: NSView, cornerRadius: CGFloat) -> NSView {
+        let glass = NSGlassEffectView()
+        glass.cornerRadius = cornerRadius
+        glass.contentView = content
+        glass.translatesAutoresizingMaskIntoConstraints = false
+        content.pinEdges(to: glass)
+        return glass
     }
 
     static func iconButton(_ symbol: String, tooltip: String, target: AnyObject, action: Selector) -> NSButton {

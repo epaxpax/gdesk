@@ -54,30 +54,54 @@ final class StatusBarController: NSObject, NSMenuDelegate {
             button.image = Self.trayImage(chat: chat, status: chatStatus, dark: dark)
         }
 
+        let current = calendar.meetings.first { $0.isNow }
+        let left = current.map { " · " + Self.duration($0.end.timeIntervalSinceNow) } ?? ""
         if inCall {
-            guard lastTitleKey != Self.callTitleKey else { return }
-            lastTitleKey = Self.callTitleKey
+            let key = Self.callTitleKey + left
+            guard lastTitleKey != key else { return }
+            lastTitleKey = key
             let title = NSMutableAttributedString(string: " ●", attributes: [
                 .foregroundColor: NSColor.systemRed, .font: NSFont.systemFont(ofSize: 12),
             ])
-            title.append(NSAttributedString(string: " " + L.inCall, attributes: [.font: NSFont.menuBarFont(ofSize: 0)]))
+            title.append(NSAttributedString(string: " " + L.inCall + left, attributes: [.font: NSFont.menuBarFont(ofSize: 0)]))
             button.attributedTitle = title
             return
         }
 
         var text = ""
-        if let next = calendar.nextMeeting {
-            let minutes = Int(ceil(next.start.timeIntervalSinceNow / 60))
-            if next.isNow {
-                text = " \(L.now): " + Self.short(next.title)
-            } else if minutes <= 15 {
-                text = " \(minutes) \(L.min) · " + Self.short(next.title)
+        var color: NSColor?
+        if let current {
+            text = " " + name(current) + left
+        } else if let next = calendar.nextMeeting {
+            let seconds = next.start.timeIntervalSinceNow
+            if seconds <= Self.countdownWindow {
+                text = " " + name(next) + " · " + Self.duration(seconds)
+                color = seconds <= 60 ? .systemRed : seconds <= 300 ? .systemOrange : nil
             }
         }
-        let title = warning == nil ? text : " ⚠︎" + text
-        guard title != lastTitleKey else { return }
-        lastTitleKey = title
-        button.title = title
+        if warning != nil { text = " ⚠︎" + text }
+        let key = text + (color.map { "|\($0)" } ?? "")
+        guard key != lastTitleKey else { return }
+        lastTitleKey = key
+        var attributes: [NSAttributedString.Key: Any] = [.font: NSFont.menuBarFont(ofSize: 0)]
+        if let color { attributes[.foregroundColor] = color }
+        button.attributedTitle = NSAttributedString(string: text, attributes: attributes)
+    }
+
+    private static let countdownWindow: TimeInterval = 30 * 60
+
+    static var hideMeetingTitles: Bool {
+        get { UserDefaults.standard.bool(forKey: "hideMeetingTitles") }
+        set { UserDefaults.standard.set(newValue, forKey: "hideMeetingTitles") }
+    }
+
+    private func name(_ meeting: Meeting) -> String {
+        Self.hideMeetingTitles ? L.meeting : Self.short(meeting.title)
+    }
+
+    private static func duration(_ seconds: TimeInterval) -> String {
+        let minutes = max(1, Int(ceil(seconds / 60)))
+        return minutes < 60 ? "\(minutes) \(L.min)" : "\(minutes / 60) \(L.hour) \(minutes % 60) \(L.min)"
     }
 
     private static func isDark(_ view: NSView) -> Bool {
@@ -173,6 +197,12 @@ final class StatusBarController: NSObject, NSMenuDelegate {
         }
         reminder.state = CalendarService.fullScreenReminder ? .on : .off
         menu.addItem(reminder)
+        let hide = action(L.hideMeetingTitles, symbol: "eye.slash") { [weak self] in
+            Self.hideMeetingTitles.toggle()
+            self?.refresh()
+        }
+        hide.state = Self.hideMeetingTitles ? .on : .off
+        menu.addItem(hide)
         let mute = action(L.muteDuringCalls, symbol: "bell.slash") { Notifier.muteDuringCalls.toggle() }
         mute.state = Notifier.muteDuringCalls ? .on : .off
         menu.addItem(mute)

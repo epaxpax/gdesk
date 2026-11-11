@@ -110,6 +110,7 @@ enum Watchers {
     })();
     """
 
+
     static let callHook = """
     (() => {
       if (window.__gdeskCallHook) return;

@@ -79,7 +79,7 @@ final class ReminderWindow: NSWindow {
         stack.spacing = 20
         stack.setCustomSpacing(44, after: subtitle)
         stack.edgeInsets = NSEdgeInsets(top: 48, left: 64, bottom: 44, right: 64)
-        let card = Glass.wrap(stack, cornerRadius: 36, fallback: .popover)
+        let card = Glass.wrap(stack, cornerRadius: 36)
         blur.addSubview(card)
         NSLayoutConstraint.activate([
             card.centerXAnchor.constraint(equalTo: blur.centerXAnchor),
