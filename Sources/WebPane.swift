@@ -452,14 +452,14 @@ final class WebPane: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessa
             destination = folder.appendingPathComponent(ext.isEmpty ? "\(base) \(index)" : "\(base) \(index).\(ext)")
         }
         downloads[ObjectIdentifier(download)] = destination
-        Self.log.notice("download start \(destination.lastPathComponent, privacy: .public)")
+        Self.log.notice("download start \(destination.lastPathComponent, privacy: .private)")
         completionHandler(destination)
     }
 
     func downloadDidFinish(_ download: WKDownload) {
         guard let file = downloads.removeValue(forKey: ObjectIdentifier(download)) else { return }
         DistributedNotificationCenter.default().post(name: .init("com.apple.DownloadFileFinished"), object: file.path)
-        Self.log.notice("download done \(file.lastPathComponent, privacy: .public) from \(download.originalRequest?.url?.path ?? "-", privacy: .public)")
+        Self.log.notice("download done \(file.lastPathComponent, privacy: .private) from \(download.originalRequest?.url?.path ?? "-", privacy: .public)")
         if service == .chat {
             FilePreview.shared.show(file)
         } else {
@@ -469,7 +469,7 @@ final class WebPane: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessa
 
     func download(_ download: WKDownload, didFailWithError error: Error, resumeData: Data?) {
         let file = downloads.removeValue(forKey: ObjectIdentifier(download))
-        Self.log.notice("download failed \(file?.lastPathComponent ?? "-", privacy: .public): \(error.localizedDescription, privacy: .public)")
+        Self.log.notice("download failed \(file?.lastPathComponent ?? "-", privacy: .private): \(error.localizedDescription, privacy: .public)")
         Notifier.shared.downloadFailed(file?.lastPathComponent ?? "")
     }
 
@@ -477,7 +477,7 @@ final class WebPane: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessa
 
     func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
                  for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
-        Self.log.notice("popup \(self.service.title, privacy: .public) url=\(navigationAction.request.url?.absoluteString ?? "-", privacy: .public) w=\(windowFeatures.width?.intValue ?? -1) h=\(windowFeatures.height?.intValue ?? -1)")
+        Self.log.notice("popup \(self.service.title, privacy: .public) url=\((navigationAction.request.url?.host ?? "-") + (navigationAction.request.url?.path ?? ""), privacy: .public) w=\(windowFeatures.width?.intValue ?? -1) h=\(windowFeatures.height?.intValue ?? -1)")
         if service == .chat, let url = navigationAction.request.url,
            url.host == "meet.google.com", url.path.hasPrefix("/~transfer") {
             return router?.pane(self, adoptCallPopup: configuration)
@@ -502,7 +502,7 @@ final class WebPane: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessa
 
     var isOnSignInPage: Bool {
         guard let url = webView.url else { return true }
-        return GoogleHosts.staysInPane(url)
+        return GoogleHosts.isSignIn(url)
     }
 
     private var wasOnSignInPage = false

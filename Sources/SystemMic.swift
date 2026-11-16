@@ -1,4 +1,5 @@
 import CoreAudio
+import Foundation
 
 @MainActor
 final class SystemMic {
@@ -38,22 +39,27 @@ final class SystemMic {
         update()
     }
 
+    private var pending: DispatchWorkItem?
+
     private func update() {
+        pending?.cancel()
+        let work = DispatchWorkItem { [weak self] in self?.apply() }
+        pending = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3, execute: work)
+    }
+
+    private func apply() {
         var mute = UInt32(0)
         var size = UInt32(MemoryLayout<UInt32>.size)
         var address = Self.address(kAudioDevicePropertyMute, kAudioDevicePropertyScopeInput)
-        let hasMute = AudioObjectGetPropertyData(device, &address, 0, nil, &size, &mute) == noErr
-        var volume = Float32(1)
-        size = UInt32(MemoryLayout<Float32>.size)
-        address = Self.address(kAudioDevicePropertyVolumeScalar, kAudioDevicePropertyScopeInput)
-        let hasVolume = AudioObjectGetPropertyData(device, &address, 0, nil, &size, &volume) == noErr
-        let muted = (hasMute && mute != 0) || (hasVolume && volume < 0.001)
+        guard AudioObjectGetPropertyData(device, &address, 0, nil, &size, &mute) == noErr else { return }
+        let muted = mute != 0
         guard muted != isMuted else { return }
         isMuted = muted
         onChange?(muted)
     }
 
-    private static let watched = [kAudioDevicePropertyMute, kAudioDevicePropertyVolumeScalar]
+    private static let watched = [kAudioDevicePropertyMute]
 
     private static func address(_ selector: AudioObjectPropertySelector, _ scope: AudioObjectPropertyScope) -> AudioObjectPropertyAddress {
         AudioObjectPropertyAddress(mSelector: selector, mScope: scope, mElement: kAudioObjectPropertyElementMain)

@@ -69,6 +69,11 @@ enum GoogleHosts {
         return inPaneHosts.contains(host)
     }
 
+    static func isSignIn(_ url: URL) -> Bool {
+        guard let host = url.host?.lowercased() else { return false }
+        return host == "accounts.google.com" || host == "accounts.youtube.com"
+    }
+
     static func isInternal(_ url: URL) -> Bool {
         guard let host = url.host?.lowercased() else { return true }
         return suffixes.contains { host == $0 || host.hasSuffix("." + $0) }

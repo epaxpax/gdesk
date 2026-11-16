@@ -42,6 +42,7 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
     private static let recycleAfter: TimeInterval = 1800
     private var inactiveSince: Date?
     let mailFeed = MailFeed()
+    private var feedUnread = 0
     private static let hibernateAfter: TimeInterval = 600
     private static let leaveButton = "[jsname=\"CQylAd\"]"
     private lazy var miniPanel: MiniMeetPanel = {
@@ -82,8 +83,8 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
         mailFeed.onUpdate = { [weak self] count, fresh in
             guard let self else { return }
             for entry in fresh.prefix(3) { self.onMessage?(.mail, entry.author, entry.title, entry.link, nil, true) }
-            self.buttons[.mail]?.badge = count
-            self.onUnreadChange?(.mail, count)
+            self.feedUnread = count
+            self.updateMailBadge()
         }
         mailFeed.start()
         systemMic.onChange = { [weak self] muted in self?.syncMeetMic(muted: muted) }
@@ -176,6 +177,7 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
     private func checkChatHealth() {
         guard let chat = panes[.chat], chat.isLoaded else { return setChatWarning(nil) }
         if chat.isOnSignInPage { return setChatWarning(L.chatSignedOut) }
+        if chatWarning == L.chatSignedOut { setChatWarning(nil) }
         guard Date().timeIntervalSince(chat.loadedAt) > 90 else { return }
         var answered = false
         chat.webView.evaluateJavaScript(Self.chatHealthJS) { [weak self] result, _ in
@@ -790,9 +792,23 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
         }
     }
 
+    private func updateMailBadge() {
+        var count = feedUnread
+        if let mail = panes[.mail], mail.isLoaded, let title = mail.webView.title,
+           title.hasPrefix("Inbox") || title.hasPrefix("Beérkező") {
+            count = mail.unreadCount
+        }
+        guard buttons[.mail]?.badge != count else { return }
+        buttons[.mail]?.badge = count
+        onUnreadChange?(.mail, count)
+    }
+
     func paneTitleChanged(_ pane: WebPane) {
         WebPane.log.notice("title \(pane.service.title, privacy: .public): \(pane.webView.title ?? "-", privacy: .private)")
-        if pane.service == .mail && mailFeed.isHealthy { return mailFeed.refreshThrottled() }
+        if pane.service == .mail && mailFeed.isHealthy {
+            updateMailBadge()
+            return mailFeed.refreshThrottled()
+        }
         let count = pane.unreadCount
         buttons[pane.service]?.badge = count
         onUnreadChange?(pane.service, count)
