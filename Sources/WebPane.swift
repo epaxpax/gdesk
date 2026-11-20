@@ -7,7 +7,7 @@ protocol WebPaneRouter: AnyObject {
     func paneTitleChanged(_ pane: WebPane)
     func paneDidSignIn(_ pane: WebPane)
     func paneDidFinishFirstLoad(_ pane: WebPane)
-    func pane(_ pane: WebPane, notifyTitle title: String, body: String, target: String?, icon: URL?, quiet: Bool)
+    func pane(_ pane: WebPane, notifyTitle title: String, body: String, target: String?, icon: URL?)
     func pane(_ pane: WebPane, statusChanged label: String)
     func pane(_ pane: WebPane, unreadConversations: [(id: String, name: String)])
     func pane(_ pane: WebPane, callActive: Bool, frame: String)
@@ -15,6 +15,7 @@ protocol WebPaneRouter: AnyObject {
     func pane(_ pane: WebPane, adoptCallPopup configuration: WKWebViewConfiguration) -> WKWebView?
     func paneDidReplaceWebView(_ pane: WebPane)
     func paneMicrophoneChanged(_ pane: WebPane)
+    func paneMeetPrejoin(_ pane: WebPane)
 }
 
 final class WebPane: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler, WKDownloadDelegate {
@@ -82,6 +83,10 @@ final class WebPane: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessa
         if service == .meet {
             config.userContentController.addUserScript(
                 WKUserScript(source: Watchers.rtcHook, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+            config.userContentController.addUserScript(
+                WKUserScript(source: Watchers.frameHello, injectionTime: .atDocumentEnd, forMainFrameOnly: false))
+            config.userContentController.addUserScript(
+                WKUserScript(source: Watchers.prejoin, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
         }
         if service == .chat {
             config.userContentController.addUserScript(
@@ -102,7 +107,7 @@ final class WebPane: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessa
         view.allowsBackForwardNavigationGestures = true
         view.translatesAutoresizingMaskIntoConstraints = false
         view.isInspectable = true
-        (view as? DropWebView)?.dropsToComposer = service == .chat
+        (view as? DropWebView)?.dropsToComposer = service == .chat || service == .meet
         if service == .meet { Self.setPrivate(view, "windowOcclusionDetectionEnabled", false) }
         titleObservation = view.observe(\.title, options: [.new]) { [weak self] _, _ in
             guard let self else { return }
@@ -241,8 +246,7 @@ final class WebPane: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessa
             Self.log.notice("web-notification \(self.service.title, privacy: .public): \(title, privacy: .private) target=\(target, privacy: .public)")
             guard service == .chat, !title.isEmpty || !body.isEmpty else { return }
             let icon = (dict["icon"] as? String).flatMap(URL.init(string:))
-            let quiet = dict["quiet"] as? Bool ?? false
-            router?.pane(self, notifyTitle: title, body: body, target: target.isEmpty ? nil : target, icon: icon, quiet: quiet)
+            router?.pane(self, notifyTitle: title, body: body, target: target.isEmpty ? nil : target, icon: icon)
             return
         }
         switch dict["type"] as? String {
@@ -267,6 +271,11 @@ final class WebPane: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessa
             Self.log.notice("watch-ring \(active) \(dict["text"] as? String ?? "", privacy: .private)")
             let icon = (dict["icon"] as? String).flatMap { $0.isEmpty ? nil : URL(string: $0) }
             router?.pane(self, ringing: active, caller: dict["caller"] as? String ?? "", icon: icon)
+        case "frame":
+            (webView as? DropWebView)?.addFrame(message.frameInfo)
+        case "prejoin":
+            Self.log.notice("meet prejoin")
+            router?.paneMeetPrejoin(self)
         case "popout":
             Self.log.notice("call transfer \(dict["result"] as? String ?? "-", privacy: .public)")
         default:
@@ -295,31 +304,14 @@ final class WebPane: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessa
         }
         return '';
       };
-      const sectionOf = (target) => {
-        if (!target) return '';
-        let doc = document;
-        try { doc = window.top.document; } catch (e) {}
-        const row = doc.querySelector(`[data-section-type] [data-group-id="${CSS.escape(target)}"]`);
-        const section = row && row.closest('[data-section-type]');
-        return section ? section.getAttribute('data-section-type') : '';
-      };
-      const mentionsMe = (text) => {
-        let doc = document;
-        try { doc = window.top.document; } catch (e) {}
-        const account = [...doc.querySelectorAll('[aria-label^="Google Account"]')].map((e) => e.getAttribute('aria-label'))[0] || '';
-        const email = (account.match(/[\\w.+-]+@[\\w.-]+/) || [''])[0];
-        const first = email.split('@')[0].split(/[._]/)[0];
-        return /@(all|everyone|mindenki)\\b/i.test(text) || (first.length > 1 && new RegExp('@' + first, 'i').test(text));
-      };
       const post = (title, options) => {
         try {
           let icon = '';
           try { if (options && options.icon) icon = new URL(options.icon, location.href).href; } catch (e) {}
           const body = String((options && options.body) || '');
           const target = findTarget(options && options.data);
-          const quiet = sectionOf(target) === '2' && !mentionsMe(String(title || '') + ' ' + body);
           window.webkit.messageHandlers.gdeskNotify.postMessage({
-            title: String(title || ''), body, icon, target, quiet
+            title: String(title || ''), body, icon, target
           });
         } catch (e) {}
       };

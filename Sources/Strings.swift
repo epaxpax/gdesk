@@ -51,6 +51,8 @@ enum L {
     static var searchConversations: String { t("Search conversations", "Beszélgetés keresése") }
     static var openInWindow: String { t("Open Conversation in Window", "Beszélgetés külön ablakban") }
     static var autoDND: String { t("Do Not Disturb During Calls", "Ne zavarjanak hívás közben") }
+    static var joinMicMuted: String { t("Join Meetings with Mic Muted", "Csatlakozás némított mikrofonnal") }
+    static var joinCameraOff: String { t("Join Meetings with Camera Off", "Csatlakozás kikapcsolt kamerával") }
     static var directMessage: String { t("Direct message", "Személyes") }
     static var group: String { t("Group", "Csoport") }
     static var space: String { t("Space", "Tér") }

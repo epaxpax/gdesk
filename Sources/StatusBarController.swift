@@ -209,6 +209,12 @@ final class StatusBarController: NSObject, NSMenuDelegate {
         let autoDND = action(L.autoDND, symbol: "minus.circle") { MainWindowController.autoDND.toggle() }
         autoDND.state = MainWindowController.autoDND ? .on : .off
         menu.addItem(autoDND)
+        let joinMic = action(L.joinMicMuted, symbol: "mic.slash") { MainWindowController.joinMicMuted.toggle() }
+        joinMic.state = MainWindowController.joinMicMuted ? .on : .off
+        menu.addItem(joinMic)
+        let joinCam = action(L.joinCameraOff, symbol: "video.slash") { MainWindowController.joinCameraOff.toggle() }
+        joinCam.state = MainWindowController.joinCameraOff ? .on : .off
+        menu.addItem(joinCam)
 
         menu.addItem(.separator())
         menu.addItem(action(L.openGDesk, symbol: "macwindow", key: "o") { [weak self] in

@@ -20,6 +20,14 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
         get { UserDefaults.standard.object(forKey: "autoDNDInCall") as? Bool ?? true }
         set { UserDefaults.standard.set(newValue, forKey: "autoDNDInCall") }
     }
+    static var joinMicMuted: Bool {
+        get { UserDefaults.standard.object(forKey: "joinMicMuted") as? Bool ?? true }
+        set { UserDefaults.standard.set(newValue, forKey: "joinMicMuted") }
+    }
+    static var joinCameraOff: Bool {
+        get { UserDefaults.standard.object(forKey: "joinCameraOff") as? Bool ?? true }
+        set { UserDefaults.standard.set(newValue, forKey: "joinCameraOff") }
+    }
     var onChatWarning: ((String?) -> Void)?
     var onChatStatus: ((ChatStatus?) -> Void)?
     private var chatWarning: String?
@@ -51,7 +59,13 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
         panel.onMic = { [weak self] in self?.toggleMeetControl("microphone|mikrofon") }
         panel.onCamera = { [weak self] in self?.toggleMeetControl("camera|kamera") }
         panel.onLeave = { [weak self] in
-            self?.panes[.meet]?.webView.evaluateJavaScript("document.querySelector('\(Self.leaveButton)')?.click()")
+            let js = "(() => { const b = document.querySelector('\(Self.leaveButton)'); if (!b) return false; b.click(); return true; })()"
+            self?.panes[.meet]?.webView.evaluateJavaScript(js) { result, _ in
+                guard (result as? Bool) != true, let self, let pane = self.panes[.meet] else { return }
+                pane.loadHome()
+                self.meetCall = false
+                self.setInCall(self.anyCall)
+            }
         }
         return panel
     }()
@@ -209,7 +223,7 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
         guard let pane = panes[.meet], pane.isLoaded, let url = pane.webView.url,
               url.host == "meet.google.com", url.path.count > 1, url.path != "/home", url.path != "/landing"
         else { meetCall = false; return setInCall(anyCall) }
-        pane.webView.evaluateJavaScript(Self.inCallJS) { [weak self] result, _ in
+        pane.webView.evaluateJavaScript(meetCall ? Self.stillInCallJS : Self.inCallJS) { [weak self] result, _ in
             guard let self else { return }
             let joined = (result as? Bool) == true && !self.meetCall
             self.meetCall = (result as? Bool) == true
@@ -296,6 +310,12 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
         panes[.meet]?.webView.evaluateJavaScript(js) { [weak self] _, _ in
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { self?.refreshMiniControls() }
         }
+    }
+
+    func paneMeetPrejoin(_ pane: WebPane) {
+        let mic = Self.joinMicMuted, cam = Self.joinCameraOff
+        guard mic || cam else { return }
+        pane.webView.evaluateJavaScript("window.__gdeskPrejoin?.(\(mic), \(cam))")
     }
 
     func toggleMeetControl(_ kind: String) {
@@ -454,8 +474,11 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
     }
 
     private static let inCallJS = """
-    (window.__gdeskPCs || []).some((pc) => pc.connectionState === 'connected')
-      || !!document.querySelector('\(leaveButton), button[aria-label*="Leave call" i], button[aria-label*="hívás elhagyása" i]')
+    !!document.querySelector('\(leaveButton), button[aria-label*="Leave call" i], button[aria-label*="hívás elhagyása" i]')
+    """
+
+    private static let stillInCallJS = """
+    (window.__gdeskPCs || []).some((pc) => pc.connectionState === 'connected') || \(inCallJS)
     """
 
     private func releaseMeetIfIdle() {
@@ -566,9 +589,9 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
         loadNextInQueue()
     }
 
-    func pane(_ pane: WebPane, notifyTitle title: String, body: String, target: String?, icon: URL?, quiet: Bool) {
-        WebPane.log.notice("notify \(pane.service.title, privacy: .public): \(title, privacy: .private) quiet=\(quiet)")
-        onMessage?(pane.service, title, body, target, icon, quiet)
+    func pane(_ pane: WebPane, notifyTitle title: String, body: String, target: String?, icon: URL?) {
+        WebPane.log.notice("notify \(pane.service.title, privacy: .public): \(title, privacy: .private)")
+        onMessage?(pane.service, title, body, target, icon, false)
     }
 
     func pane(_ pane: WebPane, statusChanged label: String) {

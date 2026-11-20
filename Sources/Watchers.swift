@@ -89,18 +89,26 @@ enum Watchers {
       window.__gdeskStick = true;
       const pinned = new Map();
       const gap = (el) => el.scrollHeight - el.scrollTop - el.clientHeight;
-      document.addEventListener('scroll', (e) => {
-        const el = e.target;
-        if (el.nodeType !== 1 || el.closest('[role="navigation"]')) return;
-        pinned.set(el, gap(el) < 80);
+      let userAt = 0;
+      const user = () => { userAt = Date.now(); };
+      for (const t of ['wheel', 'mousedown', 'touchstart']) document.addEventListener(t, user, { capture: true, passive: true });
+      document.addEventListener('keydown', (e) => {
+        if (['PageUp', 'PageDown', 'ArrowUp', 'ArrowDown', 'Home', 'End', ' '].includes(e.key)) user();
       }, true);
       const settle = () => pinned.forEach((stick, el) => {
         if (!el.isConnected) { pinned.delete(el); return; }
         if (stick && gap(el) > 1) el.scrollTop = el.scrollHeight;
       });
       let frame = 0;
-      new MutationObserver(() => { cancelAnimationFrame(frame); frame = requestAnimationFrame(settle); })
-        .observe(document.documentElement, { subtree: true, childList: true });
+      const schedule = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(settle); };
+      document.addEventListener('scroll', (e) => {
+        const el = e.target;
+        if (el.nodeType !== 1 || el.closest('[role="navigation"]')) return;
+        if (Date.now() - userAt < 1000 || !pinned.has(el)) pinned.set(el, gap(el) < 80);
+        else if (pinned.get(el)) schedule();
+      }, true);
+      document.addEventListener('load', schedule, true);
+      new MutationObserver(schedule).observe(document.documentElement, { subtree: true, childList: true });
       document.addEventListener('keydown', (e) => {
         if (e.key !== 'Enter' || e.shiftKey) return;
         for (const t of [50, 300, 800]) setTimeout(() => pinned.forEach((_, el) => {
@@ -183,6 +191,40 @@ enum Watchers {
       window.RTCPeerConnection = Wrapped;
       setInterval(() => { if (pcs.size) report(); }, 3000);
       window.addEventListener('pagehide', () => { pcs.clear(); report(); });
+    })();
+    """
+
+    static let frameHello = """
+    (() => {
+      if (window === window.top) return;
+      try { window.webkit.messageHandlers.gdeskWatch.postMessage({ type: 'frame' }); } catch (e) {}
+    })();
+    """
+
+    static let prejoin = """
+    (() => {
+      if (location.host !== 'meet.google.com' || window.top !== window) return;
+      const find = (re) => [...document.querySelectorAll('[data-is-muted]')]
+        .find((e) => re.test(e.getAttribute('aria-label') || ''));
+      const mic = /microphone|mikrofon/i, cam = /camera|kamera/i;
+      let room = '', until = 0, want = { mic: false, cam: false };
+      const stop = (e) => { if (e.isTrusted) until = 0; };
+      document.addEventListener('pointerdown', stop, true);
+      document.addEventListener('keydown', stop, true);
+      window.__gdeskPrejoin = (m, c) => { want = { mic: m, cam: c }; until = Date.now() + 5000; };
+      setInterval(() => {
+        const path = location.pathname;
+        if (path !== room && /^\\/[a-z]+-[a-z]+-[a-z]+$/.test(path) && find(mic)
+            && !document.querySelector('[jsname="CQylAd"]')) {
+          room = path;
+          try { window.webkit.messageHandlers.gdeskWatch.postMessage({ type: 'prejoin' }); } catch (e) {}
+        }
+        if (Date.now() > until || document.querySelector('[jsname="CQylAd"]')) return;
+        for (const [key, re] of [['mic', mic], ['cam', cam]]) {
+          const b = want[key] && find(re);
+          if (b && b.getAttribute('data-is-muted') === 'false') b.click();
+        }
+      }, 300);
     })();
     """
 
