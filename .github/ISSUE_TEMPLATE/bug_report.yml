@@ -1,0 +1,57 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please don't paste message contents, e-mail addresses or other personal data. Screenshots are welcome, but blur private content first.
+  - type: input
+    id: version
+    attributes:
+      label: GDesk version
+      description: GDesk menu → About GDesk
+      placeholder: "0.3.1"
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: "26.6"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Calendar / menu bar meetings
+        - Mail
+        - Chat
+        - Meet / calls
+        - Drive
+        - Notifications
+        - Install / update
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs (optional)
+      description: "Terminal: log show --last 30m --predicate 'subsystem == \"hu.falcsik.gdesk\"' --style compact. Message contents are already redacted as <private>."
+      render: text

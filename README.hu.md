@@ -2,6 +2,8 @@
 
 [English](README.md)
 
+[![CI](https://github.com/epaxpax/gdesk/actions/workflows/ci.yml/badge.svg)](https://github.com/epaxpax/gdesk/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/epaxpax/gdesk)](https://github.com/epaxpax/gdesk/releases/latest) ![macOS 26+](https://img.shields.io/badge/macOS-26%2B-blue) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 A GDesk egy könnyű, natív macOS-app a Google Workspace-hez. A Naptár, a Gmail, a Chat, a Meet és a
 Drive egy ablakban, oldalsávval érhető el, a menüsoron pedig ott a következő meeting, a visszaszámlálás
 és az olvasatlan chatek száma. Az üzenetek valódi macOS-értesítésként jönnek, a meetingekhez egy
@@ -229,6 +231,13 @@ A `make-cert.sh`-t elég egyszer futtatni: létrehoz egy helyi, saját aláírá
 „GDesk Dev” néven. A stabil identitás miatt a macOS-engedélyek (kamera, mikrofon, naptár,
 képernyőfelvétel) újrafordítás után is megmaradnak. A `./build.sh` elkészíti a `build/GDesk.app`-ot, a
 `run` paraméterrel el is indítja.
+
+A CI-ban futó ellenőrzések (a beágyazott JavaScript szintaxisa, ad-hoc aláírt build) helyben is futtathatók:
+
+```sh
+python3 tests/check_js.py
+GDESK_SIGN_IDENTITY=- ./build.sh
+```
 
 Kiadáshoz futtasd a `./scripts/release.sh`-t. A verziót a `Resources/Info.plist`-ből veszi, lefordítja
 az appot, elkészíti a `dist/GDesk-<verzió>.zip` és `dist/GDesk-<verzió>.dmg` fájlt, és frissíti a
