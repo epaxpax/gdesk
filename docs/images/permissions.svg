@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="592" viewBox="0 0 900 370" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Helvetica, Arial, sans-serif">
+<defs>
+
+<filter id="winShadow" x="-20%" y="-20%" width="140%" height="150%">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="22"/>
+  <feOffset dy="18" result="b"/>
+  <feComponentTransfer><feFuncA type="linear" slope="0.22"/></feComponentTransfer>
+  <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<filter id="softShadow" x="-30%" y="-30%" width="160%" height="180%">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="12"/>
+  <feOffset dy="8" result="b"/>
+  <feComponentTransfer><feFuncA type="linear" slope="0.20"/></feComponentTransfer>
+  <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<filter id="tinyShadow" x="-30%" y="-30%" width="160%" height="180%">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="1.5"/>
+  <feOffset dy="1" result="b"/>
+  <feComponentTransfer><feFuncA type="linear" slope="0.18"/></feComponentTransfer>
+  <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#DCE7FB"/>
+  <stop offset="0.5" stop-color="#E9E3F8"/>
+  <stop offset="1" stop-color="#F8E6EE"/>
+</linearGradient>
+<radialGradient id="wallGlowA" cx="0.15" cy="0.1" r="0.7">
+  <stop offset="0" stop-color="#B9D3FF" stop-opacity="0.9"/>
+  <stop offset="1" stop-color="#B9D3FF" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="wallGlowB" cx="0.9" cy="0.95" r="0.6">
+  <stop offset="0" stop-color="#FFD0DF" stop-opacity="0.9"/>
+  <stop offset="1" stop-color="#FFD0DF" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="iconBg" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#1E3A8A"/>
+  <stop offset="1" stop-color="#0F172A"/>
+</linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.92"/>
+  <stop offset="1" stop-color="#F4F6FA" stop-opacity="0.86"/>
+</linearGradient>
+
+<clipPath id="canvas"><rect width="900" height="370" rx="20"/></clipPath>
+<linearGradient id="alertGlass" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.96"/>
+  <stop offset="1" stop-color="#F5F6F9" stop-opacity="0.94"/>
+</linearGradient>
+<filter id="alertShadow" x="-30%" y="-20%" width="160%" height="150%">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="18"/>
+  <feOffset dy="14" result="b"/>
+  <feComponentTransfer><feFuncA type="linear" slope="0.22"/></feComponentTransfer>
+  <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+</defs>
+<g clip-path="url(#canvas)">
+<rect width="900" height="370" rx="20" fill="url(#wall)"/><rect width="900" height="370" rx="20" fill="url(#wallGlowA)"/><rect width="900" height="370" rx="20" fill="url(#wallGlowB)"/>
+<g filter="url(#alertShadow)"><rect x="33.0" y="36.0" width="262" height="298" rx="26" fill="url(#alertGlass)"/></g>
+<rect x="33.5" y="36.5" width="261" height="297" rx="25.5" fill="none" stroke="#000" stroke-opacity="0.08"/>
+<g transform="translate(124.0,54.0) scale(0.8)">
+  <rect x="8" y="9.5" width="84" height="84" rx="19" fill="#000" opacity="0.18"/>
+  <rect x="8" y="8" width="84" height="84" rx="19" fill="url(#iconBg)"/>
+  <rect x="8.5" y="8.5" width="83" height="83" rx="18.5" fill="none" stroke="#fff" stroke-opacity="0.12"/>
+  <clipPath id="iwp0"><rect x="21.5" y="25" width="57" height="50" rx="6"/></clipPath>
+  <rect x="21.5" y="25" width="57" height="50" rx="6" fill="#fff"/>
+  <rect x="21.5" y="25" width="13.7" height="50" fill="#DCE4F2" clip-path="url(#iwp0)"/>
+  <circle cx="28.35" cy="34" r="2.6" fill="#2563EB"/>
+  <circle cx="28.35" cy="42.5" r="2.6" fill="#E11D48"/>
+  <circle cx="28.35" cy="51" r="2.6" fill="#059669"/>
+  <rect x="45" y="43" width="17" height="14" rx="3.2" fill="#2563EB"/>
+  <path d="M63.5 47.6 L70 43.8 V56.2 L63.5 52.4 Z" fill="#2563EB" stroke="#2563EB" stroke-width="1.4" stroke-linejoin="round"/>
+</g>
+<circle cx="186.0" cy="110.0" r="15" fill="#FFFFFF"/>
+<rect x="175.0" y="99.0" width="22" height="22" rx="5.5" fill="#fff" stroke="#000" stroke-opacity="0.12"/>
+<path d="M175.0 104.5 V104.5 A5.5 5.5 0 0 1 180.5 99.0 H191.5 A5.5 5.5 0 0 1 197.0 104.5 V106.0 H175.0 Z" fill="#FF3B30"/>
+<text x="186.0" y="118.0" font-size="11.5" font-weight="600" fill="#1D1D1F" text-anchor="middle" >29</text>
+<text x="164.0" y="160.0" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="middle" >“GDesk” Would Like Full</text>
+<text x="164.0" y="178.0" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="middle" >Access to Your Calendar</text>
+<text x="164.0" y="204.0" font-size="12" font-weight="400" fill="#3C3C43" text-anchor="middle" >Shows upcoming meetings and</text>
+<text x="164.0" y="220.0" font-size="12" font-weight="400" fill="#3C3C43" text-anchor="middle" >reminds you before they start.</text>
+<rect x="51.0" y="244.0" width="226" height="32" rx="16" fill="#0A7CFF"/>
+<text x="164.0" y="265.0" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle" >Allow Full Access</text>
+<rect x="51.0" y="284.0" width="226" height="32" rx="16" fill="#000" fill-opacity="0.07"/>
+<text x="164.0" y="305.0" font-size="13" font-weight="600" fill="#1D1D1F" text-anchor="middle" >Don’t Allow</text>
+<g filter="url(#alertShadow)"><rect x="319.0" y="36.0" width="262" height="298" rx="26" fill="url(#alertGlass)"/></g>
+<rect x="319.5" y="36.5" width="261" height="297" rx="25.5" fill="none" stroke="#000" stroke-opacity="0.08"/>
+<g transform="translate(410.0,54.0) scale(0.8)">
+  <rect x="8" y="9.5" width="84" height="84" rx="19" fill="#000" opacity="0.18"/>
+  <rect x="8" y="8" width="84" height="84" rx="19" fill="url(#iconBg)"/>
+  <rect x="8.5" y="8.5" width="83" height="83" rx="18.5" fill="none" stroke="#fff" stroke-opacity="0.12"/>
+  <clipPath id="iwp1"><rect x="21.5" y="25" width="57" height="50" rx="6"/></clipPath>
+  <rect x="21.5" y="25" width="57" height="50" rx="6" fill="#fff"/>
+  <rect x="21.5" y="25" width="13.7" height="50" fill="#DCE4F2" clip-path="url(#iwp1)"/>
+  <circle cx="28.35" cy="34" r="2.6" fill="#2563EB"/>
+  <circle cx="28.35" cy="42.5" r="2.6" fill="#E11D48"/>
+  <circle cx="28.35" cy="51" r="2.6" fill="#059669"/>
+  <rect x="45" y="43" width="17" height="14" rx="3.2" fill="#2563EB"/>
+  <path d="M63.5 47.6 L70 43.8 V56.2 L63.5 52.4 Z" fill="#2563EB" stroke="#2563EB" stroke-width="1.4" stroke-linejoin="round"/>
+</g>
+<circle cx="472.0" cy="110.0" r="15" fill="#FFFFFF"/>
+<rect x="461.0" y="99.0" width="22" height="22" rx="5.5" fill="#FF3B30"/>
+<g transform="translate(463.6,101.0) scale(0.7)" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5 V11 A6 6 0 0 1 18 11 V16.5 L19.5 18 H4.5 Z" fill="#FFFFFF"/><path d="M10 20.5 A2.2 2.2 0 0 0 14 20.5"/></g>
+<text x="450.0" y="160.0" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="middle" >“GDesk” Would Like to</text>
+<text x="450.0" y="178.0" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="middle" >Send You Notifications</text>
+<text x="450.0" y="204.0" font-size="12" font-weight="400" fill="#3C3C43" text-anchor="middle" >Notifications may include alerts,</text>
+<text x="450.0" y="220.0" font-size="12" font-weight="400" fill="#3C3C43" text-anchor="middle" >sounds and icon badges.</text>
+<rect x="337.0" y="244.0" width="226" height="32" rx="16" fill="#0A7CFF"/>
+<text x="450.0" y="265.0" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle" >Allow</text>
+<rect x="337.0" y="284.0" width="226" height="32" rx="16" fill="#000" fill-opacity="0.07"/>
+<text x="450.0" y="305.0" font-size="13" font-weight="600" fill="#1D1D1F" text-anchor="middle" >Don’t Allow</text>
+<g filter="url(#alertShadow)"><rect x="605.0" y="36.0" width="262" height="298" rx="26" fill="url(#alertGlass)"/></g>
+<rect x="605.5" y="36.5" width="261" height="297" rx="25.5" fill="none" stroke="#000" stroke-opacity="0.08"/>
+<g transform="translate(696.0,54.0) scale(0.8)">
+  <rect x="8" y="9.5" width="84" height="84" rx="19" fill="#000" opacity="0.18"/>
+  <rect x="8" y="8" width="84" height="84" rx="19" fill="url(#iconBg)"/>
+  <rect x="8.5" y="8.5" width="83" height="83" rx="18.5" fill="none" stroke="#fff" stroke-opacity="0.12"/>
+  <clipPath id="iwp2"><rect x="21.5" y="25" width="57" height="50" rx="6"/></clipPath>
+  <rect x="21.5" y="25" width="57" height="50" rx="6" fill="#fff"/>
+  <rect x="21.5" y="25" width="13.7" height="50" fill="#DCE4F2" clip-path="url(#iwp2)"/>
+  <circle cx="28.35" cy="34" r="2.6" fill="#2563EB"/>
+  <circle cx="28.35" cy="42.5" r="2.6" fill="#E11D48"/>
+  <circle cx="28.35" cy="51" r="2.6" fill="#059669"/>
+  <rect x="45" y="43" width="17" height="14" rx="3.2" fill="#2563EB"/>
+  <path d="M63.5 47.6 L70 43.8 V56.2 L63.5 52.4 Z" fill="#2563EB" stroke="#2563EB" stroke-width="1.4" stroke-linejoin="round"/>
+</g>
+<circle cx="758.0" cy="110.0" r="15" fill="#FFFFFF"/>
+<rect x="747.0" y="99.0" width="22" height="22" rx="5.5" fill="#3A3A3C"/>
+<circle cx="758.0" cy="110.0" r="6" fill="#1C1C1E" stroke="#8E8E93" stroke-width="1.5"/><circle cx="758.0" cy="110.0" r="2.6" fill="#5AC8FA"/><circle cx="759.0" cy="109.0" r="0.9" fill="#fff"/>
+<text x="736.0" y="160.0" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="middle" >“GDesk” Would Like to</text>
+<text x="736.0" y="178.0" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="middle" >Access the Camera</text>
+<text x="736.0" y="204.0" font-size="12" font-weight="400" fill="#3C3C43" text-anchor="middle" >Google Meet calls need the camera.</text>
+<rect x="623.0" y="244.0" width="226" height="32" rx="16" fill="#0A7CFF"/>
+<text x="736.0" y="265.0" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle" >Allow</text>
+<rect x="623.0" y="284.0" width="226" height="32" rx="16" fill="#000" fill-opacity="0.07"/>
+<text x="736.0" y="305.0" font-size="13" font-weight="600" fill="#1D1D1F" text-anchor="middle" >Don’t Allow</text>
+</g>
+</svg>

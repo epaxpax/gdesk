@@ -271,8 +271,10 @@ final class StatusBarController: NSObject, NSMenuDelegate {
             tomorrow.prefix(6).forEach { menu.addItem(meetingItem($0)) }
         }
 
-        if calendar.meetings.isEmpty {
-            menu.addItem(disabled(L.calendarHint))
+        if !calendar.hasGoogleCalendar {
+            menu.addItem(action(L.addGoogleAccount, symbol: "person.crop.circle.badge.plus") {
+                CalendarService.openInternetAccounts()
+            })
         }
     }
 

@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1376" height="1139" viewBox="0 0 860 712" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Helvetica, Arial, sans-serif">
+<defs>
+
+<filter id="winShadow" x="-20%" y="-20%" width="140%" height="150%">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="22"/>
+  <feOffset dy="18" result="b"/>
+  <feComponentTransfer><feFuncA type="linear" slope="0.22"/></feComponentTransfer>
+  <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<filter id="softShadow" x="-30%" y="-30%" width="160%" height="180%">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="12"/>
+  <feOffset dy="8" result="b"/>
+  <feComponentTransfer><feFuncA type="linear" slope="0.20"/></feComponentTransfer>
+  <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<filter id="tinyShadow" x="-30%" y="-30%" width="160%" height="180%">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="1.5"/>
+  <feOffset dy="1" result="b"/>
+  <feComponentTransfer><feFuncA type="linear" slope="0.18"/></feComponentTransfer>
+  <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#DCE7FB"/>
+  <stop offset="0.5" stop-color="#E9E3F8"/>
+  <stop offset="1" stop-color="#F8E6EE"/>
+</linearGradient>
+<radialGradient id="wallGlowA" cx="0.15" cy="0.1" r="0.7">
+  <stop offset="0" stop-color="#B9D3FF" stop-opacity="0.9"/>
+  <stop offset="1" stop-color="#B9D3FF" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="wallGlowB" cx="0.9" cy="0.95" r="0.6">
+  <stop offset="0" stop-color="#FFD0DF" stop-opacity="0.9"/>
+  <stop offset="1" stop-color="#FFD0DF" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="iconBg" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#1E3A8A"/>
+  <stop offset="1" stop-color="#0F172A"/>
+</linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.92"/>
+  <stop offset="1" stop-color="#F4F6FA" stop-opacity="0.86"/>
+</linearGradient>
+
+<clipPath id="canvas"><rect width="860" height="712" rx="20"/></clipPath>
+<linearGradient id="menuGlass" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.94"/>
+  <stop offset="1" stop-color="#F7F8FB" stop-opacity="0.92"/>
+</linearGradient>
+<linearGradient id="barGlass" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/>
+  <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.35"/>
+</linearGradient>
+<filter id="menuShadow" x="-30%" y="-10%" width="160%" height="130%">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="16"/>
+  <feOffset dy="12" result="b"/>
+  <feComponentTransfer><feFuncA type="linear" slope="0.24"/></feComponentTransfer>
+  <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+</defs>
+<g clip-path="url(#canvas)">
+<rect width="860" height="712" rx="20" fill="url(#wall)"/><rect width="860" height="712" rx="20" fill="url(#wallGlowA)"/><rect width="860" height="712" rx="20" fill="url(#wallGlowB)"/>
+<g opacity="0.97"><g filter="url(#winShadow)"><rect x="34" y="96" width="620" height="640" rx="18" fill="#fff"/></g>
+<rect x="40" y="102" width="68" height="628" rx="13" fill="#EEF2F8"/>
+<circle cx="56" cy="118" r="5" fill="#FF5F57" stroke="#E0443E" stroke-width="0.6"/><circle cx="72" cy="118" r="5" fill="#FEBC2E" stroke="#DEA123" stroke-width="0.6"/><circle cx="88" cy="118" r="5" fill="#28C840" stroke="#1AAB29" stroke-width="0.6"/>
+<rect x="47" y="142" width="54" height="46" rx="10" fill="#0A7CFF" fill-opacity="0.14"/>
+<g transform="translate(64,147) scale(0.84)" fill="none" stroke="#0A7CFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5" fill="#0A7CFF" fill-opacity="0.18"/><path d="M3.5 9.5 H20.5"/><path d="M8 3 V6.5"/><path d="M16 3 V6.5"/><g fill="#0A7CFF" stroke="none"><circle cx="8" cy="13.2" r="1.1"/><circle cx="12" cy="13.2" r="1.1"/><circle cx="16" cy="13.2" r="1.1"/><circle cx="8" cy="17" r="1.1"/><circle cx="12" cy="17" r="1.1"/></g></g>
+<text x="74" y="180" font-size="9" font-weight="600" fill="#0A7CFF" text-anchor="middle" >Calendar</text>
+<g transform="translate(64,199) scale(0.84)" fill="none" stroke="#5E5E64" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="3" fill="none"/><path d="M4 7.5 L12 13 L20 7.5" stroke="#5E5E64"/></g>
+<text x="74" y="232" font-size="9" font-weight="500" fill="#4A4A50" text-anchor="middle" >Mail</text>
+<rect x="78" y="196" width="14" height="14" rx="7" fill="#FF3B30" stroke="#EEF2F8" stroke-width="1.5"/><text x="85" y="206.5" font-size="8.5" font-weight="700" fill="#fff" text-anchor="middle" >3</text>
+<g transform="translate(64,251) scale(0.84)" fill="none" stroke="#5E5E64" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 8.5 H18.5 A2.5 2.5 0 0 1 21 11 V16 A2.5 2.5 0 0 1 18.5 18.5 H18 V21 L15 18.5 H12 A2.5 2.5 0 0 1 9.5 16 V15.5" fill="none" fill-opacity="0" stroke-opacity="1"/><path d="M5.5 3.5 H13 A2.5 2.5 0 0 1 15.5 6 V11.5 A2.5 2.5 0 0 1 13 14 H8 L5 16.5 V14 A2.5 2.5 0 0 1 3 11.5 V6 A2.5 2.5 0 0 1 5.5 3.5 Z" fill="none"/></g>
+<text x="74" y="284" font-size="9" font-weight="500" fill="#4A4A50" text-anchor="middle" >Chat</text>
+<rect x="78" y="248" width="14" height="14" rx="7" fill="#FF3B30" stroke="#EEF2F8" stroke-width="1.5"/><text x="85" y="258.5" font-size="8.5" font-weight="700" fill="#fff" text-anchor="middle" >7</text>
+<g transform="translate(64,303) scale(0.84)" fill="none" stroke="#5E5E64" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13.5" height="12" rx="3" fill="none"/><path d="M16 10.5 L21.5 7.5 V16.5 L16 13.5 Z" fill="none"/></g>
+<text x="74" y="336" font-size="9" font-weight="500" fill="#4A4A50" text-anchor="middle" >Meet</text>
+<g transform="translate(64,355) scale(0.84)" fill="none" stroke="#5E5E64" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 A2 2 0 0 1 5 5.5 H9.5 L11.5 7.5 H19 A2 2 0 0 1 21 9.5 V17 A2 2 0 0 1 19 19 H5 A2 2 0 0 1 3 17 Z" fill="none"/></g>
+<text x="74" y="388" font-size="9" font-weight="500" fill="#4A4A50" text-anchor="middle" >Drive</text>
+<text x="126" y="128" font-size="15" font-weight="700" fill="#1D1D1F" text-anchor="start" >Sunday, 29 November</text>
+<text x="160" y="170" font-size="10" font-weight="500" fill="#A1A1A6" text-anchor="end" >9 AM</text>
+<line x1="168" y1="166" x2="640" y2="166" stroke="#000" stroke-opacity="0.07"/>
+<text x="160" y="232" font-size="10" font-weight="500" fill="#A1A1A6" text-anchor="end" >10 AM</text>
+<line x1="168" y1="228" x2="640" y2="228" stroke="#000" stroke-opacity="0.07"/>
+<text x="160" y="294" font-size="10" font-weight="500" fill="#A1A1A6" text-anchor="end" >11 AM</text>
+<line x1="168" y1="290" x2="640" y2="290" stroke="#000" stroke-opacity="0.07"/>
+<text x="160" y="356" font-size="10" font-weight="500" fill="#A1A1A6" text-anchor="end" >12 PM</text>
+<line x1="168" y1="352" x2="640" y2="352" stroke="#000" stroke-opacity="0.07"/>
+<text x="160" y="418" font-size="10" font-weight="500" fill="#A1A1A6" text-anchor="end" >1 PM</text>
+<line x1="168" y1="414" x2="640" y2="414" stroke="#000" stroke-opacity="0.07"/>
+<text x="160" y="480" font-size="10" font-weight="500" fill="#A1A1A6" text-anchor="end" >2 PM</text>
+<line x1="168" y1="476" x2="640" y2="476" stroke="#000" stroke-opacity="0.07"/>
+<text x="160" y="542" font-size="10" font-weight="500" fill="#A1A1A6" text-anchor="end" >3 PM</text>
+<line x1="168" y1="538" x2="640" y2="538" stroke="#000" stroke-opacity="0.07"/>
+<text x="160" y="604" font-size="10" font-weight="500" fill="#A1A1A6" text-anchor="end" >4 PM</text>
+<line x1="168" y1="600" x2="640" y2="600" stroke="#000" stroke-opacity="0.07"/>
+<text x="160" y="666" font-size="10" font-weight="500" fill="#A1A1A6" text-anchor="end" >5 PM</text>
+<line x1="168" y1="662" x2="640" y2="662" stroke="#000" stroke-opacity="0.07"/>
+<line x1="168" y1="215.6" x2="640" y2="215.6" stroke="#FF3B30" stroke-width="1.5"/><circle cx="168" cy="215.6" r="4" fill="#FF3B30"/>
+<rect x="174" y="229.5" width="460" height="43.5" rx="8" fill="#E5EEFF"/><rect x="174" y="229.5" width="4" height="43.5" rx="2" fill="#2F6FE4"/><text x="186" y="245.5" font-size="11.5" font-weight="650" fill="#2F6FE4" text-anchor="start" >Design Review</text><text x="186" y="260.5" font-size="10.5" font-weight="400" fill="#6E6E73" text-anchor="start" >10:00 – 10:45 · Video call</text>
+<rect x="174" y="415.5" width="460" height="59" rx="8" fill="#E1F6EE"/><rect x="174" y="415.5" width="4" height="59" rx="2" fill="#0E9F6E"/><text x="186" y="431.5" font-size="11.5" font-weight="650" fill="#0E9F6E" text-anchor="start" >Sprint Planning</text><text x="186" y="446.5" font-size="10.5" font-weight="400" fill="#6E6E73" text-anchor="start" >13:00 – 14:00 · Video call</text>
+<rect x="174" y="632.5" width="460" height="28.0" rx="8" fill="#FDEBDD"/><rect x="174" y="632.5" width="4" height="28.0" rx="2" fill="#C2410C"/><text x="186" y="648.5" font-size="11.5" font-weight="650" fill="#C2410C" text-anchor="start" >1:1 with Anna</text>
+</g>
+<rect width="860" height="30" fill="url(#barGlass)"/>
+<line x1="0" y1="30" x2="860" y2="30" stroke="#000" stroke-opacity="0.04"/>
+<text x="22" y="20" font-size="13" font-weight="700" fill="#1D1D1F" text-anchor="start" >GDesk</text>
+<text x="80.0" y="20" font-size="13" font-weight="500" fill="#1D1D1F" text-anchor="start" >Edit</text>
+<text x="130.4" y="20" font-size="13" font-weight="500" fill="#1D1D1F" text-anchor="start" >View</text>
+<text x="180.8" y="20" font-size="13" font-weight="500" fill="#1D1D1F" text-anchor="start" >Window</text>
+<text x="842" y="20" font-size="13" font-weight="500" fill="#1D1D1F" text-anchor="end" >Sun 29 Nov  9:48</text>
+<g transform="translate(700,8)" fill="none" stroke="#1D1D1F" stroke-width="1.3"><rect x="0" y="1" width="16" height="5.5" rx="2.75"/><circle cx="12.6" cy="3.75" r="1.6" fill="#1D1D1F"/><rect x="0" y="8.5" width="16" height="5.5" rx="2.75"/><circle cx="3.4" cy="11.25" r="1.6" fill="#1D1D1F"/></g>
+<g transform="translate(658,9)"><rect x="0.6" y="0.6" width="22" height="11" rx="3.2" fill="none" stroke="#1D1D1F" stroke-opacity="0.5" stroke-width="1.1"/><rect x="2.4" y="2.4" width="15" height="7.4" rx="1.8" fill="#1D1D1F"/><rect x="23.8" y="4" width="1.8" height="4.2" rx="0.9" fill="#1D1D1F" fill-opacity="0.5"/></g>
+<g transform="translate(626,6)" fill="none" stroke="#1D1D1F" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 6.5 A11 11 0 0 1 16.5 6.5"/><path d="M4.5 9.6 A6.6 6.6 0 0 1 13.5 9.6"/><circle cx="9" cy="13.4" r="1.4" fill="#1D1D1F" stroke="none"/></g>
+<rect x="402.9" y="3.5" width="205.1" height="23" rx="7" fill="#000" fill-opacity="0.11"/>
+<g transform="translate(410.9,7)"><path d="M3 1 H13 A3 3 0 0 1 16 4 V10 A3 3 0 0 1 13 13 H7 L3.5 16 V13 H3 A3 3 0 0 1 0 10 V4 A3 3 0 0 1 3 1 Z" fill="#1D1D1F"/><circle cx="14.5" cy="2.5" r="4.6" fill="#E9EEF9"/><circle cx="14.5" cy="2.5" r="3.2" fill="#30C25A"/></g>
+<text x="432.9" y="20" font-size="12.5" font-weight="600" fill="#1D1D1F" text-anchor="start" >7</text>
+<text x="446.9" y="20" font-size="13" font-weight="500" fill="#1D1D1F" text-anchor="start" >Design Review · 12 min</text>
+<g filter="url(#menuShadow)"><rect x="402.9" y="36" width="318" height="650" rx="13" fill="url(#menuGlass)"/></g>
+<rect x="403.4" y="36.5" width="317" height="649" rx="12.5" fill="none" stroke="#000" stroke-opacity="0.1"/>
+<text x="418.9" y="59" font-size="11" font-weight="700" fill="#6E6E73" text-anchor="start" >Status</text>
+<path d="M416.9 77.0 L419.7 80.0 L425.4 73.2" fill="none" stroke="#1D1D1F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="440.9" cy="77.0" r="5.5" fill="#30C25A"/>
+<text x="456.9" y="81.5" font-size="13" font-weight="400" fill="#1D1D1F" text-anchor="start" >Automatic</text>
+<circle cx="440.9" cy="101.0" r="6" fill="#FF3B30"/><rect x="437.4" y="100.0" width="7" height="2" rx="1" fill="#fff"/>
+<text x="456.9" y="105.5" font-size="13" font-weight="400" fill="#1D1D1F" text-anchor="start" >Do Not Disturb</text>
+<path d="M698.9 97.0 L702.9 101.0 L698.9 105.0" fill="none" stroke="#6E6E73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(431.9,116.0) scale(0.74)" fill="none" stroke="#E9B200" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14.5 A7.5 7.5 0 1 1 9.5 5 A6 6 0 0 0 19 14.5 Z" fill="#E9B200"/></g>
+<text x="456.9" y="129.5" font-size="13" font-weight="400" fill="#1D1D1F" text-anchor="start" >Away</text>
+<line x1="418.9" y1="142.5" x2="704.9" y2="142.5" stroke="#000" stroke-opacity="0.1"/>
+<text x="418.9" y="164" font-size="11" font-weight="700" fill="#6E6E73" text-anchor="start" >Today</text>
+<rect x="408.9" y="170" width="306" height="24" rx="7" fill="#0A7CFF"/>
+<g transform="translate(431.9,173.0) scale(0.74)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13.5" height="12" rx="3" fill="none"/><path d="M16 10.5 L21.5 7.5 V16.5 L16 13.5 Z" fill="none"/></g>
+<text x="456.9" y="186.5" font-size="13" font-weight="400" fill="#FFFFFF" text-anchor="start" style="font-variant-numeric: tabular-nums">10:00–10:45<tspan dx="8" fill="#fff" font-weight="600">Design Review</tspan></text>
+<rect x="658.9" y="173.5" width="48" height="17" rx="8.5" fill="#fff" fill-opacity="0.24"/>
+<text x="682.9" y="186.0" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle" >Join</text>
+<g transform="translate(431.9,197.0) scale(0.74)" fill="none" stroke="#4A4A50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13.5" height="12" rx="3" fill="none"/><path d="M16 10.5 L21.5 7.5 V16.5 L16 13.5 Z" fill="none"/></g>
+<text x="456.9" y="210.5" font-size="13" font-weight="400" fill="#6E6E73" text-anchor="start" style="font-variant-numeric: tabular-nums">13:00–14:00<tspan dx="8" fill="#1D1D1F" font-weight="400">Sprint Planning</tspan></text>
+<g transform="translate(431.9,221.0) scale(0.74)" fill="none" stroke="#4A4A50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5" fill="none" fill-opacity="0"/><path d="M3.5 9.5 H20.5"/><path d="M8 3 V6.5"/><path d="M16 3 V6.5"/><g fill="#4A4A50" stroke="none"><circle cx="8" cy="13.2" r="1.1"/><circle cx="12" cy="13.2" r="1.1"/><circle cx="16" cy="13.2" r="1.1"/><circle cx="8" cy="17" r="1.1"/><circle cx="12" cy="17" r="1.1"/></g></g>
+<text x="456.9" y="234.5" font-size="13" font-weight="400" fill="#6E6E73" text-anchor="start" style="font-variant-numeric: tabular-nums">16:30–17:00<tspan dx="8" fill="#1D1D1F" font-weight="400">1:1 with Anna</tspan></text>
+<line x1="418.9" y1="247.5" x2="704.9" y2="247.5" stroke="#000" stroke-opacity="0.1"/>
+<text x="418.9" y="269" font-size="11" font-weight="700" fill="#6E6E73" text-anchor="start" >Tomorrow</text>
+<g transform="translate(431.9,278.0) scale(0.74)" fill="none" stroke="#4A4A50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13.5" height="12" rx="3" fill="none"/><path d="M16 10.5 L21.5 7.5 V16.5 L16 13.5 Z" fill="none"/></g>
+<text x="456.9" y="291.5" font-size="13" font-weight="400" fill="#6E6E73" text-anchor="start" style="font-variant-numeric: tabular-nums">09:30–09:45<tspan dx="8" fill="#1D1D1F" font-weight="400">Team Standup</tspan></text>
+<g transform="translate(431.9,302.0) scale(0.74)" fill="none" stroke="#4A4A50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13.5" height="12" rx="3" fill="none"/><path d="M16 10.5 L21.5 7.5 V16.5 L16 13.5 Z" fill="none"/></g>
+<text x="456.9" y="315.5" font-size="13" font-weight="400" fill="#6E6E73" text-anchor="start" style="font-variant-numeric: tabular-nums">11:00–12:00<tspan dx="8" fill="#1D1D1F" font-weight="400">Roadmap Sync</tspan></text>
+<line x1="418.9" y1="328.5" x2="704.9" y2="328.5" stroke="#000" stroke-opacity="0.1"/>
+<g transform="translate(431.9,337.0) scale(0.74)" fill="none" stroke="#4A4A50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="3" fill="none"/><path d="M4 7.5 L12 13 L20 7.5" stroke="#4A4A50"/></g>
+<text x="456.9" y="350.5" font-size="13" font-weight="400" fill="#1D1D1F" text-anchor="start" >Mail: 3 unread</text>
+<rect x="678.9" y="338" width="26" height="16" rx="8" fill="#000" fill-opacity="0.08"/>
+<text x="691.9" y="350.0" font-size="11" font-weight="600" fill="#6E6E73" text-anchor="middle" >3</text>
+<g transform="translate(431.9,361.0) scale(0.74)" fill="none" stroke="#4A4A50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 8.5 H18.5 A2.5 2.5 0 0 1 21 11 V16 A2.5 2.5 0 0 1 18.5 18.5 H18 V21 L15 18.5 H12 A2.5 2.5 0 0 1 9.5 16 V15.5" fill="none" fill-opacity="0" stroke-opacity="1"/><path d="M5.5 3.5 H13 A2.5 2.5 0 0 1 15.5 6 V11.5 A2.5 2.5 0 0 1 13 14 H8 L5 16.5 V14 A2.5 2.5 0 0 1 3 11.5 V6 A2.5 2.5 0 0 1 5.5 3.5 Z" fill="none"/></g>
+<text x="456.9" y="374.5" font-size="13" font-weight="400" fill="#1D1D1F" text-anchor="start" >Chat: 7 unread</text>
+<rect x="678.9" y="362" width="26" height="16" rx="8" fill="#000" fill-opacity="0.08"/>
+<text x="691.9" y="374.0" font-size="11" font-weight="600" fill="#6E6E73" text-anchor="middle" >7</text>
+<g transform="translate(447.9,385.0) scale(0.74)" fill="none" stroke="#4A4A50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" fill="none"/><path d="M4.5 20 A7.5 6.5 0 0 1 19.5 20 Z" fill="none"/></g>
+<text x="472.9" y="398.5" font-size="13" font-weight="400" fill="#1D1D1F" text-anchor="start" >Anna Kovács</text>
+<g transform="translate(447.9,409.0) scale(0.74)" fill="none" stroke="#4A4A50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 4 L7.5 20"/><path d="M16.5 4 L14.5 20"/><path d="M4.5 9 H20"/><path d="M4 15 H19.5"/></g>
+<text x="472.9" y="422.5" font-size="13" font-weight="400" fill="#1D1D1F" text-anchor="start" >Design Team</text>
+<g transform="translate(447.9,433.0) scale(0.74)" fill="none" stroke="#4A4A50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 4 L7.5 20"/><path d="M16.5 4 L14.5 20"/><path d="M4.5 9 H20"/><path d="M4 15 H19.5"/></g>
+<text x="472.9" y="446.5" font-size="13" font-weight="400" fill="#1D1D1F" text-anchor="start" >Sprint Planning</text>
+<line x1="418.9" y1="459.5" x2="704.9" y2="459.5" stroke="#000" stroke-opacity="0.1"/>
+<g transform="translate(431.9,468.0) scale(0.74)" fill="none" stroke="#4A4A50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.5 H6 A2 2 0 0 0 4 6.5 V18 A2 2 0 0 0 6 20 H17.5 A2 2 0 0 0 19.5 18 V13"/><path d="M17.5 3.5 L20.5 6.5 L12.5 14.5 L9 15 L9.5 11.5 Z"/></g>
+<text x="456.9" y="481.5" font-size="13" font-weight="400" fill="#1D1D1F" text-anchor="start" >New Email</text>
+<g transform="translate(431.9,492.0) scale(0.74)" fill="none" stroke="#4A4A50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5" fill="none" fill-opacity="0"/><path d="M3.5 9.5 H20.5"/><path d="M8 3 V6.5"/><path d="M16 3 V6.5"/><g fill="#4A4A50" stroke="none"><circle cx="8" cy="13.2" r="1.1"/><circle cx="12" cy="13.2" r="1.1"/><circle cx="16" cy="13.2" r="1.1"/><circle cx="8" cy="17" r="1.1"/><circle cx="12" cy="17" r="1.1"/></g></g>
+<text x="456.9" y="505.5" font-size="13" font-weight="400" fill="#1D1D1F" text-anchor="start" >New Event</text>
+<g transform="translate(431.9,516.0) scale(0.74)" fill="none" stroke="#4A4A50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13.5" height="12" rx="3" fill="none"/><path d="M16 10.5 L21.5 7.5 V16.5 L16 13.5 Z" fill="none"/></g>
+<text x="456.9" y="529.5" font-size="13" font-weight="400" fill="#1D1D1F" text-anchor="start" >Start Instant Meeting</text>
+<g transform="translate(431.9,540.0) scale(0.74)" fill="none" stroke="#4A4A50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15 L20 20"/></g>
+<text x="456.9" y="553.5" font-size="13" font-weight="400" fill="#1D1D1F" text-anchor="start" >Search Drive…</text>
+<line x1="418.9" y1="566.5" x2="704.9" y2="566.5" stroke="#000" stroke-opacity="0.1"/>
+<path d="M416.9 584.0 L419.7 587.0 L425.4 580.2" fill="none" stroke="#1D1D1F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(431.9,575.0) scale(0.74)" fill="none" stroke="#4A4A50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5 V11 A6 6 0 0 1 18 11 V16.5 L19.5 18 H4.5 Z" fill="none"/><path d="M10 20.5 A2.2 2.2 0 0 0 14 20.5"/></g>
+<text x="456.9" y="588.5" font-size="13" font-weight="400" fill="#1D1D1F" text-anchor="start" >Full-Screen Meeting Reminder</text>
+<path d="M416.9 608.0 L419.7 611.0 L425.4 604.2" fill="none" stroke="#1D1D1F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(431.9,599.0) scale(0.74)" fill="none" stroke="#4A4A50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="none"/><path d="M5.5 11 A6.5 6.5 0 0 0 18.5 11"/><path d="M12 17.5 V21"/><path d="M4 3.5 L20 19.5"/></g>
+<text x="456.9" y="612.5" font-size="13" font-weight="400" fill="#1D1D1F" text-anchor="start" >Join Meetings with Mic Muted</text>
+<line x1="418.9" y1="625.5" x2="704.9" y2="625.5" stroke="#000" stroke-opacity="0.1"/>
+<g transform="translate(431.9,634.0) scale(0.74)" fill="none" stroke="#4A4A50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 9 H21"/></g>
+<text x="456.9" y="647.5" font-size="13" font-weight="400" fill="#1D1D1F" text-anchor="start" >Open GDesk</text>
+<text x="702.9" y="647.5" font-size="13" font-weight="400" fill="#A1A1A6" text-anchor="end" >⌘O</text>
+<g transform="translate(431.9,658.0) scale(0.74)" fill="none" stroke="#4A4A50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 V11"/><path d="M7 6.5 A7.5 7.5 0 1 0 17 6.5"/></g>
+<text x="456.9" y="671.5" font-size="13" font-weight="400" fill="#1D1D1F" text-anchor="start" >Quit GDesk</text>
+<text x="702.9" y="671.5" font-size="13" font-weight="400" fill="#A1A1A6" text-anchor="end" >⌘Q</text>
+</g>
+</svg>

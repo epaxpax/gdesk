@@ -9,7 +9,7 @@ protocol WebPaneRouter: AnyObject {
     func paneDidFinishFirstLoad(_ pane: WebPane)
     func pane(_ pane: WebPane, notifyTitle title: String, body: String, target: String?, icon: URL?)
     func pane(_ pane: WebPane, statusChanged label: String)
-    func pane(_ pane: WebPane, unreadConversations: [(id: String, name: String)])
+    func pane(_ pane: WebPane, unreadConversations: [(id: String, name: String)], meetings: [(id: String, name: String)])
     func pane(_ pane: WebPane, callActive: Bool, frame: String)
     func pane(_ pane: WebPane, ringing: Bool, caller: String, icon: URL?)
     func pane(_ pane: WebPane, adoptCallPopup configuration: WKWebViewConfiguration) -> WKWebView?
@@ -32,6 +32,7 @@ final class WebPane: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessa
     private(set) var loadedAt = Date.distantPast
     var baselineMB: Int?
     private var didFinishFirstLoad = false
+    private var fileViewers = 0
     private var crashes: [Date] = []
     private var downloads: [ObjectIdentifier: URL] = [:]
 
@@ -56,7 +57,7 @@ final class WebPane: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessa
     func applyZoom() {
         let selector = NSSelectorFromString("_setTextZoomFactor:")
         let canTextZoom = webView.responds(to: selector)
-        let textOnly = Self.textOnlyZoom && canTextZoom
+        let textOnly = Self.textOnlyZoom && canTextZoom && fileViewers == 0
         webView.pageZoom = textOnly ? 1 : zoom
         guard canTextZoom else { return }
         typealias Setter = @convention(c) (AnyObject, Selector, Double) -> Void
@@ -80,6 +81,8 @@ final class WebPane: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessa
             WKUserScript(source: Self.notificationShim, injectionTime: .atDocumentStart, forMainFrameOnly: false))
         config.userContentController.add(WeakScriptHandler(self), name: "gdeskNotify")
         config.userContentController.add(WeakScriptHandler(self), name: "gdeskWatch")
+        config.userContentController.addUserScript(
+            WKUserScript(source: Watchers.fileViewer, injectionTime: .atDocumentEnd, forMainFrameOnly: false))
         if service == .meet {
             config.userContentController.addUserScript(
                 WKUserScript(source: Watchers.rtcHook, injectionTime: .atDocumentStart, forMainFrameOnly: true))
@@ -105,6 +108,7 @@ final class WebPane: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessa
         view.navigationDelegate = self
         view.uiDelegate = self
         view.allowsBackForwardNavigationGestures = true
+        view.allowsMagnification = true
         view.translatesAutoresizingMaskIntoConstraints = false
         view.isInspectable = true
         (view as? DropWebView)?.dropsToComposer = service == .chat || service == .meet
@@ -255,9 +259,11 @@ final class WebPane: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessa
             Self.log.notice("watch-unread \(self.service.title, privacy: .public): \(self.externalUnread ?? -1)")
             router?.paneTitleChanged(self)
         case "unreadList":
-            let items = (dict["items"] as? [[String]] ?? []).compactMap { $0.count == 2 ? (id: $0[0], name: $0[1]) : nil }
-            Self.log.notice("watch-unreadlist \(items.map(\.name).joined(separator: ", "), privacy: .private)")
-            router?.pane(self, unreadConversations: items)
+            let rows = (dict["items"] as? [[String]] ?? []).filter { $0.count >= 2 }
+            let items = rows.map { (id: $0[0], name: $0[1]) }
+            let meetings = rows.filter { $0.count > 2 && $0[2] == "1" }.map { (id: $0[0], name: $0[1]) }
+            Self.log.notice("watch-unreadlist \(items.map(\.name).joined(separator: ", "), privacy: .private) meetings=\(meetings.count)")
+            router?.pane(self, unreadConversations: items, meetings: meetings)
         case "status":
             let label = dict["value"] as? String ?? ""
             Self.log.notice("watch-status \(label, privacy: .public)")
@@ -271,6 +277,11 @@ final class WebPane: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessa
             Self.log.notice("watch-ring \(active) \(dict["text"] as? String ?? "", privacy: .private)")
             let icon = (dict["icon"] as? String).flatMap { $0.isEmpty ? nil : URL(string: $0) }
             router?.pane(self, ringing: active, caller: dict["caller"] as? String ?? "", icon: icon)
+        case "fileviewer":
+            let open = dict["open"] as? Bool ?? false
+            fileViewers = max(0, fileViewers + (open ? 1 : -1))
+            Self.log.notice("fileviewer \(self.service.title, privacy: .public) \(origin.host, privacy: .public) open=\(open) count=\(self.fileViewers)")
+            applyZoom()
         case "frame":
             (webView as? DropWebView)?.addFrame(message.frameInfo)
         case "prejoin":
@@ -500,6 +511,7 @@ final class WebPane: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessa
     private var wasOnSignInPage = false
 
     func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
+        fileViewers = 0
         applyZoom()
         Self.log.notice("commit \(self.service.title, privacy: .public)")
         if !didFinishFirstLoad {

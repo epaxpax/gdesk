@@ -263,6 +263,7 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
         inCall = value
         onCallStateChange?(value)
         updateAppearance()
+        updateMeetChatDot()
         if value, Self.autoDND, chatStatus == .active {
             autoDNDActive = true
             setChatStatus(.dnd, minutes: 240)
@@ -590,6 +591,7 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
     }
 
     func pane(_ pane: WebPane, notifyTitle title: String, body: String, target: String?, icon: URL?) {
+        if pane.service == .chat { lastChatNotify = Date() }
         WebPane.log.notice("notify \(pane.service.title, privacy: .public): \(title, privacy: .private)")
         onMessage?(pane.service, title, body, target, icon, false)
     }
@@ -673,8 +675,48 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
         setInCall(anyCall)
     }
 
-    func pane(_ pane: WebPane, unreadConversations: [(id: String, name: String)]) {
+    func pane(_ pane: WebPane, unreadConversations: [(id: String, name: String)], meetings: [(id: String, name: String)]) {
         onChatUnreadList?(unreadConversations)
+        let fresh = meetings.filter { !meetingUnread.contains($0.id) }
+        meetingUnread = Set(meetings.map(\.id))
+        updateMeetChatDot()
+        for conversation in fresh {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 3) { [weak self] in
+                guard let self, self.meetingUnread.contains(conversation.id),
+                      Date().timeIntervalSince(self.lastChatNotify) > 6 else { return }
+                WebPane.log.notice("meeting chat unread without web notification, notifying")
+                self.onMessage?(.chat, conversation.name, L.newChat, conversation.id, nil, false)
+            }
+        }
+    }
+
+    private var meetingUnread: Set<String> = []
+    private var lastChatNotify = Date.distantPast
+
+    private func updateMeetChatDot() {
+        let show = inCall && !meetingUnread.isEmpty
+        panes[.meet]?.webView.evaluateJavaScript(Self.meetChatDotJS(show)) { _, _ in }
+    }
+
+    private static func meetChatDotJS(_ show: Bool) -> String {
+        """
+        (() => {
+          document.querySelectorAll('[data-gdesk-dot]').forEach((e) => e.remove());
+          if (!\(show)) return;
+          const buttons = [...document.querySelectorAll('button[aria-label]')].filter((b) => b.offsetParent !== null);
+          const label = (b) => b.getAttribute('aria-label');
+          const b = buttons.find((b) => /^(chat with everyone|csevegés mindenkivel)/i.test(label(b)))
+            || buttons.find((b) => /\\bchat\\b|csevegés/i.test(label(b)));
+          if (!b) return;
+          if (getComputedStyle(b).position === 'static') b.style.position = 'relative';
+          const dot = document.createElement('span');
+          dot.setAttribute('data-gdesk-dot', '');
+          dot.style.cssText = 'position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:50%;' +
+            'background:#ea4335;box-shadow:0 0 0 2px #202124;pointer-events:none;z-index:10';
+          b.appendChild(dot);
+          b.addEventListener('click', () => dot.remove(), { once: true });
+        })()
+        """
     }
 
     struct Conversation {

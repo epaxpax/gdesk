@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Helvetica, Arial, sans-serif">
+<defs>
+
+<filter id="winShadow" x="-20%" y="-20%" width="140%" height="150%">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="22"/>
+  <feOffset dy="18" result="b"/>
+  <feComponentTransfer><feFuncA type="linear" slope="0.22"/></feComponentTransfer>
+  <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<filter id="softShadow" x="-30%" y="-30%" width="160%" height="180%">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="12"/>
+  <feOffset dy="8" result="b"/>
+  <feComponentTransfer><feFuncA type="linear" slope="0.20"/></feComponentTransfer>
+  <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<filter id="tinyShadow" x="-30%" y="-30%" width="160%" height="180%">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="1.5"/>
+  <feOffset dy="1" result="b"/>
+  <feComponentTransfer><feFuncA type="linear" slope="0.18"/></feComponentTransfer>
+  <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#DCE7FB"/>
+  <stop offset="0.5" stop-color="#E9E3F8"/>
+  <stop offset="1" stop-color="#F8E6EE"/>
+</linearGradient>
+<radialGradient id="wallGlowA" cx="0.15" cy="0.1" r="0.7">
+  <stop offset="0" stop-color="#B9D3FF" stop-opacity="0.9"/>
+  <stop offset="1" stop-color="#B9D3FF" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="wallGlowB" cx="0.9" cy="0.95" r="0.6">
+  <stop offset="0" stop-color="#FFD0DF" stop-opacity="0.9"/>
+  <stop offset="1" stop-color="#FFD0DF" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="iconBg" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#1E3A8A"/>
+  <stop offset="1" stop-color="#0F172A"/>
+</linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.92"/>
+  <stop offset="1" stop-color="#F4F6FA" stop-opacity="0.86"/>
+</linearGradient>
+
+<clipPath id="winClip"><rect x="0" y="0" width="1280" height="800" rx="22"/></clipPath>
+<linearGradient id="sideGlass" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#EEF2F8"/>
+  <stop offset="1" stop-color="#E7EBF3"/>
+</linearGradient>
+<linearGradient id="callCard" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#F3F7FF"/>
+  <stop offset="1" stop-color="#EAF1FF"/>
+</linearGradient>
+</defs>
+<rect width="1440" height="920" rx="28" fill="url(#wall)"/><rect width="1440" height="920" rx="28" fill="url(#wallGlowA)"/><rect width="1440" height="920" rx="28" fill="url(#wallGlowB)"/>
+<g transform="translate(80,50)">
+<g filter="url(#winShadow)"><rect width="1280" height="800" rx="22" fill="#FFFFFF"/></g>
+<g clip-path="url(#winClip)">
+<rect x="8" y="8" width="80" height="784" rx="16" fill="url(#sideGlass)"/>
+<rect x="8.5" y="8.5" width="79" height="783" rx="15.5" fill="none" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="8" y="8" width="80" height="784" rx="16" fill="none" stroke="#000" stroke-opacity="0.05"/>
+<circle cx="28" cy="28" r="6" fill="#FF5F57" stroke="#E0443E" stroke-width="0.6"/><circle cx="48" cy="28" r="6" fill="#FEBC2E" stroke="#DEA123" stroke-width="0.6"/><circle cx="68" cy="28" r="6" fill="#28C840" stroke="#1AAB29" stroke-width="0.6"/>
+<g transform="translate(35.5,65) scale(1.04)" fill="none" stroke="#5E5E64" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5" fill="none" fill-opacity="0"/><path d="M3.5 9.5 H20.5"/><path d="M8 3 V6.5"/><path d="M16 3 V6.5"/><g fill="#5E5E64" stroke="none"><circle cx="8" cy="13.2" r="1.1"/><circle cx="12" cy="13.2" r="1.1"/><circle cx="16" cy="13.2" r="1.1"/><circle cx="8" cy="17" r="1.1"/><circle cx="12" cy="17" r="1.1"/></g></g>
+<text x="48" y="105" font-size="10.5" font-weight="500" fill="#4A4A50" text-anchor="middle" >Calendar</text>
+<g transform="translate(35.5,127) scale(1.04)" fill="none" stroke="#5E5E64" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="3" fill="none"/><path d="M4 7.5 L12 13 L20 7.5" stroke="#5E5E64"/></g>
+<text x="48" y="167" font-size="10.5" font-weight="500" fill="#4A4A50" text-anchor="middle" >Mail</text>
+<rect x="53" y="123" width="16" height="16" rx="8" fill="#FF3B30" stroke="#EEF2F8" stroke-width="2"/>
+<text x="61.0" y="135" font-size="10" font-weight="700" fill="#fff" text-anchor="middle" >3</text>
+<rect x="16" y="182" width="64" height="56" rx="12" fill="#0A7CFF" fill-opacity="0.14"/>
+<g transform="translate(35.5,189) scale(1.04)" fill="none" stroke="#0A7CFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 8.5 H18.5 A2.5 2.5 0 0 1 21 11 V16 A2.5 2.5 0 0 1 18.5 18.5 H18 V21 L15 18.5 H12 A2.5 2.5 0 0 1 9.5 16 V15.5" fill="#0A7CFF" fill-opacity="0.45" stroke-opacity="0.6"/><path d="M5.5 3.5 H13 A2.5 2.5 0 0 1 15.5 6 V11.5 A2.5 2.5 0 0 1 13 14 H8 L5 16.5 V14 A2.5 2.5 0 0 1 3 11.5 V6 A2.5 2.5 0 0 1 5.5 3.5 Z" fill="#0A7CFF"/></g>
+<text x="48" y="229" font-size="10.5" font-weight="600" fill="#0A7CFF" text-anchor="middle" >Chat</text>
+<rect x="53" y="185" width="16" height="16" rx="8" fill="#FF3B30" stroke="#EEF2F8" stroke-width="2"/>
+<text x="61.0" y="197" font-size="10" font-weight="700" fill="#fff" text-anchor="middle" >7</text>
+<g transform="translate(35.5,251) scale(1.04)" fill="none" stroke="#5E5E64" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13.5" height="12" rx="3" fill="none"/><path d="M16 10.5 L21.5 7.5 V16.5 L16 13.5 Z" fill="none"/></g>
+<text x="48" y="291" font-size="10.5" font-weight="500" fill="#4A4A50" text-anchor="middle" >Meet</text>
+<g transform="translate(35.5,313) scale(1.04)" fill="none" stroke="#5E5E64" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 A2 2 0 0 1 5 5.5 H9.5 L11.5 7.5 H19 A2 2 0 0 1 21 9.5 V17 A2 2 0 0 1 19 19 H5 A2 2 0 0 1 3 17 Z" fill="none"/></g>
+<text x="48" y="353" font-size="10.5" font-weight="500" fill="#4A4A50" text-anchor="middle" >Drive</text>
+<rect x="96" y="0" width="1184" height="56" fill="#FFFFFF"/>
+<g filter="url(#tinyShadow)"><rect x="108" y="12" width="76" height="32" rx="16" fill="url(#glass)" stroke="#000" stroke-opacity="0.07"/></g>
+<g transform="translate(116,16) scale(1.0)" fill="none" stroke="#3A3A3F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5 L8 12 L14.5 19"/></g>
+<g transform="translate(152,16) scale(1.0)" fill="none" stroke="#B5B5BA" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5 L16 12 L9.5 19"/></g>
+<text x="200" y="34" font-size="15" font-weight="700" fill="#1D1D1F" text-anchor="start" >Chat</text>
+<g filter="url(#tinyShadow)"><rect x="1236" y="12" width="32" height="32" rx="16" fill="url(#glass)" stroke="#000" stroke-opacity="0.07"/></g>
+<g transform="translate(1240,16) scale(1.0)" fill="none" stroke="#3A3A3F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12 A7 7 0 1 1 16.5 6.6"/><path d="M17.2 3 V7.2 H13"/></g>
+<g filter="url(#tinyShadow)"><rect x="1108" y="12" width="118" height="32" rx="16" fill="url(#glass)" stroke="#000" stroke-opacity="0.07"/></g>
+<g transform="translate(1116,16) scale(0.92)" fill="none" stroke="#3A3A3F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12 H19"/></g>
+<text x="1167" y="33" font-size="12.5" font-weight="500" fill="#3A3A3F" text-anchor="middle" >100%</text>
+<g transform="translate(1196,16) scale(0.92)" fill="none" stroke="#3A3A3F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5 V19"/><path d="M5 12 H19"/></g>
+<line x1="1145" y1="20" x2="1145" y2="36" stroke="#000" stroke-opacity="0.1"/>
+<line x1="1189" y1="20" x2="1189" y2="36" stroke="#000" stroke-opacity="0.1"/>
+<rect x="104" y="64" width="320" height="728" rx="14" fill="#F6F7FA"/>
+<rect x="116" y="76" width="252" height="34" rx="17" fill="#FFFFFF" stroke="#000" stroke-opacity="0.08"/>
+<g transform="translate(126,81) scale(1.0)" fill="none" stroke="#A1A1A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15 L20 20"/></g>
+<text x="154" y="98" font-size="13" font-weight="400" fill="#A1A1A6" text-anchor="start" >Search conversations</text>
+<circle cx="395" cy="93" r="17" fill="#0A7CFF"/>
+<g transform="translate(383.5,81.5) scale(0.96)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.5 H6 A2 2 0 0 0 4 6.5 V18 A2 2 0 0 0 6 20 H17.5 A2 2 0 0 0 19.5 18 V13"/><path d="M17.5 3.5 L20.5 6.5 L12.5 14.5 L9 15 L9.5 11.5 Z"/></g>
+<text x="120" y="136" font-size="10.5" font-weight="700" fill="#A1A1A6" text-anchor="start" letter-spacing="0.6">PINNED</text>
+<rect x="112" y="148" width="304" height="60" rx="12" fill="#FFFFFF" stroke="#000" stroke-opacity="0.05"/>
+<rect x="112" y="148" width="304" height="60" rx="12" fill="#0A7CFF" fill-opacity="0.07"/>
+<rect x="124" y="160" width="36" height="36" rx="11" fill="#7C5CFF"/>
+<text x="142" y="183" font-size="13" font-weight="600" fill="#fff" text-anchor="middle" >DT</text>
+<text x="172" y="174" font-size="13.5" font-weight="700" fill="#1D1D1F" text-anchor="start" >Design Team</text>
+<text x="172" y="193" font-size="12.5" font-weight="500" fill="#3C3C43" text-anchor="start" >Bence: New mockups are up</text>
+<text x="406" y="174" font-size="11.5" font-weight="500" fill="#0A7CFF" text-anchor="end" >9:42</text>
+<rect x="388" y="181" width="18" height="18" rx="9" fill="#0A7CFF"/>
+<text x="397" y="194" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle" >4</text>
+<circle cx="142" cy="242" r="18" fill="#FF7A59"/><text x="142" y="246.68" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">AK</text>
+<text x="172" y="238" font-size="13.5" font-weight="700" fill="#1D1D1F" text-anchor="start" >Anna Kovács</text>
+<text x="172" y="257" font-size="12.5" font-weight="500" fill="#3C3C43" text-anchor="start" >Ready for the demo?</text>
+<text x="406" y="238" font-size="11.5" font-weight="500" fill="#0A7CFF" text-anchor="end" >9:38</text>
+<rect x="388" y="245" width="18" height="18" rx="9" fill="#0A7CFF"/>
+<text x="397" y="258" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle" >2</text>
+<rect x="124" y="288" width="36" height="36" rx="11" fill="#14B8A6"/>
+<text x="142" y="311" font-size="13" font-weight="600" fill="#fff" text-anchor="middle" >SP</text>
+<text x="172" y="302" font-size="13.5" font-weight="700" fill="#1D1D1F" text-anchor="start" >Sprint Planning</text>
+<text x="172" y="321" font-size="12.5" font-weight="500" fill="#3C3C43" text-anchor="start" >Csilla: Updated the board</text>
+<text x="406" y="302" font-size="11.5" font-weight="500" fill="#0A7CFF" text-anchor="end" >9:15</text>
+<rect x="388" y="309" width="18" height="18" rx="9" fill="#0A7CFF"/>
+<text x="397" y="322" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle" >1</text>
+<text x="120" y="362" font-size="10.5" font-weight="700" fill="#A1A1A6" text-anchor="start" letter-spacing="0.6">RECENT</text>
+<circle cx="142" cy="404" r="18" fill="#3B82F6"/><text x="142" y="408.68" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">BT</text>
+<text x="172" y="400" font-size="13.5" font-weight="500" fill="#1D1D1F" text-anchor="start" >Bence Tóth</text>
+<text x="172" y="419" font-size="12.5" font-weight="400" fill="#6E6E73" text-anchor="start" >You: Thanks, looks great!</text>
+<text x="406" y="400" font-size="11.5" font-weight="400" fill="#A1A1A6" text-anchor="end" >Yesterday</text>
+<rect x="124" y="450" width="36" height="36" rx="11" fill="#F59E0B"/>
+<text x="142" y="473" font-size="13" font-weight="600" fill="#fff" text-anchor="middle" >PO</text>
+<text x="172" y="464" font-size="13.5" font-weight="500" fill="#1D1D1F" text-anchor="start" >Platform Ops</text>
+<text x="172" y="483" font-size="12.5" font-weight="400" fill="#6E6E73" text-anchor="start" >Dániel: Deploy finished</text>
+<text x="406" y="464" font-size="11.5" font-weight="400" fill="#A1A1A6" text-anchor="end" >Yesterday</text>
+<circle cx="142" cy="532" r="18" fill="#EC4899"/><text x="142" y="536.68" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">EV</text>
+<text x="172" y="528" font-size="13.5" font-weight="500" fill="#1D1D1F" text-anchor="start" >Eszter Varga</text>
+<text x="172" y="547" font-size="12.5" font-weight="400" fill="#6E6E73" text-anchor="start" >Can we move our 1:1?</text>
+<text x="406" y="528" font-size="11.5" font-weight="400" fill="#A1A1A6" text-anchor="end" >Fri</text>
+<circle cx="142" cy="596" r="18" fill="#10B981"/><text x="142" y="600.68" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">GH</text>
+<text x="172" y="592" font-size="13.5" font-weight="500" fill="#1D1D1F" text-anchor="start" >Gábor Horváth</text>
+<text x="172" y="611" font-size="12.5" font-weight="400" fill="#6E6E73" text-anchor="start" >Sent the invoice draft</text>
+<text x="406" y="592" font-size="11.5" font-weight="400" fill="#A1A1A6" text-anchor="end" >Thu</text>
+<rect x="124" y="642" width="36" height="36" rx="11" fill="#8B5CF6"/>
+<text x="142" y="665" font-size="13" font-weight="600" fill="#fff" text-anchor="middle" >RS</text>
+<text x="172" y="656" font-size="13.5" font-weight="500" fill="#1D1D1F" text-anchor="start" >Roadmap Sync</text>
+<text x="172" y="675" font-size="12.5" font-weight="400" fill="#6E6E73" text-anchor="start" >Notes from last week</text>
+<text x="406" y="656" font-size="11.5" font-weight="400" fill="#A1A1A6" text-anchor="end" >Wed</text>
+<rect x="440" y="64" width="40" height="40" rx="12" fill="#7C5CFF"/>
+<text x="460" y="89" font-size="14" font-weight="600" fill="#fff" text-anchor="middle" >DT</text>
+<text x="494" y="82" font-size="16" font-weight="700" fill="#1D1D1F" text-anchor="start" >Design Team</text>
+<text x="494" y="100" font-size="12" font-weight="400" fill="#6E6E73" text-anchor="start" >6 members · Space</text>
+<g filter="url(#tinyShadow)"><circle cx="1244" cy="84" r="16" fill="url(#glass)" stroke="#000" stroke-opacity="0.07"/></g>
+<g transform="translate(1233,73) scale(0.92)" fill="none" stroke="#3A3A3F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><g fill="#3A3A3F" stroke="none"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></g></g>
+<g filter="url(#tinyShadow)"><circle cx="1200" cy="84" r="16" fill="url(#glass)" stroke="#000" stroke-opacity="0.07"/></g>
+<g transform="translate(1189,73) scale(0.92)" fill="none" stroke="#3A3A3F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15 L20 20"/></g>
+<g filter="url(#tinyShadow)"><circle cx="1156" cy="84" r="16" fill="url(#glass)" stroke="#000" stroke-opacity="0.07"/></g>
+<g transform="translate(1145,73) scale(0.92)" fill="none" stroke="#3A3A3F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13.5" height="12" rx="3" fill="none"/><path d="M16 10.5 L21.5 7.5 V16.5 L16 13.5 Z" fill="none"/></g>
+<line x1="440" y1="120" x2="1264" y2="120" stroke="#000" stroke-opacity="0.07"/>
+<rect x="818.0" y="136" width="68" height="22" rx="11" fill="#F2F3F6"/>
+<text x="852.0" y="151" font-size="11.5" font-weight="600" fill="#6E6E73" text-anchor="middle" >Today</text>
+<circle cx="458" cy="190" r="16" fill="#FF7A59"/><text x="458" y="194.14" font-size="11.5" font-weight="600" fill="#fff" text-anchor="middle">AK</text><text x="486" y="184" font-size="13" font-weight="650" fill="#1D1D1F" text-anchor="start" >Anna Kovács<tspan dx="8" font-size="11.5" font-weight="400" fill="#A1A1A6">9:31</tspan></text><rect x="486" y="192" width="445.06" height="35" rx="16" fill="#F1F3F7"/><text x="500" y="216" font-size="13.5" font-weight="400" fill="#1D1D1F" text-anchor="start" >Morning! I pushed the new onboarding flow to the shared folder.</text>
+<rect x="486" y="233" width="325.9" height="35" rx="16" fill="#F1F3F7"/><text x="500" y="257" font-size="13.5" font-weight="400" fill="#1D1D1F" text-anchor="start" >Could everyone take a look before the review?</text>
+<rect x="486" y="276" width="300" height="60" rx="14" fill="#FFFFFF" stroke="#000" stroke-opacity="0.09"/>
+<rect x="498" y="288" width="36" height="36" rx="9" fill="#FFE8E3"/>
+<g transform="translate(504,294) scale(1.0)" fill="none" stroke="#F2552C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3 H14 L19 8 V19 A2 2 0 0 1 17 21 H7 A2 2 0 0 1 5 19 V5 A2 2 0 0 1 7 3 Z"/><path d="M14 3 V8 H19"/></g>
+<text x="546" y="303" font-size="13" font-weight="600" fill="#1D1D1F" text-anchor="start" >Onboarding-flow-v3.pdf</text>
+<text x="546" y="321" font-size="11.5" font-weight="400" fill="#6E6E73" text-anchor="start" >PDF · 2.4 MB</text>
+<circle cx="458" cy="372" r="16" fill="#3B82F6"/><text x="458" y="376.14" font-size="11.5" font-weight="600" fill="#fff" text-anchor="middle">BT</text><text x="486" y="366" font-size="13" font-weight="650" fill="#1D1D1F" text-anchor="start" >Bence Tóth<tspan dx="8" font-size="11.5" font-weight="400" fill="#A1A1A6">9:40</tspan></text><rect x="486" y="374" width="365.62" height="54" rx="16" fill="#F1F3F7"/><text x="500" y="398" font-size="13.5" font-weight="400" fill="#1D1D1F" text-anchor="start" >New mockups are in the folder too. The empty states</text><text x="500" y="417" font-size="13.5" font-weight="400" fill="#1D1D1F" text-anchor="start" >finally feel right.</text>
+<text x="1264" y="458" font-size="11.5" font-weight="400" fill="#A1A1A6" text-anchor="end" >9:41</text><rect x="911.62" y="466" width="352.38" height="35" rx="16" fill="#0A7CFF"/><text x="925.62" y="490" font-size="13.5" font-weight="400" fill="#fff" text-anchor="start" >Nice work, both of you! I'll go through them now.</text>
+<circle cx="458" cy="541" r="16" fill="#14B8A6"/><text x="458" y="545.14" font-size="11.5" font-weight="600" fill="#fff" text-anchor="middle">CN</text>
+<text x="486" y="535" font-size="13" font-weight="650" fill="#1D1D1F" text-anchor="start" >Csilla Nagy<tspan dx="8" font-size="11.5" font-weight="400" fill="#A1A1A6">9:42</tspan></text>
+<rect x="486" y="543" width="360" height="84" rx="16" fill="url(#callCard)" stroke="#0A7CFF" stroke-opacity="0.18"/>
+<rect x="500" y="559" width="52" height="52" rx="12" fill="#FFFFFF" stroke="#000" stroke-opacity="0.06"/>
+<text x="526" y="577" font-size="10" font-weight="700" fill="#FF3B30" text-anchor="middle" >NOV</text>
+<text x="526" y="601" font-size="21" font-weight="600" fill="#1D1D1F" text-anchor="middle" >29</text>
+<text x="566" y="579" font-size="14.5" font-weight="700" fill="#1D1D1F" text-anchor="start" >Design Review</text>
+<text x="566" y="599" font-size="12.5" font-weight="400" fill="#6E6E73" text-anchor="start" >Today · 10:00 – 10:45</text>
+<rect x="764" y="569" width="66" height="32" rx="16" fill="#0A7CFF"/>
+<text x="797" y="590" font-size="13" font-weight="600" fill="#fff" text-anchor="middle" >Join</text>
+<circle cx="458" cy="661" r="14" fill="#EC4899"/><text x="458" y="664.6" font-size="10" font-weight="600" fill="#fff" text-anchor="middle">EV</text>
+<rect x="482" y="647" width="56" height="28" rx="14" fill="#F1F3F7"/>
+<circle cx="498" cy="661" r="3.2" fill="#9A9AA0" fill-opacity="0.9"/>
+<circle cx="510" cy="661" r="3.2" fill="#9A9AA0" fill-opacity="0.65"/>
+<circle cx="522" cy="661" r="3.2" fill="#9A9AA0" fill-opacity="0.4"/>
+<text x="548" y="666" font-size="11.5" font-weight="400" fill="#A1A1A6" text-anchor="start" >Eszter is typing…</text>
+<g filter="url(#tinyShadow)"><rect x="440" y="726" width="824" height="50" rx="25" fill="#FFFFFF" stroke="#000" stroke-opacity="0.09"/></g>
+<g transform="translate(454,739) scale(1.0)" fill="none" stroke="#6E6E73" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5 V19"/><path d="M5 12 H19"/></g>
+<text x="490" y="756" font-size="14" font-weight="400" fill="#A1A1A6" text-anchor="start" >Message Design Team</text>
+<g transform="translate(1148,739) scale(1.0)" fill="none" stroke="#6E6E73" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14 A4.5 4.5 0 0 0 15.5 14"/><g fill="#6E6E73" stroke="none"><circle cx="9.3" cy="10" r="1.1"/><circle cx="14.7" cy="10" r="1.1"/></g></g>
+<g transform="translate(1182,739) scale(1.0)" fill="none" stroke="#6E6E73" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5 L12.5 19 A4.6 4.6 0 0 1 6 12.5 L13.5 5 A3 3 0 0 1 17.8 9.3 L10.6 16.5 A1.5 1.5 0 0 1 8.5 14.4 L15 8"/></g>
+<circle cx="1239" cy="751" r="17" fill="#0A7CFF"/>
+<g transform="translate(1227,739.5) scale(0.95)" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 L20 4.5 L15.5 20 L11.5 13 Z" fill="#fff"/></g>
+</g>
+<rect x="0.5" y="0.5" width="1279" height="799" rx="21.5" fill="none" stroke="#000" stroke-opacity="0.12"/>
+</g>
+</svg>

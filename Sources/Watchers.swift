@@ -16,6 +16,9 @@ enum Watchers {
         return row.innerText.split('\\n').map((s) => s.trim()).find((s) => s && !presence.test(s) && !isMeta(s)) || '';
       };
       const isMeta = (s) => /^press tab|^summarize$|^close$|^(now|most|yesterday|tegnap)$|^\\d+\\s*(min|mins|perc|h|hr|ó|óra)$|^\\d{1,2}:\\d{2}/i.test(s);
+      const isMeeting = (row) => /meeting conversation/i.test([row.innerText,
+        ...[...row.querySelectorAll('[aria-label],[data-tooltip],[title]')].map((e) =>
+          e.getAttribute('aria-label') || e.getAttribute('data-tooltip') || e.title)].join('\n'));
       const scan = () => {
         let visibleUnread = 0;
         const unreadRows = new Map();
@@ -23,7 +26,7 @@ enum Watchers {
           if (row.offsetParent === null) return;
           visibleUnread++;
           const id = row.getAttribute('data-group-id');
-          if (!unreadRows.has(id)) unreadRows.set(id, nameOf(row));
+          if (!unreadRows.has(id)) unreadRows.set(id, [nameOf(row), isMeeting(row) ? '1' : '']);
         });
         const icon = document.querySelector('link[rel~="icon"]');
         const href = icon ? icon.href : '';
@@ -35,8 +38,9 @@ enum Watchers {
           if (m) { unread = href.includes('no_dot') ? 0 : Number(m[1]); break; }
         }
         if (unread !== lastCount) { lastCount = unread; post({ type: 'unread', count: unread }); }
-        const list = JSON.stringify([...unreadRows].slice(0, 10));
-        if (list !== lastList) { lastList = list; post({ type: 'unreadList', items: [...unreadRows].slice(0, 10) }); }
+        const items = [...unreadRows].slice(0, 10).map(([id, [name, meeting]]) => [id, name, meeting]);
+        const list = JSON.stringify(items);
+        if (list !== lastList) { lastList = list; post({ type: 'unreadList', items }); }
         const statusButton = document.querySelector('[role="button"][aria-label^="Status:"]');
         const status = statusButton ? statusButton.getAttribute('aria-label') : '';
         if (status !== lastStatus) { lastStatus = status; post({ type: 'status', value: status }); }
@@ -55,7 +59,7 @@ enum Watchers {
       const row = 'span[role="listitem"][data-group-id]';
       const style = document.createElement('style');
       style.textContent = `
-        [data-section-type="1"] ${row}[data-group-id^="space/"] > * { opacity: 0.5; transition: opacity 0.15s; }
+        [data-section-type="1"] ${row}[data-group-id^="space/"]:not([data-is-unread="true"]) > * { opacity: 0.5; transition: opacity 0.15s; }
         [data-section-type="1"] ${row}[data-group-id^="space/"]:hover > * { opacity: 1; }
         img[data-gdesk-avatar] { transform-origin: center; }
       `;
@@ -191,6 +195,29 @@ enum Watchers {
       window.RTCPeerConnection = Wrapped;
       setInterval(() => { if (pcs.size) report(); }, 3000);
       window.addEventListener('pagehide', () => { pcs.clear(); report(); });
+    })();
+    """
+
+    static let fileViewer = """
+    (() => {
+      const framed = window !== window.top && /fileview|viewerng/.test(location.href);
+      const label = () => {
+        const n = document.evaluate("//*[starts-with(normalize-space(text()), 'apps-fileview.')]", document.body || document,
+          null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
+        return !!n && n.getClientRects().length > 0;
+      };
+      let open = false, timer = 0;
+      const post = (v) => {
+        if (v === open) return;
+        open = v;
+        try { window.webkit.messageHandlers.gdeskWatch.postMessage({ type: 'fileviewer', open: v }); } catch (e) {}
+      };
+      const check = () => { timer = 0; post(framed || label()); };
+      window.addEventListener('pagehide', () => post(false));
+      check();
+      if (framed || !document.body) return;
+      new MutationObserver(() => { if (!timer) timer = setTimeout(check, 400); })
+        .observe(document.body, { childList: true, subtree: true });
     })();
     """
 

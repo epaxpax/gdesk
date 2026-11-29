@@ -1,5 +1,6 @@
 import AppKit
 import EventKit
+import UserNotifications
 
 struct Meeting {
     let id: String
@@ -21,6 +22,7 @@ final class CalendarService: NSObject {
 
     private(set) var access: Access = .unknown
     private(set) var meetings: [Meeting] = []
+    private(set) var hasGoogleCalendar = true
 
     var onChange: (() -> Void)?
     var onAlert: ((Meeting) -> Void)?
@@ -31,6 +33,15 @@ final class CalendarService: NSObject {
     }
 
     static let alertLeadTime: TimeInterval = 60
+
+    static let internetAccountsURL = URL(string: "x-apple.systempreferences:com.apple.Internet-Accounts-Settings.extension")!
+
+    static func openInternetAccounts() {
+        if !NSWorkspace.shared.open(internetAccountsURL),
+           let fallback = URL(string: "x-apple.systempreferences:com.apple.preferences.internetaccounts") {
+            NSWorkspace.shared.open(fallback)
+        }
+    }
 
     func start() {
         store.requestFullAccessToEvents { [weak self] granted, _ in
@@ -78,6 +89,8 @@ final class CalendarService: NSObject {
                 Meeting(id: $0.calendarItemIdentifier, title: $0.title ?? L.untitled,
                         start: $0.startDate, end: $0.endDate, meetURL: Self.meetLink(in: $0))
             }
+        hasGoogleCalendar = meetings.contains { $0.meetURL != nil } || store.calendars(for: .event).contains(where: Self.isGoogle)
+        checkGoogleHint()
         checkAlerts(now: now)
         onChange?()
     }
@@ -88,6 +101,25 @@ final class CalendarService: NSObject {
 
     var nextJoinable: Meeting? {
         meetings.first { $0.meetURL != nil && $0.start.timeIntervalSinceNow < 15 * 60 }
+    }
+
+    private static func isGoogle(_ calendar: EKCalendar) -> Bool {
+        guard calendar.source.sourceType == .calDAV else { return false }
+        let names = [calendar.source.title, calendar.title].map { $0.lowercased() }
+        return names.contains { $0.contains("google") || $0.contains("gmail.com") } || calendar.title.contains("@")
+    }
+
+    private func checkGoogleHint() {
+        let key = "googleCalendarHintShown"
+        guard !hasGoogleCalendar, !UserDefaults.standard.bool(forKey: key) else { return }
+        UNUserNotificationCenter.current().getNotificationSettings { settings in
+            guard settings.authorizationStatus == .authorized else { return }
+            DispatchQueue.main.async {
+                guard !UserDefaults.standard.bool(forKey: key) else { return }
+                UserDefaults.standard.set(true, forKey: key)
+                Notifier.shared.googleCalendarMissing()
+            }
+        }
     }
 
     private static func declined(_ event: EKEvent) -> Bool {

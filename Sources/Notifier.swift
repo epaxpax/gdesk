@@ -120,6 +120,14 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
         post(content)
     }
 
+    func googleCalendarMissing() {
+        let content = UNMutableNotificationContent()
+        content.title = L.noGoogleCalendarTitle
+        content.body = L.noGoogleCalendarBody
+        content.userInfo = ["settings": CalendarService.internetAccountsURL.absoluteString]
+        post(content)
+    }
+
     func warning(_ text: String) {
         let content = UNMutableNotificationContent()
         content.title = "GDesk"
@@ -170,6 +178,8 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
         DispatchQueue.main.async {
             if let string = info["url"] as? String, let url = URL(string: string) {
                 self.onJoin?(url)
+            } else if info["settings"] != nil {
+                CalendarService.openInternetAccounts()
             } else if let path = info["file"] as? String {
                 NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: path)])
             } else if let raw = info["service"] as? Int, let service = Service(rawValue: raw) {

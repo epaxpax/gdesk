@@ -83,7 +83,12 @@ enum L {
     static var today: String { t("Today", "Ma") }
     static var tomorrow: String { t("Tomorrow", "Holnap") }
     static var noMoreMeetings: String { t("No more meetings today", "Nincs több mai meeting") }
-    static var calendarHint: String { t("Tip: add your Google account to the Calendar app", "Tipp: a Google-fiókot add hozzá a Naptár apphoz") }
+    static var addGoogleAccount: String { t("Add Your Google Account to Calendar…", "Google-fiók hozzáadása a Naptárhoz…") }
+    static var noGoogleCalendarTitle: String { t("No Google calendar found", "Nincs Google-naptár") }
+    static var noGoogleCalendarBody: String {
+        t("Add your Google account in System Settings → Internet Accounts with Calendars on, so meetings show up in the menu bar.",
+          "Add hozzá a Google-fiókodat a Rendszerbeállítások → Internetes fiókok alatt, a Naptárak bekapcsolásával, hogy a meetingek megjelenjenek a menüsoron.")
+    }
     static var loadingCalendar: String { t("Loading calendar…", "Naptár betöltése…") }
     static var grantCalendar: String { t("Allow Calendar Access…", "Naptár-hozzáférés engedélyezése…") }
     static var join: String { t("Join", "Csatlakozás") }
