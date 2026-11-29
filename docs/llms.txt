@@ -43,7 +43,7 @@
 ## Privacy
 - No telemetry, analytics or crash reporting, no server of its own
 - Talks only to Google and to the GitHub API (release check)
-- The website uses no analytics and no cookies
+- The website uses GoatCounter (privacy-friendly analytics, no cookies, no personal data)
 
 ## Other apps by the same author
 - Transmission Remote GUI: https://epaxpax.github.io/transmission-remote-gui/ — native SwiftUI macOS remote for the Transmission BitTorrent daemon
