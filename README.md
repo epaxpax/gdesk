@@ -143,13 +143,6 @@ That's it: the cask removes the download quarantine, so GDesk starts right away.
 Or download the latest `GDesk-x.y.z.dmg` from [Releases](https://github.com/epaxpax/gdesk/releases)
 and drag `GDesk.app` to `/Applications`.
 
-With the DMG, macOS blocks the first launch because GDesk is not notarized. Open it once, then allow it in
-**System Settings → Privacy & Security → Open Anyway**. Or remove the quarantine flag in Terminal:
-
-```sh
-xattr -dr com.apple.quarantine /Applications/GDesk.app
-```
-
 ## First launch and permissions
 
 ![The macOS permission prompts GDesk asks for](docs/images/permissions.svg)
@@ -276,8 +269,8 @@ version and SHA-256 of the cask in a sibling `homebrew-tap` checkout (`Casks/gde
 - **Google can change its UI.** The in-page observers rely on the current Chat, Gmail and Meet pages.
   When Google changes them, notifications, the red dot, status sync or the join-muted options may stop
   working until GDesk is updated.
-- **Not notarized.** With the DMG you have to allow the first launch manually (see Install). The
-  Homebrew cask does this for you.
+- **Not notarized.** The Homebrew install handles this; with the DMG macOS asks once before the first
+  launch.
 - Only the first signed-in Google account (`/u/0/`) is used.
 
 ## Disclaimer

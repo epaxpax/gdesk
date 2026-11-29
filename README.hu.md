@@ -149,14 +149,6 @@ Vagy töltsd le a legfrissebb `GDesk-x.y.z.dmg` fájlt a
 [Releases](https://github.com/epaxpax/gdesk/releases) oldalról, és húzd a `GDesk.app`-ot az
 `/Applications` mappába.
 
-DMG-ből telepítve a macOS az első indítást letiltja, mert a GDesk nincs notarizálva. Nyisd meg egyszer, aztán
-engedélyezd a **Rendszerbeállítások → Adatvédelem és biztonság → Megnyitás mindenképp** gombbal. Vagy
-vedd le a karantén-jelölést a Terminálban:
-
-```sh
-xattr -dr com.apple.quarantine /Applications/GDesk.app
-```
-
 ## Első indítás és engedélyek
 
 ![A GDesk által kért macOS-engedélyek ablakai](docs/images/permissions.svg)
@@ -285,8 +277,8 @@ verziót meg az SHA-256-ot a mellette lévő `homebrew-tap` klón `Casks/gdesk.r
 - **A Google változtathat a felületen.** Az oldalba injektált figyelők a Chat, a Gmail és a Meet
   jelenlegi felületére épülnek. Ha a Google átalakítja őket, az értesítések, a piros pötty, az
   állapotszinkron vagy a némított csatlakozás leállhat, amíg a GDesk frissítést nem kap.
-- **Nincs notarizálva.** DMG-ből telepítve az első indítást kézzel kell engedélyezni (lásd Telepítés).
-  A Homebrew-s telepítés ezt elintézi helyetted.
+- **Nincs notarizálva.** A Homebrew-s telepítés ezt elintézi; DMG-ből telepítve a macOS az első
+  indítás előtt egyszer rákérdez.
 - Csak az elsőként bejelentkezett Google-fiókot (`/u/0/`) használja.
 
 ## Jogi nyilatkozat
