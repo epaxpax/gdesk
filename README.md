@@ -125,6 +125,7 @@ app.
 With Homebrew:
 
 ```sh
+brew trust epaxpax/tap
 brew install --cask epaxpax/tap/gdesk
 ```
 

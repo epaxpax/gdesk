@@ -130,6 +130,7 @@ API-kulcs, és OAuth-app sincs mögötte.
 Homebrew-val:
 
 ```sh
+brew trust epaxpax/tap
 brew install --cask epaxpax/tap/gdesk
 ```
 
