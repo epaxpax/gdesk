@@ -1,8 +1,13 @@
 # GDesk
 
-[Magyar leírás](README.hu.md)
+[![CI](https://github.com/epaxpax/gdesk/actions/workflows/ci.yml/badge.svg)](https://github.com/epaxpax/gdesk/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/epaxpax/gdesk/actions/workflows/codeql.yml/badge.svg)](https://github.com/epaxpax/gdesk/actions/workflows/codeql.yml)
+[![Latest release](https://img.shields.io/github/v/release/epaxpax/gdesk)](https://github.com/epaxpax/gdesk/releases/latest)
+![Platform: macOS 26+, Apple Silicon](https://img.shields.io/badge/platform-macOS%2026%2B%20%C2%B7%20Apple%20Silicon-black?logo=apple)
+![Swift, AppKit](https://img.shields.io/badge/Swift-AppKit-F05138?logo=swift&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-[![CI](https://github.com/epaxpax/gdesk/actions/workflows/ci.yml/badge.svg)](https://github.com/epaxpax/gdesk/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/epaxpax/gdesk)](https://github.com/epaxpax/gdesk/releases/latest) ![macOS 26+](https://img.shields.io/badge/macOS-26%2B-blue) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+**[Website](https://epaxpax.github.io/gdesk/)** · *Languages: English | [Magyar](README.hu.md)*
 
 GDesk is a lightweight, native macOS app for Google Workspace. Calendar, Gmail, Chat, Meet and Drive
 live in one window with a sidebar, and a menu bar item shows your next meeting, a countdown and your
@@ -226,9 +231,13 @@ granted across rebuilds. `./build.sh` builds `build/GDesk.app`; with `run` it al
 To run the checks that CI runs (embedded JavaScript syntax, ad-hoc signed build):
 
 ```sh
-python3 tests/check_js.py
+python3 -I tests/check_js.py
 GDESK_SIGN_IDENTITY=- ./build.sh
 ```
+
+Pull requests also run CodeQL and a guard: a gitleaks secret scan, GitHub noreply addresses in the
+commit metadata, and a README update (both languages) whenever `Sources/` changes. If nothing
+user-visible changed, add the `no-readme` label. Security issues: see [SECURITY.md](SECURITY.md).
 
 To make a release, run `./scripts/release.sh`. It takes the version from `Resources/Info.plist`,
 builds the app, creates `dist/GDesk-<version>.zip` and `dist/GDesk-<version>.dmg`, and updates the

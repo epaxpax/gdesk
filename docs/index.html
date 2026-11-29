@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GDesk — Google Workspace as a native macOS app (Calendar, Gmail, Chat, Meet, Drive)</title>
+<meta name="description" content="GDesk is a lightweight, native macOS app for Google Workspace: Calendar, Gmail, Chat, Meet and Drive in one window, a menu-bar meeting countdown, native notifications with Reply, and a floating mini call panel. No Electron. Free &amp; open source.">
+<link rel="canonical" href="https://epaxpax.github.io/gdesk/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0b0d10">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+
+<!-- Open Graph / social -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="GDesk — Google Workspace as a native macOS app">
+<meta property="og:description" content="Calendar, Gmail, Chat, Meet and Drive in one native Mac window. Menu-bar meeting countdown, native notifications with Reply, mini call panel, global mic/camera hotkeys. No Electron. Free &amp; open source.">
+<meta property="og:url" content="https://epaxpax.github.io/gdesk/">
+<meta property="og:image" content="https://epaxpax.github.io/gdesk/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GDesk on macOS — the main window with the sidebar and Google Chat open">
+<meta property="og:site_name" content="GDesk">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GDesk — Google Workspace as a native macOS app">
+<meta name="twitter:description" content="Calendar, Gmail, Chat, Meet and Drive in one native Mac window. Menu-bar countdown, native notifications, mini call panel. Free &amp; open source.">
+<meta name="twitter:image" content="https://epaxpax.github.io/gdesk/og.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://epaxpax.github.io/gdesk/#app",
+      "name": "GDesk",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Productivity",
+      "operatingSystem": "macOS 26+ (Apple Silicon)",
+      "softwareVersion": "0.3.1",
+      "datePublished": "2026-11-09",
+      "dateModified": "2026-11-29",
+      "url": "https://epaxpax.github.io/gdesk/",
+      "downloadUrl": "https://github.com/epaxpax/gdesk/releases/latest",
+      "installUrl": "https://github.com/epaxpax/gdesk/releases/latest",
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true,
+      "inLanguage": ["en", "hu"],
+      "image": "https://epaxpax.github.io/gdesk/icon.png",
+      "screenshot": "https://epaxpax.github.io/gdesk/og.png",
+      "featureList": [
+        "Calendar, Gmail, Chat, Meet and Drive in one window with a sidebar and a single sign-in",
+        "Menu-bar item with the next meeting, a countdown, unread chats and one-click Join",
+        "Native macOS notifications for Chat messages with inline Reply, new email and meeting alerts",
+        "Floating always-on-top mini call panel for Meet",
+        "Global hotkeys for microphone, camera and joining the next meeting",
+        "Join muted, system mic sync, automatic Do Not Disturb during calls",
+        "Quick switcher for Chat conversations and pop-out conversation windows",
+        "Strict link routing between the Workspace tabs and the default browser",
+        "No Electron, no Google API key, no OAuth app, no telemetry",
+        "English and Hungarian UI"
+      ],
+      "description": "Lightweight native macOS app for Google Workspace built with Swift, AppKit and WKWebView. Calendar, Gmail, Chat, Meet and Drive in one window, a menu-bar meeting countdown, native notifications with Reply, and a floating mini call panel.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": { "@id": "https://github.com/epaxpax" },
+      "publisher": { "@id": "https://github.com/epaxpax" },
+      "sameAs": "https://github.com/epaxpax/gdesk"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://github.com/epaxpax",
+      "name": "epaxpax",
+      "url": "https://github.com/epaxpax"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://epaxpax.github.io/gdesk/#website",
+      "url": "https://epaxpax.github.io/gdesk/",
+      "name": "GDesk",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://github.com/epaxpax" },
+      "about": { "@id": "https://epaxpax.github.io/gdesk/#app" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://epaxpax.github.io/gdesk/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is GDesk free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. GDesk is free and open source under the MIT license. There is no paid tier, subscription, in-app purchase or ads." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work with a personal Google account?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. It works with personal Google accounts and with Google Workspace accounts. Only the first signed-in account (/u/0/) is used." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a Google API key or an OAuth app?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. GDesk loads the Google web apps in WKWebView with your normal sign-in, and reads your meetings from the macOS Calendar database through EventKit. There is no Google Cloud project and nothing for a Workspace admin to approve." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it an Electron app?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. GDesk is built with Swift, AppKit and the system WebKit (WKWebView). There is no bundled Chromium; only Chat loads at launch and idle tabs are put to sleep." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it safe? Is the app signed?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It is open source under the MIT license, so every line is auditable. The Homebrew cask installs it without a Gatekeeper prompt. The DMG is not notarized, so on first launch allow it in System Settings → Privacy & Security → Open Anyway." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it collect any data?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. There is no telemetry, analytics or crash reporting, and no server of its own. GDesk only talks to Google and to the GitHub API for the release check. This website uses no analytics and no cookies." }
+        },
+        {
+          "@type": "Question",
+          "name": "What Mac do I need?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A Mac with Apple Silicon running macOS 26 (Tahoe) or later." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is GDesk made by Google?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. GDesk is an independent open-source project and is not affiliated with, endorsed by or sponsored by Google LLC." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  :root { --bg:#0b0d10; --card:#14181d; --fg:#e8ecf1; --muted:#9aa4b0; --accent:#4c8dff; --line:#232a31; }
+  @media (prefers-color-scheme: light){ :root{ --bg:#f6f8fa; --card:#fff; --fg:#1b1f24; --muted:#5b6570; --accent:#1a63e8; --line:#e2e6ea; } }
+  *{ box-sizing:border-box; } html,body{ margin:0; }
+  body{ font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--fg); }
+  .wrap{ max-width:960px; margin:0 auto; padding:0 20px; }
+  header{ text-align:center; padding:64px 20px 32px; }
+  .appicon{ width:112px; height:112px; display:block; margin:0 auto 14px; }
+  h1{ font-size:clamp(2rem,5vw,3rem); margin:0 0 12px; letter-spacing:-.02em; }
+  .tag{ color:var(--muted); font-size:1.15rem; max-width:660px; margin:0 auto 16px; }
+  .tag strong{ color:var(--fg); }
+  .trust{ color:var(--muted); font-size:.92rem; margin:0 0 24px; }
+  .trust strong{ color:var(--fg); }
+  .cta{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .btn{ display:inline-block; padding:12px 22px; border-radius:10px; text-decoration:none; font-weight:600; }
+  .btn.primary{ background:var(--accent); color:#fff; }
+  .btn.ghost{ border:1px solid var(--line); color:var(--fg); }
+  .lang{ margin:18px 0 0; font-size:.9rem; color:var(--muted); }
+  code{ background:var(--card); border:1px solid var(--line); padding:2px 7px; border-radius:6px; font-size:.9em; }
+  kbd{ font:inherit; font-size:.9em; background:var(--card); border:1px solid var(--line); border-bottom-width:2px; padding:1px 7px; border-radius:6px; white-space:nowrap; }
+  .shot{ margin:28px auto 8px; max-width:100%; height:auto; display:block; border-radius:14px; }
+  .cap{ text-align:center; color:var(--muted); font-size:.88rem; margin:0 0 8px; }
+  h2{ font-size:1.5rem; margin:52px 0 16px; }
+  h3{ font-size:1.1rem; margin:24px 0 6px; }
+  .lead{ font-size:1.05rem; }
+  .req{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin-top:16px; color:var(--muted); }
+  .req strong{ color:var(--fg); }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; }
+  .feat{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; }
+  .feat h3{ margin:0 0 6px; font-size:1.05rem; }
+  .feat p{ margin:0; color:var(--muted); font-size:.94rem; }
+  .featlist{ columns:2 340px; column-gap:36px; padding-left:1.1em; margin:8px 0 28px; }
+  .featlist li{ break-inside:avoid; margin:0 0 8px; color:var(--muted); }
+  .featlist li strong, .featlist li code{ color:var(--fg, inherit); }
+  .featlist code{ white-space:nowrap; }
+  .split{ display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:center; }
+  .split .shot{ margin:0; }
+  .split ul{ padding-left:1.1em; margin:0; }
+  .split li{ margin:0 0 8px; color:var(--muted); }
+  .split li strong{ color:var(--fg); }
+  @media (max-width:760px){ .split{ grid-template-columns:1fr; gap:12px; } }
+  .tablewrap{ overflow-x:auto; }
+  table{ border-collapse:collapse; width:100%; margin-top:8px; font-size:.95rem; }
+  th,td{ border:1px solid var(--line); padding:9px 12px; text-align:left; vertical-align:top; }
+  th{ background:var(--card); }
+  td.yes{ color:#3fb950; font-weight:600; } td.no{ color:var(--muted); }
+  .install{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px 24px; margin-top:12px; }
+  .install pre{ overflow-x:auto; margin:8px 0 0; }
+  .install pre code{ display:block; padding:10px 14px; line-height:1.7; }
+  @media (max-width:480px){ .install{ padding:16px; } .install pre code{ font-size:.78em; padding:10px; } }
+  .steps{ color:var(--muted); padding-left:1.3em; }
+  .steps li{ margin:0 0 6px; }
+  .faq h3{ margin-top:22px; }
+  .faq p{ margin:4px 0 0; color:var(--muted); }
+  a.feat{ display:block; text-decoration:none; color:inherit; transition:border-color .15s; }
+  a.feat:hover{ border-color:var(--accent); }
+  a.feat h3{ color:var(--accent); }
+  .note{ color:var(--muted); font-size:.85rem; max-width:720px; margin:14px auto 0; }
+  footer{ text-align:center; color:var(--muted); padding:48px 20px 64px; border-top:1px solid var(--line); margin-top:64px; font-size:.9rem; }
+  a{ color:var(--accent); }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <img class="appicon" src="icon.png" width="112" height="112" alt="GDesk app icon">
+  <h1>GDesk</h1>
+  <p class="tag">A lightweight, native <strong>macOS app for Google Workspace</strong> — Calendar, Gmail, Chat, Meet and Drive in one window, with a menu-bar meeting countdown and real Mac notifications.</p>
+  <p class="trust"><strong>macOS 26+</strong> · <strong>Apple Silicon</strong> · <strong>Free</strong> · <strong>MIT</strong> open source · v0.3.1</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/epaxpax/gdesk/releases/latest">Download for macOS</a>
+    <a class="btn ghost" href="https://github.com/epaxpax/gdesk">View on GitHub</a>
+  </div>
+  <p class="lang">🇭🇺 <a href="https://github.com/epaxpax/gdesk/blob/main/README.hu.md">Magyar leírás</a></p>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>What is GDesk?</h2>
+    <p class="lead"><strong>GDesk is a free, open-source (MIT) native macOS app that puts Google Calendar, Gmail, Google Chat, Google Meet and Google Drive into one window with a sidebar.</strong> A menu-bar item shows your next meeting, a countdown and your unread chats; messages arrive as real macOS notifications with Reply; meetings are one click away, and calls float in a small always-on-top panel while you keep working. It is built with Swift, AppKit and the system WebKit — <strong>no Electron, no Chromium, no Google API key and no OAuth app</strong>.</p>
+    <p class="req"><strong>Requires:</strong> a Mac with Apple Silicon running macOS 26 (Tahoe) or later, and a Google account — personal or Workspace. For the menu-bar meetings, add your Google calendar to macOS Calendar (see <a href="#calendar">Calendar setup</a>).</p>
+  </section>
+
+  <img class="shot" src="images/hero.svg" width="1440" height="920" fetchpriority="high" decoding="async" alt="GDesk main window: a sidebar with Calendar, Mail, Chat, Meet and Drive, the Chat conversation list with unread badges, and an open space conversation with a meeting invite">
+  <p class="cap">Illustrations on this page use fictional data.</p>
+
+  <h2>Features</h2>
+  <div class="grid">
+    <div class="feat"><h3>🗂 One window, one sign-in</h3><p>Calendar, Mail, Chat, Meet and Drive share one session. Switch with <kbd>⌘1</kbd>–<kbd>⌘5</kbd>; unread badges on the sidebar and the Dock icon.</p></div>
+    <div class="feat"><h3>⏱ Menu-bar countdown</h3><p>Your next meeting and the time left, turning orange at 5 minutes and red at 1. Today's and tomorrow's meetings with one-click Join.</p></div>
+    <div class="feat"><h3>🔔 Native notifications</h3><p>Chat messages with the sender's avatar and an inline <strong>Reply</strong> field, new email, meeting alerts with Join, and incoming Chat calls.</p></div>
+    <div class="feat"><h3>🎥 Mini call panel</h3><p>Leave the Meet tab during a call and it shrinks into a small always-on-top panel with mic, camera and leave buttons.</p></div>
+    <div class="feat"><h3>⌨️ Global hotkeys</h3><p><kbd>⌥⌘M</kbd> mic, <kbd>⌥⌘V</kbd> camera, <kbd>⌥⌘J</kbd> join the next meeting — from any app.</p></div>
+    <div class="feat"><h3>🔇 Calm calls</h3><p>Join muted by default, follow the Mac's mic mute, hold email notifications and set Do Not Disturb while you are in a call.</p></div>
+    <div class="feat"><h3>🔎 Quick switcher</h3><p><kbd>⌘K</kbd> (or <kbd>⌥⌘K</kbd> from anywhere) finds a Chat conversation; pop any conversation out into its own window.</p></div>
+    <div class="feat"><h3>🪶 Light on resources</h3><p>No Electron. Only Chat loads at launch, and idle tabs go to sleep — sooner when macOS reports memory pressure.</p></div>
+    <div class="feat"><h3>🔒 Private by design</h3><p>No telemetry, no API key, no OAuth app. Your calendar is read locally through EventKit and nothing is uploaded.</p></div>
+  </div>
+
+  <h3>All features</h3>
+  <ul class="featlist">
+    <li><strong>Five apps, one sign-in</strong>: Calendar, Mail, Chat, Meet and Drive in one window; clicking the active tab again takes it back to its home page</li>
+    <li><strong>Unread badges</strong> on the sidebar and the Dock icon (mail plus chat)</li>
+    <li><strong>Quick switcher</strong> (<kbd>⌘K</kbd>, or <kbd>⌥⌘K</kbd> from any app): unread conversations first, <kbd>↩</kbd> opens, <kbd>⌘↩</kbd> opens in its own window</li>
+    <li><strong>Conversations in separate windows</strong> (<kbd>⇧⌘O</kbd>)</li>
+    <li><strong>Zoom</strong> from 67% to 200%, optionally text only, with back, forward and reload in the toolbar</li>
+    <li><strong>Chat touch-ups</strong>: read spaces dimmed, larger avatars, the open conversation stays scrolled to the newest message</li>
+    <li><strong>Liquid Glass</strong> sidebar on macOS 26; the window turns dark during a Meet call</li>
+    <li><strong>English and Hungarian UI</strong>, following the system language</li>
+    <li><strong>Starts at login</strong> so notifications keep working (can be turned off)</li>
+    <li><strong>Meet inside GDesk</strong>: camera, microphone, background effects and screen sharing at native resolution, up to 30 fps</li>
+    <li><strong>System mic sync</strong>: mute the Mac's input device and Meet follows it</li>
+    <li><strong>Automatic Do Not Disturb</strong> during calls, and no display sleep while a call is running</li>
+    <li><strong>Meeting chat</strong> notifications during a call, plus a red dot on Meet's chat button</li>
+    <li><strong>Full-screen meeting reminder</strong> 1 minute before the start (optional)</li>
+    <li><strong>Strict link routing</strong>: Workspace links open in the right tab, everything else in your default browser; <code>google.com/url?q=</code> wrappers are unwrapped</li>
+    <li><strong>Drag and drop files</strong> from Finder into Chat or Meet (up to 50 MB per file)</li>
+    <li><strong>Downloads are quarantined</strong> like Safari downloads; files from Chat open in Quick Look</li>
+    <li><strong>Optional default browser</strong> mode: Workspace links open in GDesk, every other link goes to your previous browser</li>
+    <li><strong>Status URLs</strong> for Shortcuts: <code>gdesk://status/dnd/60</code>, <code>gdesk://status/away</code>, <code>gdesk://status/active</code></li>
+    <li><strong>Hide meeting titles</strong> in the menu bar while you share your screen</li>
+  </ul>
+
+  <h2 id="menu-bar">Menu bar</h2>
+  <div class="split">
+    <img class="shot" src="images/menubar.svg" width="860" height="712" loading="lazy" decoding="async" alt="The GDesk menu-bar menu: Chat status, today's and tomorrow's meetings with Join buttons, unread counts and quick actions">
+    <ul>
+      <li><strong>Chat icon</strong> with your unread count and a coloured dot for your Chat status.</li>
+      <li><strong>Countdown</strong> from 30 minutes before a meeting; during a meeting the time remaining, during a call a red "In a call" indicator.</li>
+      <li><strong>Meetings menu</strong>: today's meetings and up to six of tomorrow's, with one-click <strong>Join</strong>. All-day, cancelled and declined events are skipped.</li>
+      <li><strong>Chat status</strong>: Automatic, Away or Do Not Disturb (30 minutes to 8 hours) without opening Chat.</li>
+      <li><strong>Quick actions</strong>: new email, new event, instant meeting, Drive search.</li>
+    </ul>
+  </div>
+
+  <h2 id="notifications">Notifications</h2>
+  <div class="split">
+    <ul>
+      <li><strong>Chat messages</strong> as native notifications with name, preview and avatar. <strong>Reply</strong> answers straight from the notification.</li>
+      <li><strong>New email</strong> with sender and subject, without sound — even while the Mail tab is asleep.</li>
+      <li><strong>Meeting alerts</strong> 1 minute before the start, with a <strong>Join</strong> button.</li>
+      <li><strong>Incoming Chat calls</strong> pop up a small panel with Answer and Decline.</li>
+      <li>During a call, email is held back and summarised when the call ends; Chat still comes through.</li>
+    </ul>
+    <img class="shot" src="images/notification.svg" width="820" height="432" loading="lazy" decoding="async" alt="A native macOS notification for a Chat message from a fictional colleague, with an inline Reply field">
+  </div>
+
+  <h2 id="calls">Meetings and calls</h2>
+  <div class="split">
+    <img class="shot" src="images/mini-call.svg" width="900" height="560" loading="lazy" decoding="async" alt="The floating mini call panel with microphone, camera, leave and expand buttons on top of another app">
+    <ul>
+      <li><strong>Mini call panel</strong>: switch tabs, close or minimise the window during a call and Meet moves into a small always-on-top panel. Make it bigger, or press <kbd>⌥⌘D</kbd>, and it becomes a normal window.</li>
+      <li><strong>Join muted</strong>: mic and camera are off on Meet's pre-join screen by default.</li>
+      <li><strong>Global hotkeys</strong> for mic, camera and joining the next meeting.</li>
+      <li><strong>Screen sharing</strong> at your display's native resolution, tuned for sharp text.</li>
+    </ul>
+  </div>
+
+  <h2>Why GDesk vs. a browser tab</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th></th><th>GDesk</th><th>Workspace in a browser tab</th></tr></thead>
+    <tbody>
+      <tr><td>All five apps in one dedicated window, one sign-in</td><td class="yes">Yes</td><td class="no">Five tabs among the rest</td></tr>
+      <tr><td>Next meeting and countdown in the menu bar</td><td class="yes">Yes</td><td class="no">No</td></tr>
+      <tr><td>Native notifications with inline Reply</td><td class="yes">Yes</td><td class="no">Browser notifications</td></tr>
+      <tr><td>Global mic / camera / join hotkeys</td><td class="yes">Yes</td><td class="no">No</td></tr>
+      <tr><td>Floating mini call panel</td><td class="yes">Yes</td><td class="no">Partial</td></tr>
+      <tr><td>Auto Do Not Disturb and email hold during calls</td><td class="yes">Yes</td><td class="no">No</td></tr>
+      <tr><td>Unread badge on the Dock icon</td><td class="yes">Yes</td><td class="no">No</td></tr>
+      <tr><td>Idle tabs put to sleep automatically</td><td class="yes">Yes</td><td class="no">Depends on the browser</td></tr>
+      <tr><td>Price</td><td class="yes">Free (MIT)</td><td class="yes">Free</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="install">Install</h2>
+  <div class="install">
+    <strong>Homebrew</strong>
+    <pre><code>brew trust epaxpax/tap
+brew install --cask epaxpax/tap/gdesk</code></pre>
+    <p style="color:var(--muted);margin:14px 0 0">The cask removes the download quarantine, so GDesk starts right away. Or download the <a href="https://github.com/epaxpax/gdesk/releases/latest">latest <code>.dmg</code></a> and drag <code>GDesk.app</code> to Applications. The DMG is not notarized: open it once, then allow it in <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>.</p>
+  </div>
+
+  <h3>First launch and permissions</h3>
+  <img class="shot" src="images/permissions.svg" width="900" height="370" loading="lazy" decoding="async" alt="The macOS permission prompts GDesk asks for: Notifications, Calendars, Camera and Microphone, Screen Recording">
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Permission</th><th>When it is asked</th><th>What it is for</th></tr></thead>
+    <tbody>
+      <tr><td>Notifications</td><td>First launch</td><td>Message, meeting and download notifications</td></tr>
+      <tr><td>Calendars</td><td>First launch</td><td>Meetings in the menu bar, alerts, join next meeting</td></tr>
+      <tr><td>Camera, Microphone</td><td>First Meet call</td><td>Meet and Chat calls</td></tr>
+      <tr><td>Screen &amp; System Audio Recording</td><td>First screen share</td><td>Presenting in Meet (turn it on in System Settings, then reopen GDesk)</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 id="calendar">Calendar setup in 3 steps</h3>
+  <p style="color:var(--muted)">The menu-bar meetings, alerts and <kbd>⌥⌘J</kbd> read the macOS Calendar database through EventKit — no API key, no OAuth app, nothing for a Workspace admin to block, and it works offline.</p>
+  <ol class="steps">
+    <li>Open <strong>System Settings → Internet Accounts</strong>.</li>
+    <li>Add your Google account and turn on <strong>Calendars</strong>.</li>
+    <li>Your meetings show up in the GDesk menu bar after the first sync.</li>
+  </ol>
+
+  <h2>FAQ</h2>
+  <div class="faq">
+    <h3>Is GDesk free?</h3>
+    <p>Yes — free and open source under the MIT license. No paid tier, subscription, in-app purchase, or ads.</p>
+    <h3>Does it work with a personal Google account?</h3>
+    <p>Yes, with personal Google accounts and with Google Workspace accounts. Only the first signed-in account (<code>/u/0/</code>) is used.</p>
+    <h3>Do I need a Google API key or an OAuth app?</h3>
+    <p>No. GDesk loads the Google web apps with your normal sign-in and reads meetings from macOS Calendar. There is no Google Cloud project and nothing for a Workspace admin to approve.</p>
+    <h3>Is it an Electron app?</h3>
+    <p>No. It is Swift, AppKit and the system WebKit (<code>WKWebView</code>) — no bundled Chromium. Only Chat loads at launch, and idle tabs are put to sleep.</p>
+    <h3>Is it safe? Is the app signed?</h3>
+    <p>It is open source (MIT), so every line is auditable. The Homebrew cask installs it without a Gatekeeper prompt; the <code>.dmg</code> is not notarized, so on first launch allow it in System Settings → Privacy &amp; Security → Open Anyway.</p>
+    <h3>Does it collect any data?</h3>
+    <p>No. No telemetry, analytics or crash reporting, and no server of its own. GDesk only talks to Google and to the GitHub API for the release check. This website uses no analytics and no cookies.</p>
+    <h3>What Mac do I need?</h3>
+    <p>A Mac with Apple Silicon running macOS 26 (Tahoe) or later.</p>
+    <h3>What are the limitations?</h3>
+    <p>Screen sharing relies on a private WebKit API that a future macOS update could break, and the in-page helpers follow Google's current Chat, Gmail and Meet pages — when Google changes them, some extras may pause until GDesk is updated.</p>
+  </div>
+
+  <h2 id="more-apps">More apps by the same author</h2>
+  <div class="grid">
+    <a class="feat" href="https://epaxpax.github.io/transmission-remote-gui/"><h3>🐢 Transmission Remote GUI</h3><p>A native SwiftUI macOS remote for the Transmission BitTorrent daemon — torrent rules, sequential streaming, RSS, labels and live speed graphs. Free &amp; open source.</p></a>
+  </div>
+</main>
+
+<footer>
+  <a href="https://github.com/epaxpax/gdesk">github.com/epaxpax/gdesk</a> · MIT License · <a href="https://github.com/epaxpax/gdesk/blob/main/README.hu.md">Magyarul</a> · <a href="https://epaxpax.github.io/transmission-remote-gui/">Transmission Remote GUI</a>
+  <p class="note">GDesk is an independent open-source project, not affiliated with, endorsed by or sponsored by Google LLC. Google, Google Workspace, Gmail, Google Calendar, Google Chat, Google Meet and Google Drive are trademarks of Google LLC. macOS is a trademark of Apple Inc.</p>
+</footer>
+</body>
+</html>

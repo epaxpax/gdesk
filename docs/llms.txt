@@ -1,0 +1,49 @@
+# GDesk
+
+> A free, open-source (MIT) lightweight native macOS app for Google Workspace.
+> Calendar, Gmail, Chat, Meet and Drive live in one window with a sidebar, a
+> menu-bar item shows the next meeting, a countdown and unread chats, messages
+> arrive as native macOS notifications, and calls float in a small panel.
+> Built with Swift, AppKit and WKWebView: no Electron, no Google API key, no
+> OAuth app. Current version 0.3.1.
+
+## Key facts
+- Name: GDesk
+- Platform: macOS 26 (Tahoe) or later, Apple Silicon only
+- Price: Free (no paid tier, no subscription)
+- License: MIT (open source)
+- Built with: Swift, AppKit, WKWebView (system WebKit, no Electron/Chromium); UI in English and Hungarian
+- Category: Google Workspace desktop client / productivity
+- Works with: personal Google accounts and Google Workspace accounts (first signed-in account only)
+- Not affiliated with Google LLC
+- Install: brew trust epaxpax/tap && brew install --cask epaxpax/tap/gdesk, or download the .dmg
+
+## Links
+- Homepage: https://epaxpax.github.io/gdesk/
+- Source & releases: https://github.com/epaxpax/gdesk
+- Latest .dmg: https://github.com/epaxpax/gdesk/releases/latest
+- Hungarian README: https://github.com/epaxpax/gdesk/blob/main/README.hu.md
+- License: https://opensource.org/licenses/MIT
+
+## Features
+- Calendar, Mail, Chat, Meet and Drive in one window with one shared sign-in; switch with Cmd-1 to Cmd-5
+- Unread badges on the sidebar and the Dock icon
+- Menu-bar item: unread chat count, Chat status dot, countdown to the next meeting, today's and tomorrow's meetings with one-click Join, Chat status (Automatic / Away / Do Not Disturb), quick actions
+- Native notifications: Chat messages with avatar and inline Reply, new email, meeting alerts with Join, optional full-screen meeting reminder, incoming Chat call panel
+- Meet inside the app with camera, microphone, background effects and native-resolution screen sharing
+- Floating always-on-top mini call panel with mic, camera, leave and expand buttons
+- Global hotkeys: Opt-Cmd-M mic, Opt-Cmd-V camera, Opt-Cmd-J join next meeting, Opt-Cmd-K quick switcher
+- Join muted by default, system mic mute sync, automatic Do Not Disturb and email notification hold during calls
+- Quick switcher for Chat conversations and pop-out conversation windows
+- Strict link routing between Workspace tabs and the default browser; optional default-browser mode
+- gdesk:// status URLs for Shortcuts
+- Idle tabs put to sleep to save memory
+- Menu-bar meetings read the macOS Calendar database through EventKit (add the Google account in System Settings → Internet Accounts)
+
+## Privacy
+- No telemetry, analytics or crash reporting, no server of its own
+- Talks only to Google and to the GitHub API (release check)
+- The website uses no analytics and no cookies
+
+## Other apps by the same author
+- Transmission Remote GUI: https://epaxpax.github.io/transmission-remote-gui/ — native SwiftUI macOS remote for the Transmission BitTorrent daemon
