@@ -114,7 +114,7 @@
         {
           "@type": "Question",
           "name": "Does it collect any data?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. There is no telemetry, analytics or crash reporting, and no server of its own. GDesk only talks to Google and to the GitHub API for the release check. This website uses GoatCounter, a privacy-friendly analytics tool with no cookies and no personal data." }
+          "acceptedAnswer": { "@type": "Answer", "text": "This website uses GoatCounter, a privacy-friendly analytics tool with no cookies and no personal data. The app sends nothing by default: at first launch it asks once whether to send an anonymous daily ping with only the app version and the macOS version (to GoatCounter), and you can turn it off any time from the menu. Otherwise GDesk only talks to Google and to the GitHub releases API." }
         },
         {
           "@type": "Question",
@@ -179,6 +179,10 @@
   th{ background:var(--card); }
   td.yes{ color:#3fb950; font-weight:600; } td.no{ color:var(--muted); }
   .install{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px 24px; margin-top:12px; }
+  .brewhead{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .copy{ font:inherit; font-size:.85rem; font-weight:600; color:var(--fg); background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:4px 12px; cursor:pointer; }
+  .copy:hover{ border-color:var(--accent); }
+  .copy:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
   .install pre{ overflow-x:auto; margin:8px 0 0; }
   .install pre code{ display:block; padding:10px 14px; line-height:1.7; }
   @media (max-width:480px){ .install{ padding:16px; } .install pre code{ font-size:.78em; padding:10px; } }
@@ -201,17 +205,17 @@
   <p class="tag">A lightweight, native <strong>macOS app for Google Workspace</strong> — Calendar, Gmail, Chat, Meet and Drive in one window, with a menu-bar meeting countdown and real Mac notifications.</p>
   <p class="trust"><strong>macOS 26+</strong> · <strong>Apple Silicon</strong> · <strong>Free</strong> · <strong>MIT</strong> open source · v0.3.1</p>
   <div class="cta">
-    <a class="btn primary" href="https://github.com/epaxpax/gdesk/releases/latest">Download for macOS</a>
-    <a class="btn ghost" href="https://github.com/epaxpax/gdesk">View on GitHub</a>
+    <a class="btn primary" href="https://github.com/epaxpax/gdesk/releases/latest" data-goatcounter-click="releases" data-goatcounter-title="Download for macOS (hero)">Download for macOS</a>
+    <a class="btn ghost" href="https://github.com/epaxpax/gdesk" data-goatcounter-click="github" data-goatcounter-title="View on GitHub (hero)">View on GitHub</a>
   </div>
-  <p class="lang">🇭🇺 <a href="https://github.com/epaxpax/gdesk/blob/main/README.hu.md">Magyar leírás</a></p>
+  <p class="lang">🇭🇺 <a href="https://github.com/epaxpax/gdesk/blob/main/README.hu.md" data-goatcounter-click="readme-hu" data-goatcounter-title="Magyar leírás (hero)">Magyar leírás</a></p>
 </header>
 
 <main class="wrap">
   <section>
     <h2>What is GDesk?</h2>
     <p class="lead"><strong>GDesk is a free, open-source (MIT) native macOS app that puts Google Calendar, Gmail, Google Chat, Google Meet and Google Drive into one window with a sidebar.</strong> A menu-bar item shows your next meeting, a countdown and your unread chats; messages arrive as real macOS notifications with Reply; meetings are one click away, and calls float in a small always-on-top panel while you keep working. It is built with Swift, AppKit and the system WebKit — <strong>no Electron, no Chromium, no Google API key and no OAuth app</strong>.</p>
-    <p class="req"><strong>Requires:</strong> a Mac with Apple Silicon running macOS 26 (Tahoe) or later, and a Google account — personal or Workspace. For the menu-bar meetings, add your Google calendar to macOS Calendar (see <a href="#calendar">Calendar setup</a>).</p>
+    <p class="req"><strong>Requires:</strong> a Mac with Apple Silicon running macOS 26 (Tahoe) or later, and a Google account — personal or Workspace. For the menu-bar meetings, add your Google calendar to macOS Calendar (see <a href="#calendar" data-goatcounter-click="calendar-setup" data-goatcounter-title="Calendar setup (requirements)">Calendar setup</a>).</p>
   </section>
 
   <img class="shot" src="images/hero.svg" width="1440" height="920" fetchpriority="high" decoding="async" alt="GDesk main window: a sidebar with Calendar, Mail, Chat, Meet and Drive, the Chat conversation list with unread badges, and an open space conversation with a meeting invite">
@@ -309,10 +313,10 @@
 
   <h2 id="install">Install</h2>
   <div class="install">
-    <strong>Homebrew</strong>
-    <pre><code>brew trust epaxpax/tap
+    <div class="brewhead"><strong>Homebrew</strong><button type="button" class="copy" id="copy-brew" aria-label="Copy the Homebrew commands to the clipboard">Copy</button></div>
+    <pre><code id="brew-cmd">brew trust epaxpax/tap
 brew install --cask epaxpax/tap/gdesk</code></pre>
-    <p style="color:var(--muted);margin:14px 0 0">The cask removes the download quarantine, so GDesk starts right away. Or download the <a href="https://github.com/epaxpax/gdesk/releases/latest">latest <code>.dmg</code></a> and drag <code>GDesk.app</code> to Applications. The DMG is not notarized: open it once, then allow it in <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>.</p>
+    <p style="color:var(--muted);margin:14px 0 0">The cask removes the download quarantine, so GDesk starts right away. Or download the <a href="https://github.com/epaxpax/gdesk/releases/latest" data-goatcounter-click="download-dmg" data-goatcounter-title="Latest .dmg (install)">latest <code>.dmg</code></a> and drag <code>GDesk.app</code> to Applications. The DMG is not notarized: open it once, then allow it in <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>.</p>
   </div>
 
   <h3>First launch and permissions</h3>
@@ -350,7 +354,7 @@ brew install --cask epaxpax/tap/gdesk</code></pre>
     <h3>Is it safe? Is the app signed?</h3>
     <p>It is open source (MIT), so every line is auditable. The Homebrew cask installs it without a Gatekeeper prompt; the <code>.dmg</code> is not notarized, so on first launch allow it in System Settings → Privacy &amp; Security → Open Anyway.</p>
     <h3>Does it collect any data?</h3>
-    <p>No. No telemetry, analytics or crash reporting, and no server of its own. GDesk only talks to Google and to the GitHub API for the release check. This website uses GoatCounter, a privacy-friendly analytics tool with no cookies and no personal data.</p>
+    <p>This website uses GoatCounter, a privacy-friendly analytics tool with no cookies and no personal data. The app sends nothing by default: at first launch it asks once whether to send an anonymous daily ping with only the app version and the macOS version (to GoatCounter), and you can turn it off any time from the menu. Otherwise GDesk only talks to Google and to the GitHub releases API.</p>
     <h3>What Mac do I need?</h3>
     <p>A Mac with Apple Silicon running macOS 26 (Tahoe) or later.</p>
     <h3>What are the limitations?</h3>
@@ -359,14 +363,22 @@ brew install --cask epaxpax/tap/gdesk</code></pre>
 
   <h2 id="more-apps">More apps by the same author</h2>
   <div class="grid">
-    <a class="feat" href="https://epaxpax.github.io/transmission-remote-gui/"><h3>🐢 Transmission Remote GUI</h3><p>A native SwiftUI macOS remote for the Transmission BitTorrent daemon — torrent rules, sequential streaming, RSS, labels and live speed graphs. Free &amp; open source.</p></a>
+    <a class="feat" href="https://epaxpax.github.io/transmission-remote-gui/" data-goatcounter-click="trgui" data-goatcounter-title="Transmission Remote GUI (more apps)"><h3>🐢 Transmission Remote GUI</h3><p>A native SwiftUI macOS remote for the Transmission BitTorrent daemon — torrent rules, sequential streaming, RSS, labels and live speed graphs. Free &amp; open source.</p></a>
   </div>
 </main>
 
 <footer>
-  <a href="https://github.com/epaxpax/gdesk">github.com/epaxpax/gdesk</a> · MIT License · <a href="https://github.com/epaxpax/gdesk/blob/main/README.hu.md">Magyarul</a> · <a href="https://epaxpax.github.io/transmission-remote-gui/">Transmission Remote GUI</a>
+  <a href="https://github.com/epaxpax/gdesk" data-goatcounter-click="github" data-goatcounter-title="GitHub (footer)">github.com/epaxpax/gdesk</a> · MIT License · <a href="https://github.com/epaxpax/gdesk/blob/main/README.hu.md" data-goatcounter-click="readme-hu" data-goatcounter-title="Magyarul (footer)">Magyarul</a> · <a href="https://epaxpax.github.io/transmission-remote-gui/" data-goatcounter-click="trgui" data-goatcounter-title="Transmission Remote GUI (footer)">Transmission Remote GUI</a>
   <p class="note">GDesk is an independent open-source project, not affiliated with, endorsed by or sponsored by Google LLC. Google, Google Workspace, Gmail, Google Calendar, Google Chat, Google Meet and Google Drive are trademarks of Google LLC. macOS is a trademark of Apple Inc.</p>
 </footer>
-<script data-goatcounter="https://trgui.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+document.getElementById('copy-brew').addEventListener('click', function () {
+  var b = this, t = document.getElementById('brew-cmd').textContent;
+  var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); };
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(done, function () {}); }
+  if (window.goatcounter && typeof window.goatcounter.count === 'function') { window.goatcounter.count({ path: 'copy-brew', title: 'Copy brew command', event: true }); }
+});
+</script>
+<script data-goatcounter="https://gdesk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

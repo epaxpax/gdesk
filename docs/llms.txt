@@ -41,8 +41,9 @@
 - Menu-bar meetings read the macOS Calendar database through EventKit (add the Google account in System Settings → Internet Accounts)
 
 ## Privacy
-- No telemetry, analytics or crash reporting, no server of its own
-- Talks only to Google and to the GitHub API (release check)
+- The app sends nothing by default and has no server of its own
+- At first launch it asks once whether to send an anonymous daily ping (app version and macOS version only, to GoatCounter); it can be turned off any time from the menu
+- Otherwise it talks only to Google and to the GitHub releases API
 - The website uses GoatCounter (privacy-friendly analytics, no cookies, no personal data)
 
 ## Other apps by the same author
