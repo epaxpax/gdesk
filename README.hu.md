@@ -1,8 +1,13 @@
 # GDesk
 
-[English](README.md)
+[![CI](https://github.com/epaxpax/gdesk/actions/workflows/ci.yml/badge.svg)](https://github.com/epaxpax/gdesk/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/epaxpax/gdesk/actions/workflows/codeql.yml/badge.svg)](https://github.com/epaxpax/gdesk/actions/workflows/codeql.yml)
+[![Latest release](https://img.shields.io/github/v/release/epaxpax/gdesk)](https://github.com/epaxpax/gdesk/releases/latest)
+![Platform: macOS 26+, Apple Silicon](https://img.shields.io/badge/platform-macOS%2026%2B%20%C2%B7%20Apple%20Silicon-black?logo=apple)
+![Swift, AppKit](https://img.shields.io/badge/Swift-AppKit-F05138?logo=swift&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-[![CI](https://github.com/epaxpax/gdesk/actions/workflows/ci.yml/badge.svg)](https://github.com/epaxpax/gdesk/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/epaxpax/gdesk)](https://github.com/epaxpax/gdesk/releases/latest) ![macOS 26+](https://img.shields.io/badge/macOS-26%2B-blue) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+**[Weboldal](https://epaxpax.github.io/gdesk/)** · *Nyelvek: [English](README.md) | Magyar*
 
 A GDesk egy könnyű, natív macOS-app a Google Workspace-hez. A Naptár, a Gmail, a Chat, a Meet és a
 Drive egy ablakban, oldalsávval érhető el, a menüsoron pedig ott a következő meeting, a visszaszámlálás
@@ -235,9 +240,13 @@ képernyőfelvétel) újrafordítás után is megmaradnak. A `./build.sh` elkés
 A CI-ban futó ellenőrzések (a beágyazott JavaScript szintaxisa, ad-hoc aláírt build) helyben is futtathatók:
 
 ```sh
-python3 tests/check_js.py
+python3 -I tests/check_js.py
 GDESK_SIGN_IDENTITY=- ./build.sh
 ```
+
+A pull requesteken CodeQL és egy guard is fut: gitleaks titokkeresés, GitHub noreply címek a commitok
+metaadataiban, és ha a `Sources/` változik, a README frissítése mindkét nyelven. Ha semmi látható nem
+változott, tedd rá a `no-readme` címkét. Biztonsági hibák bejelentése: [SECURITY.md](SECURITY.md).
 
 Kiadáshoz futtasd a `./scripts/release.sh`-t. A verziót a `Resources/Info.plist`-ből veszi, lefordítja
 az appot, elkészíti a `dist/GDesk-<verzió>.zip` és `dist/GDesk-<verzió>.dmg` fájlt, és frissíti a
