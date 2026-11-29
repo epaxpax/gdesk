@@ -264,7 +264,10 @@ enum Watchers {
       const idOf = (t) => t.getAttribute('data-participant-id') || t.getAttribute('data-requested-participant-id') || '';
       const label = /^(\\(?(you|te|ön)\\)?|presenting|is presenting|bemutat.*|pin|unpin|more options|további lehetőségek|reframe|\\d+)$/i;
       const selfLabel = /^\\(?(you|te|ön)\\)?$/i;
-      const lines = (el) => (el.innerText || '').split('\\n').map((s) => s.trim()).filter(Boolean);
+      const iconWord = /^[a-z0-9]+(_[a-z0-9]+)+$/;
+      const lines = (el) => (el.innerText || '').split('\\n').map((s) => s.trim()).filter((s) => s && !iconWord.test(s));
+      const isIcon = (e) => !!e.closest('i, button, [role="button"], [aria-hidden="true"], [class*="material"], [class*="symbols"]');
+      let selfName = '';
       const tileOf = (el) => {
         let t = el && el.closest ? el.closest(sel) : null;
         let p;
@@ -274,11 +277,19 @@ enum Watchers {
       const isSelf = (t) => {
         const own = t.querySelector('[data-self-name]');
         if (own && (own.textContent || '').trim() === own.getAttribute('data-self-name')) return true;
-        return lines(t).some((s) => selfLabel.test(s));
+        if ([...t.querySelectorAll('i, [class*="material"], [class*="symbols"]')].some((e) => (e.textContent || '').trim() === 'frame_person')
+          || [...t.querySelectorAll('video')].some((v) => /matrix\\(-1|scaleX\\(-1/.test(getComputedStyle(v).transform + v.style.transform))
+          || lines(t).some((s) => selfLabel.test(s))) {
+          const n = nameOf(t);
+          if (n) selfName = n;
+          return true;
+        }
+        return !!selfName && nameOf(t) === selfName;
       };
       const nameOf = (t) => {
-        const n = [...t.querySelectorAll('.notranslate')].map((e) => (e.innerText || e.textContent || '').split('\\n')[0].trim())
-          .find((s) => s && !label.test(s));
+        const n = [...t.querySelectorAll('.notranslate')].filter((e) => !isIcon(e))
+          .map((e) => (e.innerText || e.textContent || '').split('\\n')[0].trim())
+          .find((s) => s && !label.test(s) && !iconWord.test(s));
         return n || lines(t).find((s) => !label.test(s)) || '';
       };
       const avatarOf = (t) => {
