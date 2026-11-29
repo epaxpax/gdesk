@@ -12,6 +12,11 @@ struct Meeting {
     var isNow: Bool { start <= Date() && end > Date() }
 }
 
+struct Attendee {
+    let name: String
+    let email: String
+}
+
 final class CalendarService: NSObject {
     enum Access { case unknown, granted, denied }
 
@@ -139,6 +144,48 @@ final class CalendarService: NSObject {
             }
         }
         return nil
+    }
+
+    static func meetCode(_ url: URL?) -> String? {
+        guard let url, url.host?.lowercased() == "meet.google.com" else { return nil }
+        let code = url.path.split(separator: "/").first.map { $0.lowercased() } ?? ""
+        return code.range(of: #"^[a-z]{3,4}-[a-z]{4}-[a-z]{3,4}$"#, options: .regularExpression) != nil ? code : nil
+    }
+
+    func attendees(forMeet url: URL?) -> [Attendee] {
+        guard access == .granted else { return [] }
+        let now = Date()
+        let predicate = store.predicateForEvents(withStart: now.addingTimeInterval(-6 * 3600),
+                                                 end: now.addingTimeInterval(6 * 3600), calendars: nil)
+        let events = store.events(matching: predicate).filter { !$0.isAllDay && $0.status != .canceled }
+        let code = Self.meetCode(url)
+        let event = events.first { code != nil && Self.meetCode(Self.meetLink(in: $0)) == code }
+            ?? events.first { $0.startDate <= now && $0.endDate > now && Self.meetLink(in: $0) != nil }
+        return (event?.attendees ?? []).compactMap { participant in
+            guard participant.participantType != .room, participant.participantType != .resource,
+                  participant.url.scheme?.lowercased() == "mailto" else { return nil }
+            let email = participant.url.absoluteString.dropFirst("mailto:".count).removingPercentEncoding ?? ""
+            guard email.contains("@") else { return nil }
+            return Attendee(name: participant.name ?? "", email: email)
+        }
+    }
+
+    private static func tokens(_ text: String) -> [String] {
+        text.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil)
+            .components(separatedBy: CharacterSet.alphanumerics.inverted)
+            .filter { !$0.isEmpty }
+            .sorted()
+    }
+
+    static func email(for name: String, in attendees: [Attendee]) -> String? {
+        let wanted = tokens(name)
+        guard !wanted.isEmpty else { return nil }
+        let matches = attendees.filter { attendee in
+            let local = String(attendee.email.split(separator: "@").first ?? "")
+            return tokens(attendee.name) == wanted || tokens(local) == wanted
+        }
+        let emails = Set(matches.map { $0.email.lowercased() })
+        return emails.count == 1 ? matches.first?.email : nil
     }
 
     // MARK: Alerts

@@ -127,6 +127,12 @@ enum L {
     static var afterCall: String { t("Call ended", "Vége a hívásnak") }
 
     static var alertOK: String { t("OK", "OK") }
+    static var sendEmail: String { t("Email", "E-mail") }
+    static var scheduleMeeting: String { t("Schedule", "Időpont") }
+    static var chatWith: String { t("Chat", "Chat") }
+    static var copyEmail: String { t("Copy email", "E-mail másolása") }
+    static var emailCopied: String { t("Email copied", "E-mail kimásolva") }
+    static var noEmail: String { t("No email in the calendar invite", "Nincs e-mail a meghívóban") }
     static var updateAvailable: String { t("A new version is available", "Új verzió érhető el") }
     static func updateBody(_ version: String) -> String { t("GDesk \(version) is available on GitHub.", "A GDesk \(version) letölthető a GitHubról.") }
     static var upToDate: String { t("GDesk is up to date", "A GDesk naprakész") }

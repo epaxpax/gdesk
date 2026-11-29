@@ -91,6 +91,8 @@ app.
 - **Mini call panel.** When you switch tabs, close or minimise the window during a call, Meet moves
   into a small always-on-top panel with mic, camera, leave and expand buttons. Make it bigger, or
   press ⌥⌘D, and it becomes a normal separate window.
+- **Participant card.** Hover over someone in a call to see their photo, name and e-mail (taken
+  from the meeting invite), with **Email**, **Schedule**, **Chat** and **Copy e-mail** buttons.
 - **Join muted.** By default GDesk turns off your mic and camera on Meet's pre-join screen. Both
   options can be switched off in the menu bar menu.
 - **Global hotkeys** from any app: ⌥⌘M mic, ⌥⌘V camera, ⌥⌘J join the next meeting.
