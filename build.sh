@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 APP="build/GDesk.app"
-IDENTITY="GDesk Dev"
+IDENTITY="${GDESK_SIGN_IDENTITY:-GDesk Dev}"
 
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"

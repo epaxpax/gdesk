@@ -2,6 +2,8 @@
 
 [Magyar leírás](README.hu.md)
 
+[![CI](https://github.com/epaxpax/gdesk/actions/workflows/ci.yml/badge.svg)](https://github.com/epaxpax/gdesk/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/epaxpax/gdesk)](https://github.com/epaxpax/gdesk/releases/latest) ![macOS 26+](https://img.shields.io/badge/macOS-26%2B-blue) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 GDesk is a lightweight, native macOS app for Google Workspace. Calendar, Gmail, Chat, Meet and Drive
 live in one window with a sidebar, and a menu bar item shows your next meeting, a countdown and your
 unread chats. Messages arrive as real macOS notifications, meetings are one click away, and calls can
@@ -220,6 +222,13 @@ You need Xcode Command Line Tools (`xcode-select --install`); the full Xcode isn
 `make-cert.sh` runs once and creates a local self-signed code-signing identity called "GDesk Dev".
 A stable identity keeps the macOS permissions (camera, microphone, calendar, screen recording)
 granted across rebuilds. `./build.sh` builds `build/GDesk.app`; with `run` it also launches it.
+
+To run the checks that CI runs (embedded JavaScript syntax, ad-hoc signed build):
+
+```sh
+python3 tests/check_js.py
+GDESK_SIGN_IDENTITY=- ./build.sh
+```
 
 To make a release, run `./scripts/release.sh`. It takes the version from `Resources/Info.plist`,
 builds the app, creates `dist/GDesk-<version>.zip` and `dist/GDesk-<version>.dmg`, and updates the
