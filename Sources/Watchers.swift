@@ -18,7 +18,7 @@ enum Watchers {
       const isMeta = (s) => /^press tab|^summarize$|^close$|^(now|most|yesterday|tegnap)$|^\\d+\\s*(min|mins|perc|h|hr|ó|óra)$|^\\d{1,2}:\\d{2}/i.test(s);
       const isMeeting = (row) => /meeting conversation/i.test([row.innerText,
         ...[...row.querySelectorAll('[aria-label],[data-tooltip],[title]')].map((e) =>
-          e.getAttribute('aria-label') || e.getAttribute('data-tooltip') || e.title)].join('\n'));
+          e.getAttribute('aria-label') || e.getAttribute('data-tooltip') || e.title)].join(' '));
       const scan = () => {
         let visibleUnread = 0;
         const unreadRows = new Map();
