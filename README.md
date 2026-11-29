@@ -143,13 +143,6 @@ That's it: the cask removes the download quarantine, so GDesk starts right away.
 Or download the latest `GDesk-x.y.z.dmg` from [Releases](https://github.com/epaxpax/gdesk/releases)
 and drag `GDesk.app` to `/Applications`.
 
-With the DMG, macOS blocks the first launch because GDesk is not notarized. Open it once, then allow it in
-**System Settings → Privacy & Security → Open Anyway**. Or remove the quarantine flag in Terminal:
-
-```sh
-xattr -dr com.apple.quarantine /Applications/GDesk.app
-```
-
 ## First launch and permissions
 
 ![The macOS permission prompts GDesk asks for](docs/images/permissions.svg)
@@ -209,9 +202,16 @@ Global shortcuts work while another app is in front.
 
 ## Privacy
 
-- **No telemetry**, no analytics, no crash reporting, no server of its own.
-- GDesk only talks to Google (the web apps themselves, the Gmail unread feed and notification
-  avatars) and to the GitHub API for the release check. That's it.
+- No crash reporting, no tracking, no server of its own.
+- GDesk talks to Google (the web apps themselves, the Gmail unread feed and notification
+  avatars) and to the GitHub API for the release check.
+- **Anonymous usage statistics are off by default.** About 30 seconds after the first launch GDesk
+  asks once whether you want to send them, and never asks again. If you say yes, it sends one
+  request a day to [GoatCounter](https://www.goatcounter.com/) with only the app version and the
+  macOS version (e.g. `app/0.3.1/macos-26.1`). No account, no name, no hostname, no locale, no
+  cookies, no ID that links one day to the next. You can switch it on or off any time with
+  **Send Anonymous Usage Statistics** in the menu bar menu.
+- The website (GitHub Pages) counts page views with GoatCounter too: no cookies, no personal data.
 - Your calendar is read locally through EventKit. Nothing is uploaded.
 - Your Google session lives in the app's own WebKit data store on your Mac.
 - The system log (`log stream`) marks message content, names and file names as private, so they
@@ -269,8 +269,8 @@ version and SHA-256 of the cask in a sibling `homebrew-tap` checkout (`Casks/gde
 - **Google can change its UI.** The in-page observers rely on the current Chat, Gmail and Meet pages.
   When Google changes them, notifications, the red dot, status sync or the join-muted options may stop
   working until GDesk is updated.
-- **Not notarized.** With the DMG you have to allow the first launch manually (see Install). The
-  Homebrew cask does this for you.
+- **Not notarized.** The Homebrew install handles this; with the DMG macOS asks once before the first
+  launch.
 - Only the first signed-in Google account (`/u/0/`) is used.
 
 ## Disclaimer

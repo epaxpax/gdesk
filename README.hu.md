@@ -149,14 +149,6 @@ Vagy töltsd le a legfrissebb `GDesk-x.y.z.dmg` fájlt a
 [Releases](https://github.com/epaxpax/gdesk/releases) oldalról, és húzd a `GDesk.app`-ot az
 `/Applications` mappába.
 
-DMG-ből telepítve a macOS az első indítást letiltja, mert a GDesk nincs notarizálva. Nyisd meg egyszer, aztán
-engedélyezd a **Rendszerbeállítások → Adatvédelem és biztonság → Megnyitás mindenképp** gombbal. Vagy
-vedd le a karantén-jelölést a Terminálban:
-
-```sh
-xattr -dr com.apple.quarantine /Applications/GDesk.app
-```
-
 ## Első indítás és engedélyek
 
 ![A GDesk által kért macOS-engedélyek ablakai](docs/images/permissions.svg)
@@ -217,9 +209,16 @@ A globális billentyűk akkor is működnek, ha épp egy másik app van előtér
 
 ## Adatvédelem
 
-- **Nincs telemetria**, analitika, hibajelentés, és saját szerver sincs.
-- A GDesk csak a Google-lel beszél (maguk a webappok, a Gmail olvasatlan-feedje és az értesítések
-  profilképei), meg a GitHub API-val a frissítéskereséshez. Más nem.
+- Nincs hibajelentés, követés, és saját szerver sincs.
+- A GDesk a Google-lel beszél (maguk a webappok, a Gmail olvasatlan-feedje és az értesítések
+  profilképei), meg a GitHub API-val a frissítéskereséshez.
+- **A névtelen használati statisztika alapból ki van kapcsolva.** Az első indítás után kb. 30
+  másodperccel a GDesk egyszer megkérdezi, hogy küldheti-e, és többet nem kérdez. Ha igent mondasz,
+  naponta egy kérést küld a [GoatCounternek](https://www.goatcounter.com/), benne csak az app és a
+  macOS verziójával (pl. `app/0.3.1/macos-26.1`). Se fiók, se név, se gépnév, se nyelvi beállítás,
+  se cookie, se olyan azonosító, ami összekötné a napokat. A menüsori menüben a **Névtelen
+  használati statisztika küldése** ponttal bármikor ki- vagy bekapcsolhatod.
+- A weboldal (GitHub Pages) is GoatCounterrel számolja a látogatásokat: cookie és személyes adat nélkül.
 - A naptárat helyben olvassa az EventKiten keresztül, semmit nem tölt fel.
 - A Google-munkamenet az app saját WebKit-adattárában van, a Macen.
 - A rendszernaplóban (`log stream`) az üzenetek tartalma, a nevek és a fájlnevek privátként vannak
@@ -278,8 +277,8 @@ verziót meg az SHA-256-ot a mellette lévő `homebrew-tap` klón `Casks/gdesk.r
 - **A Google változtathat a felületen.** Az oldalba injektált figyelők a Chat, a Gmail és a Meet
   jelenlegi felületére épülnek. Ha a Google átalakítja őket, az értesítések, a piros pötty, az
   állapotszinkron vagy a némított csatlakozás leállhat, amíg a GDesk frissítést nem kap.
-- **Nincs notarizálva.** DMG-ből telepítve az első indítást kézzel kell engedélyezni (lásd Telepítés).
-  A Homebrew-s telepítés ezt elintézi helyetted.
+- **Nincs notarizálva.** A Homebrew-s telepítés ezt elintézi; DMG-ből telepítve a macOS az első
+  indítás előtt egyszer rákérdez.
 - Csak az elsőként bejelentkezett Google-fiókot (`/u/0/`) használja.
 
 ## Jogi nyilatkozat
