@@ -134,11 +134,13 @@ brew trust epaxpax/tap
 brew install --cask epaxpax/tap/gdesk
 ```
 
+Ennyi: a cask leveszi a letöltés karantén-jelölését, így a GDesk rögtön indul.
+
 Vagy töltsd le a legfrissebb `GDesk-x.y.z.dmg` fájlt a
 [Releases](https://github.com/epaxpax/gdesk/releases) oldalról, és húzd a `GDesk.app`-ot az
 `/Applications` mappába.
 
-A GDesk nincs notarizálva, ezért a macOS az első indítást letiltja. Nyisd meg egyszer, aztán
+DMG-ből telepítve a macOS az első indítást letiltja, mert a GDesk nincs notarizálva. Nyisd meg egyszer, aztán
 engedélyezd a **Rendszerbeállítások → Adatvédelem és biztonság → Megnyitás mindenképp** gombbal. Vagy
 vedd le a karantén-jelölést a Terminálban:
 
@@ -256,7 +258,8 @@ verziót meg az SHA-256-ot a mellette lévő `homebrew-tap` klón `Casks/gdesk.r
 - **A Google változtathat a felületen.** Az oldalba injektált figyelők a Chat, a Gmail és a Meet
   jelenlegi felületére épülnek. Ha a Google átalakítja őket, az értesítések, a piros pötty, az
   állapotszinkron vagy a némított csatlakozás leállhat, amíg a GDesk frissítést nem kap.
-- **Nincs notarizálva.** Az első indítást kézzel kell engedélyezni (lásd Telepítés).
+- **Nincs notarizálva.** DMG-ből telepítve az első indítást kézzel kell engedélyezni (lásd Telepítés).
+  A Homebrew-s telepítés ezt elintézi helyetted.
 - Csak az elsőként bejelentkezett Google-fiókot (`/u/0/`) használja.
 
 ## Jogi nyilatkozat
