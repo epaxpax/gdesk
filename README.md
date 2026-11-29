@@ -209,9 +209,16 @@ Global shortcuts work while another app is in front.
 
 ## Privacy
 
-- **No telemetry**, no analytics, no crash reporting, no server of its own.
-- GDesk only talks to Google (the web apps themselves, the Gmail unread feed and notification
-  avatars) and to the GitHub API for the release check. That's it.
+- No crash reporting, no tracking, no server of its own.
+- GDesk talks to Google (the web apps themselves, the Gmail unread feed and notification
+  avatars) and to the GitHub API for the release check.
+- **Anonymous usage statistics are off by default.** About 30 seconds after the first launch GDesk
+  asks once whether you want to send them, and never asks again. If you say yes, it sends one
+  request a day to [GoatCounter](https://www.goatcounter.com/) with only the app version and the
+  macOS version (e.g. `app/0.3.1/macos-26.1`). No account, no name, no hostname, no locale, no
+  cookies, no ID that links one day to the next. You can switch it on or off any time with
+  **Send Anonymous Usage Statistics** in the menu bar menu.
+- The website (GitHub Pages) counts page views with GoatCounter too: no cookies, no personal data.
 - Your calendar is read locally through EventKit. Nothing is uploaded.
 - Your Google session lives in the app's own WebKit data store on your Mac.
 - The system log (`log stream`) marks message content, names and file names as private, so they

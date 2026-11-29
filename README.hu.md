@@ -217,9 +217,16 @@ A globális billentyűk akkor is működnek, ha épp egy másik app van előtér
 
 ## Adatvédelem
 
-- **Nincs telemetria**, analitika, hibajelentés, és saját szerver sincs.
-- A GDesk csak a Google-lel beszél (maguk a webappok, a Gmail olvasatlan-feedje és az értesítések
-  profilképei), meg a GitHub API-val a frissítéskereséshez. Más nem.
+- Nincs hibajelentés, követés, és saját szerver sincs.
+- A GDesk a Google-lel beszél (maguk a webappok, a Gmail olvasatlan-feedje és az értesítések
+  profilképei), meg a GitHub API-val a frissítéskereséshez.
+- **A névtelen használati statisztika alapból ki van kapcsolva.** Az első indítás után kb. 30
+  másodperccel a GDesk egyszer megkérdezi, hogy küldheti-e, és többet nem kérdez. Ha igent mondasz,
+  naponta egy kérést küld a [GoatCounternek](https://www.goatcounter.com/), benne csak az app és a
+  macOS verziójával (pl. `app/0.3.1/macos-26.1`). Se fiók, se név, se gépnév, se nyelvi beállítás,
+  se cookie, se olyan azonosító, ami összekötné a napokat. A menüsori menüben a **Névtelen
+  használati statisztika küldése** ponttal bármikor ki- vagy bekapcsolhatod.
+- A weboldal (GitHub Pages) is GoatCounterrel számolja a látogatásokat: cookie és személyes adat nélkül.
 - A naptárat helyben olvassa az EventKiten keresztül, semmit nem tölt fel.
 - A Google-munkamenet az app saját WebKit-adattárában van, a Macen.
 - A rendszernaplóban (`log stream`) az üzenetek tartalma, a nevek és a fájlnevek privátként vannak

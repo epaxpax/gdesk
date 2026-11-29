@@ -107,6 +107,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         pendingURLs = []
 
         DispatchQueue.main.asyncAfter(deadline: .now() + 20) { Updater.check(interactive: false) }
+        UsageStats.start { [weak self] in self?.mainWindow.inCall == false && self?.mainWindow.window?.isVisible == true }
     }
 
     func application(_ application: NSApplication, open urls: [URL]) {

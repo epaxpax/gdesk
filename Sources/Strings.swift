@@ -53,6 +53,14 @@ enum L {
     static var autoDND: String { t("Do Not Disturb During Calls", "Ne zavarjanak hívás közben") }
     static var joinMicMuted: String { t("Join Meetings with Mic Muted", "Csatlakozás némított mikrofonnal") }
     static var joinCameraOff: String { t("Join Meetings with Camera Off", "Csatlakozás kikapcsolt kamerával") }
+    static var usageStats: String { t("Send Anonymous Usage Statistics", "Névtelen használati statisztika küldése") }
+    static var statsPromptTitle: String { t("Help improve GDesk?", "Segítesz jobbá tenni a GDesk-et?") }
+    static var statsPromptBody: String {
+        t("GDesk can send the app version and the macOS version once a day, anonymously, to GoatCounter. Nothing else: no account, no name, no message content. You can turn it off any time in the menu bar menu.",
+          "A GDesk naponta egyszer, névtelenül elküldheti a GoatCounternek az app és a macOS verzióját. Mást nem: se fiókot, se nevet, se üzenettartalmat. A menüsori menüben bármikor kikapcsolhatod.")
+    }
+    static var statsSend: String { t("Send anonymous stats", "Névtelen statisztika küldése") }
+    static var statsDecline: String { t("No thanks", "Köszönöm, nem") }
     static var directMessage: String { t("Direct message", "Személyes") }
     static var group: String { t("Group", "Csoport") }
     static var space: String { t("Space", "Tér") }

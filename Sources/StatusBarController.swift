@@ -215,6 +215,9 @@ final class StatusBarController: NSObject, NSMenuDelegate {
         let joinCam = action(L.joinCameraOff, symbol: "video.slash") { MainWindowController.joinCameraOff.toggle() }
         joinCam.state = MainWindowController.joinCameraOff ? .on : .off
         menu.addItem(joinCam)
+        let stats = action(L.usageStats, symbol: "chart.bar") { UsageStats.isEnabled.toggle() }
+        stats.state = UsageStats.isEnabled ? .on : .off
+        menu.addItem(stats)
 
         menu.addItem(.separator())
         menu.addItem(action(L.openGDesk, symbol: "macwindow", key: "o") { [weak self] in
