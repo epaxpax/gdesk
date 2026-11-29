@@ -17,6 +17,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         NSApp.mainMenu = buildMenu()
         installZoomKeys()
         mainWindow = MainWindowController()
+        mainWindow.attendeeLookup = { [weak self] url in self?.calendar.attendees(forMeet: url) ?? [] }
         statusBar = StatusBarController(calendar: calendar)
 
         let join: (URL) -> Void = { [weak self] url in self?.mainWindow.open(url, in: .meet) }

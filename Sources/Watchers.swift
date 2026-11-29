@@ -255,6 +255,74 @@ enum Watchers {
     })();
     """
 
+    static let participantHover = """
+    (() => {
+      if (location.host !== 'meet.google.com' || window.top !== window || window.__gdeskHover) return;
+      window.__gdeskHover = true;
+      const post = (m) => { try { window.webkit.messageHandlers.gdeskWatch.postMessage(m); } catch (e) {} };
+      const sel = '[data-participant-id], [data-requested-participant-id]';
+      const idOf = (t) => t.getAttribute('data-participant-id') || t.getAttribute('data-requested-participant-id') || '';
+      const label = /^(\\(?(you|te|ön)\\)?|presenting|is presenting|bemutat.*|pin|unpin|more options|további lehetőségek|reframe|\\d+)$/i;
+      const selfLabel = /^\\(?(you|te|ön)\\)?$/i;
+      const lines = (el) => (el.innerText || '').split('\\n').map((s) => s.trim()).filter(Boolean);
+      const tileOf = (el) => {
+        let t = el && el.closest ? el.closest(sel) : null;
+        let p;
+        while (t && (p = t.parentElement && t.parentElement.closest(sel)) && idOf(p) === idOf(t)) t = p;
+        return t;
+      };
+      const isSelf = (t) => {
+        const own = t.querySelector('[data-self-name]');
+        if (own && (own.textContent || '').trim() === own.getAttribute('data-self-name')) return true;
+        return lines(t).some((s) => selfLabel.test(s));
+      };
+      const nameOf = (t) => {
+        const n = [...t.querySelectorAll('.notranslate')].map((e) => (e.innerText || e.textContent || '').split('\\n')[0].trim())
+          .find((s) => s && !label.test(s));
+        return n || lines(t).find((s) => !label.test(s)) || '';
+      };
+      const avatarOf = (t) => {
+        const img = t.querySelector('img[src^="https://lh3"]') || [...t.querySelectorAll('img')].find((i) => /^https:/.test(i.src));
+        return img ? img.src : '';
+      };
+      let tile = null, shown = null, timer = null;
+      const leave = () => {
+        clearTimeout(timer);
+        timer = null;
+        tile = null;
+        if (shown) { shown = null; post({ type: 'participant', id: null }); }
+      };
+      const fire = () => {
+        timer = null;
+        const t = tile;
+        if (!t || !t.isConnected || isSelf(t)) return;
+        const name = nameOf(t);
+        if (!name) return;
+        const r = t.getBoundingClientRect();
+        if (r.width < 1 || r.height < 1) return;
+        shown = idOf(t);
+        post({ type: 'participant', id: shown, name, avatar: avatarOf(t),
+          rect: { x: r.left, y: r.top, w: r.width, h: r.height } });
+      };
+      document.addEventListener('mouseover', (e) => {
+        const t = tileOf(e.target);
+        if (t === tile) return;
+        leave();
+        if (!t) return;
+        tile = t;
+        timer = setTimeout(fire, 400);
+      }, true);
+      document.addEventListener('mouseout', (e) => {
+        if (!tile) return;
+        const to = e.relatedTarget;
+        if (to && tile.contains(to)) return;
+        if (to && tileOf(to) === tile) return;
+        leave();
+      }, true);
+      window.addEventListener('blur', leave);
+    })();
+    """
+
     static let rtcHook = """
     (() => {
       if (location.host !== 'meet.google.com' || window.top !== window || !window.RTCPeerConnection) return;

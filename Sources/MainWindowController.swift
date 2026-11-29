@@ -70,6 +70,14 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
         return panel
     }()
     private var meetInMini = false
+    var attendeeLookup: ((URL?) -> [Attendee])?
+    private lazy var participantCard: ParticipantCard = {
+        let card = ParticipantCard()
+        card.onEmail = { [weak self] email in self?.composeEmail(to: email) }
+        card.onSchedule = { [weak self] email in self?.scheduleMeeting(with: email) }
+        card.onChat = { [weak self] email in self?.startChat(with: email) }
+        return card
+    }()
     private var lastNonMeet: Service = .chat
 
     private var startupQueue: [Service] = []
@@ -114,7 +122,10 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
         NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(didWake),
                                                           name: NSWorkspace.didWakeNotification, object: nil)
         NotificationCenter.default.addObserver(forName: NSApplication.didResignActiveNotification, object: nil, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { self?.inactiveSince = Date() }
+            MainActor.assumeIsolated {
+                self?.inactiveSince = Date()
+                self?.participantCard.dismiss()
+            }
         }
         NotificationCenter.default.addObserver(forName: NSApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.inactiveSince = nil }
@@ -259,6 +270,7 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
 
     private func setInCall(_ value: Bool) {
         if !meetCall && meetInMini { moveMeetBack() }
+        if !meetCall { participantCard.dismiss() }
         guard value != inCall else { return }
         inCall = value
         onCallStateChange?(value)
@@ -621,6 +633,109 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
             other.webView.setMicrophoneCaptureState(.none)
         }
         call.setMicrophoneCaptureState(.active)
+    }
+
+    func pane(_ pane: WebPane, participant: MeetParticipant?) {
+        guard let participant else { return participantCard.tileLeft() }
+        guard meetCall else { return }
+        let webView = pane.webView
+        guard let window = webView.window, window.isVisible, !webView.isHidden else { return }
+        let scale = webView.pageZoom * webView.magnification
+        let r = participant.rect
+        let y = webView.isFlipped ? r.minY * scale : webView.bounds.height - r.maxY * scale
+        let local = NSRect(x: r.minX * scale, y: y, width: r.width * scale, height: r.height * scale)
+        let tile = window.convertToScreen(webView.convert(local, to: nil))
+        let attendees = attendeeLookup?(webView.url) ?? []
+        let email = CalendarService.email(for: participant.name, in: attendees)
+        WebPane.log.notice("participant \(participant.name, privacy: .private) email \(email ?? "-", privacy: .private) of \(attendees.count)")
+        participantCard.present(id: participant.id, name: participant.name, email: email, avatar: participant.avatar,
+                                near: tile, appearance: window.effectiveAppearance)
+    }
+
+    private static func encoded(_ email: String) -> String {
+        var allowed = CharacterSet.urlQueryAllowed
+        allowed.remove(charactersIn: "&=+?#")
+        return email.addingPercentEncoding(withAllowedCharacters: allowed) ?? email
+    }
+
+    private func composeEmail(to email: String) {
+        guard let url = URL(string: "https://mail.google.com/mail/?view=cm&fs=1&to=\(Self.encoded(email))") else { return }
+        participantCard.dismiss()
+        open(url, in: .mail)
+    }
+
+    private func scheduleMeeting(with email: String) {
+        guard let url = URL(string: "https://calendar.google.com/calendar/r/eventedit?add=\(Self.encoded(email))") else { return }
+        participantCard.dismiss()
+        open(url, in: .calendar)
+    }
+
+    private static let startChatJS = """
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const visible = (e) => !!e && e.offsetParent !== null;
+    const until = async (fn, ms) => {
+      for (let t = 0; t < ms; t += 150) { const v = fn(); if (v) return v; await wait(150); }
+      return null;
+    };
+    const labelOf = (e) => (e.getAttribute('aria-label') || e.innerText || '').trim();
+    const find = (selector, re) => [...document.querySelectorAll(selector)].find((e) => visible(e) && re.test(labelOf(e)));
+    const opener = await until(() => find('button[aria-label], [role="button"][aria-label]',
+      /^(new chat|start a chat|új csevegés|csevegés indítása)/i), loaded ? 4000 : 15000);
+    if (!opener) return 'noopener';
+    opener.click();
+    await wait(500);
+    const item = find('[role="menuitem"]', /^(start a chat|find people|személyek keresése|csevegés indítása)/i);
+    if (item) { item.click(); await wait(500); }
+    const input = await until(() => {
+      const a = document.activeElement;
+      if (visible(a) && (a.tagName === 'INPUT' || a.isContentEditable)) return a;
+      return [...document.querySelectorAll('input[role="combobox"], [role="combobox"] input, [role="dialog"] input[type="text"]')].find(visible);
+    }, 3000);
+    if (!input) return 'noinput';
+    input.focus();
+    document.execCommand('insertText', false, email);
+    if (input.tagName === 'INPUT' && input.value !== email) {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, email);
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    const needle = email.toLowerCase();
+    const option = await until(() => [...document.querySelectorAll('[role="option"]')]
+      .find((o) => visible(o) && (o.innerText || '').toLowerCase().includes(needle)), 6000);
+    if (!option) return 'nooption';
+    option.click();
+    const enter = { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true };
+    input.dispatchEvent(new KeyboardEvent('keydown', enter));
+    input.dispatchEvent(new KeyboardEvent('keyup', enter));
+    await wait(600);
+    const start = find('[role="dialog"] button, [role="dialog"] [role="button"]', /^(start chat|chat|csevegés indítása|csevegés)$/i);
+    if (start) start.click();
+    const opened = await until(() => /\\/dm\\//.test(location.pathname) || location.hash.includes('/dm/'), 5000);
+    return opened ? 'ok' : 'nodm';
+    """
+
+    private func startChat(with email: String) {
+        guard let chat = panes[.chat] else { return }
+        let loaded = chat.isLoaded
+        show(.chat)
+        DispatchQueue.main.asyncAfter(deadline: .now() + (loaded ? 0.2 : 4)) { [weak self] in
+            self?.runStartChat(chat, email: email, loaded: loaded)
+        }
+    }
+
+    private func runStartChat(_ chat: WebPane, email: String, loaded: Bool) {
+        chat.webView.callAsyncJavaScript(Self.startChatJS, arguments: ["email": email, "loaded": loaded],
+                                         in: nil, in: .page) { [weak self] result in
+            let outcome = (try? result.get()) as? String ?? "error"
+            WebPane.log.notice("start chat \(outcome, privacy: .public)")
+            guard let self else { return }
+            if outcome == "ok" { return self.participantCard.dismiss() }
+            ParticipantCard.copy(email)
+            if self.participantCard.isVisible {
+                self.participantCard.showStatus(L.emailCopied)
+            } else {
+                Notifier.shared.warning("\(L.emailCopied): \(email)")
+            }
+        }
     }
 
     func paneDidReplaceWebView(_ pane: WebPane) {

@@ -16,6 +16,14 @@ protocol WebPaneRouter: AnyObject {
     func paneDidReplaceWebView(_ pane: WebPane)
     func paneMicrophoneChanged(_ pane: WebPane)
     func paneMeetPrejoin(_ pane: WebPane)
+    func pane(_ pane: WebPane, participant: MeetParticipant?)
+}
+
+struct MeetParticipant {
+    let id: String
+    let name: String
+    let avatar: URL?
+    let rect: CGRect
 }
 
 final class WebPane: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler, WKDownloadDelegate {
@@ -90,6 +98,8 @@ final class WebPane: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessa
                 WKUserScript(source: Watchers.frameHello, injectionTime: .atDocumentEnd, forMainFrameOnly: false))
             config.userContentController.addUserScript(
                 WKUserScript(source: Watchers.prejoin, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
+            config.userContentController.addUserScript(
+                WKUserScript(source: Watchers.participantHover, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
         }
         if service == .chat {
             config.userContentController.addUserScript(
@@ -287,6 +297,18 @@ final class WebPane: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessa
         case "prejoin":
             Self.log.notice("meet prejoin")
             router?.paneMeetPrejoin(self)
+        case "participant":
+            guard service == .meet else { return }
+            guard let id = dict["id"] as? String, !id.isEmpty, let name = dict["name"] as? String,
+                  let r = dict["rect"] as? [String: Any] else {
+                router?.pane(self, participant: nil)
+                return
+            }
+            let n = { (key: String) in CGFloat((r[key] as? NSNumber)?.doubleValue ?? 0) }
+            let avatar = (dict["avatar"] as? String).flatMap { $0.isEmpty ? nil : URL(string: $0) }
+            Self.log.notice("participant hover \(name, privacy: .private)")
+            router?.pane(self, participant: MeetParticipant(id: id, name: name, avatar: avatar,
+                                                            rect: CGRect(x: n("x"), y: n("y"), width: n("w"), height: n("h"))))
         case "popout":
             Self.log.notice("call transfer \(dict["result"] as? String ?? "-", privacy: .public)")
         default:
