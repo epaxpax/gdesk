@@ -6,8 +6,6 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - "Sources/**"
-      - "build.sh"
       - ".github/workflows/**"
   schedule:
     - cron: "41 4 * * 1"
@@ -21,8 +19,40 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.pick.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Languages to analyze
+        id: pick
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          SWIFT: '{"language":"swift","build-mode":"manual","runner":"macos-26"}'
+          ACTIONS: '{"language":"actions","build-mode":"none","runner":"ubuntu-latest"}'
+        run: |
+          swift=true
+          if [ "$EVENT" = pull_request ]; then
+            swift=false
+          elif [ "$EVENT" = push ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            git diff --name-only "$BEFORE..$AFTER" | grep -qE '^(Sources/|build\.sh$|\.github/workflows/codeql\.yml$)' || swift=false
+          fi
+          if [ "$swift" = true ]; then
+            echo "matrix={\"include\":[$SWIFT,$ACTIONS]}" >> "$GITHUB_OUTPUT"
+          else
+            echo "matrix={\"include\":[$ACTIONS]}" >> "$GITHUB_OUTPUT"
+          fi
+
   analyze:
     name: Analyze (${{ matrix.language }})
+    needs: changes
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     permissions:
@@ -31,14 +61,7 @@ jobs:
       contents: read
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - language: swift
-            build-mode: manual
-            runner: macos-26
-          - language: actions
-            build-mode: none
-            runner: ubuntu-latest
+      matrix: ${{ fromJSON(needs.changes.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v7
 
