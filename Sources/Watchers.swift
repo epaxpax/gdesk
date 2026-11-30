@@ -84,6 +84,19 @@ enum Watchers {
       new MutationObserver(() => { clearTimeout(timer); timer = setTimeout(enlarge, 200); })
         .observe(document.documentElement, { subtree: true, childList: true });
       enlarge();
+      let repaints = [];
+      const repaint = () => document.querySelectorAll('[data-section-type]').forEach((s) => {
+        const display = s.style.display;
+        s.style.display = 'none';
+        void s.offsetHeight;
+        s.style.display = display;
+      });
+      const kick = (e) => {
+        if (!e.target.closest || !e.target.closest('[data-section-type], [role="navigation"]')) return;
+        repaints.forEach(clearTimeout);
+        repaints = [80, 350, 800, 1500].map((t) => setTimeout(repaint, t));
+      };
+      for (const type of ['click', 'transitionend', 'animationend']) document.addEventListener(type, kick, true);
     })();
     """
 
