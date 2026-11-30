@@ -19,6 +19,10 @@ enum UsagePing {
         return c.url!
     }
 
+    static func userAgent(appVersion: String, macOS: OperatingSystemVersion) -> String {
+        "GDesk/\(safe(appVersion)) (Macintosh; macOS \(macOS.majorVersion).\(macOS.minorVersion))"
+    }
+
     static func isDue(lastPing: Date?, now: Date, calendar: Calendar = .current) -> Bool {
         guard let lastPing else { return true }
         return !calendar.isDate(lastPing, inSameDayAs: now)
@@ -92,7 +96,8 @@ enum UsageStats {
         let endpoint = defaults.string(forKey: endpointOverrideKey).flatMap(URL.init(string:)) ?? UsagePing.endpoint
         let path = UsagePing.path(appVersion: Updater.currentVersion, macOS: ProcessInfo.processInfo.operatingSystemVersion)
         var request = URLRequest(url: UsagePing.url(endpoint: endpoint, path: path), timeoutInterval: 10)
-        request.setValue("GDesk/\(Updater.currentVersion)", forHTTPHeaderField: "User-Agent")
+        request.setValue(UsagePing.userAgent(appVersion: Updater.currentVersion, macOS: ProcessInfo.processInfo.operatingSystemVersion),
+                         forHTTPHeaderField: "User-Agent")
         request.setValue("*", forHTTPHeaderField: "Accept-Language")
         let config = URLSessionConfiguration.ephemeral
         config.httpCookieStorage = nil
