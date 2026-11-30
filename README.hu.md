@@ -95,7 +95,8 @@ API-kulcs, és OAuth-app sincs mögötte.
   kis, mindig felül lévő panelbe költözik, mikrofon-, kamera-, bontás- és nagyítás gombbal. Ha
   nagyobbra húzod, vagy megnyomod a ⌥⌘D-t, rendes külön ablak lesz belőle.
 - **Résztvevő-kártya.** Ha hívás közben valakire ráviszed az egeret, látod a fotóját, a nevét és az
-  e-mail-címét (a meghívóból), **Levél**, **Időpont**, **Chat** és **E-mail másolása** gombokkal.
+  e-mail-címét (a meghívóból), **Levél**, **Időpont**, **Chat** és **E-mail másolása** gombokkal. A **Levél** a
+  szokásos Gmail-ablakban nyit új üzenetet, kitöltött címzettel.
 - **Csatlakozás némítva.** Alapból a GDesk a Meet csatlakozás előtti képernyőjén kikapcsolja a
   mikrofont és a kamerát. Mindkettő kikapcsolható a menüsori menüben.
 - **Globális gyorsbillentyűk** bármelyik appból: ⌥⌘M mikrofon, ⌥⌘V kamera, ⌥⌘J csatlakozás a

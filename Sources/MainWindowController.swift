@@ -659,10 +659,53 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
     }
 
     private func composeEmail(to email: String) {
-        guard let url = URL(string: "https://mail.google.com/mail/?view=cm&fs=1&to=\(Self.encoded(email))") else { return }
-        participantCard.dismiss()
-        open(url, in: .mail)
+        guard let mail = panes[.mail] else { return }
+        let loaded = mail.isLoaded
+        show(.mail)
+        DispatchQueue.main.asyncAfter(deadline: .now() + (loaded ? 0.2 : 4)) { [weak self] in
+            mail.webView.callAsyncJavaScript(Self.composeJS, arguments: ["email": email, "loaded": loaded],
+                                             in: nil, in: .page) { result in
+                let outcome = (try? result.get()) as? String ?? "error"
+                WebPane.log.notice("compose \(outcome, privacy: .public)")
+                guard let self else { return }
+                if outcome == "ok" { return self.participantCard.dismiss() }
+                ParticipantCard.copy(email)
+                if self.participantCard.isVisible {
+                    self.participantCard.showStatus(L.emailCopied)
+                } else {
+                    Notifier.shared.warning("\(L.emailCopied): \(email)")
+                }
+            }
+        }
     }
+
+    private static let composeJS = """
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const visible = (e) => !!e && e.getClientRects().length > 0;
+    const until = async (fn, ms) => {
+      for (let t = 0; t < ms; t += 150) { const v = fn(); if (v) return v; await wait(150); }
+      return null;
+    };
+    const dialogs = () => [...document.querySelectorAll('[role="dialog"]')].filter((d) => visible(d) && d.querySelector('[name="subjectbox"]'));
+    const before = new Set(dialogs());
+    const button = await until(() => [...document.querySelectorAll('[gh="cm"]')].find(visible), loaded ? 4000 : 20000);
+    if (!button) return 'nobutton';
+    for (const type of ['mousedown', 'mouseup', 'click']) button.dispatchEvent(new MouseEvent(type, { bubbles: true, view: window }));
+    const dialog = await until(() => dialogs().find((d) => !before.has(d)), 4000);
+    if (!dialog) return 'nodialog';
+    const input = await until(() => [...dialog.querySelectorAll('input:not([type="hidden"]):not([name="subjectbox"]), [role="combobox"][contenteditable="true"]')].find(visible), 3000);
+    if (!input) return 'noinput';
+    input.focus();
+    document.execCommand('insertText', false, email);
+    if (input.tagName === 'INPUT' && input.value !== email) {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, email);
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    await wait(300);
+    const subject = dialog.querySelector('[name="subjectbox"]');
+    if (subject) subject.focus();
+    return 'ok';
+    """
 
     private func scheduleMeeting(with email: String) {
         guard let url = URL(string: "https://calendar.google.com/calendar/r/eventedit?add=\(Self.encoded(email))") else { return }
