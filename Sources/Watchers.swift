@@ -93,6 +93,8 @@ enum Watchers {
       window.__gdeskStick = true;
       const pinned = new Map();
       const gap = (el) => el.scrollHeight - el.scrollTop - el.clientHeight;
+      const sidebar = (el) => !!(el.closest('[role="navigation"], [data-section-type]')
+        || el.querySelector('[data-section-type], span[role="listitem"][data-group-id]'));
       let userAt = 0;
       const user = () => { userAt = Date.now(); };
       for (const t of ['wheel', 'mousedown', 'touchstart']) document.addEventListener(t, user, { capture: true, passive: true });
@@ -107,7 +109,7 @@ enum Watchers {
       const schedule = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(settle); };
       document.addEventListener('scroll', (e) => {
         const el = e.target;
-        if (el.nodeType !== 1 || el.closest('[role="navigation"]')) return;
+        if (el.nodeType !== 1 || sidebar(el)) return;
         if (Date.now() - userAt < 1000 || !pinned.has(el)) pinned.set(el, gap(el) < 80);
         else if (pinned.get(el)) schedule();
       }, true);
