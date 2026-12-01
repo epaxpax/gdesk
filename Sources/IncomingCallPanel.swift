@@ -7,6 +7,12 @@ final class IncomingCallPanel: NSPanel {
     private let avatar = NSImageView()
     private let name = NSTextField(labelWithString: "")
     private var avatarURL: URL?
+    private lazy var ringtone: NSSound? = {
+        let tone = URL(fileURLWithPath: "/System/Library/PrivateFrameworks/ToneLibrary.framework/Versions/A/Resources/Ringtones/Opening.m4r")
+        let sound = NSSound(contentsOf: tone, byReference: true) ?? NSSound(named: "Submarine")
+        sound?.loops = true
+        return sound
+    }()
 
     init() {
         super.init(contentRect: NSRect(x: 0, y: 0, width: 360, height: 92),
@@ -88,6 +94,12 @@ final class IncomingCallPanel: NSPanel {
             setFrameOrigin(NSPoint(x: screen.maxX - frame.width - 16, y: screen.maxY - frame.height - 16))
         }
         orderFrontRegardless()
+        if ringtone?.isPlaying != true { ringtone?.play() }
+    }
+
+    override func orderOut(_ sender: Any?) {
+        ringtone?.stop()
+        super.orderOut(sender)
     }
 
     @objc private func answerClicked() { orderOut(nil); onAnswer?() }

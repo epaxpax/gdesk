@@ -162,7 +162,7 @@ enum Watchers {
           }
         }
       };
-      const answerRe = /^(answer|fogad|felvesz)/i;
+      const answerRe = /^(answer|accept|(hívás\\s?)?fogad|felvesz)/i;
       const declineRe = /^(decline|elutasít)/i;
       const press = (re) => { const b = buttons(document).find((e) => re.test(label(e))); if (b) b.click(); };
       let ringing = false;
@@ -172,9 +172,10 @@ enum Watchers {
         if (now === ringing) return;
         ringing = now;
         const labels = new Set(all.map((e) => (e.innerText || '').trim()));
-        const lines = (document.body?.innerText || '').split('\\n').map((l) => l.trim())
-          .filter((l) => l && !labels.has(l) && !/incoming|bejövő|calling|hív/i.test(l));
-        const caller = (lines[0] || '').replace(/^(call from|hívás tőle:?)\\s*/i, '');
+        const allLines = (document.body?.innerText || '').split('\\n').map((l) => l.trim()).filter(Boolean);
+        const from = allLines.map((l) => l.match(/^(?:call from|incoming call from|hívás tőle:?|bejövő hívás:?)\\s*(.+)$/i)).find(Boolean);
+        const lines = allLines.filter((l) => !labels.has(l) && !/incoming|bejövő|calling|hív/i.test(l));
+        const caller = from ? from[1] : (lines[0] || '');
         const img = [...document.images].find((i) => /^https:/.test(i.src) && i.width >= 24);
         post({ type: 'ring', active: now, caller, icon: img?.src || '', text: lines.slice(0, 6).join(' | ') });
         if (typeof report === 'function') report();

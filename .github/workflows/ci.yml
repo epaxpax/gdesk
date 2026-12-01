@@ -64,6 +64,9 @@ jobs:
       - name: Embedded JavaScript syntax
         run: python3 -I tests/check_js.py
 
+      - name: Incoming call detection
+        run: python3 -I tests/ring_test.py
+
   build:
     needs: changes
     if: ${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.code == 'true') }}

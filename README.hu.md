@@ -78,7 +78,7 @@ API-kulcs, és OAuth-app sincs mögötte.
 - **Meeting-emlékeztető** 1 perccel a kezdés előtt, **Csatlakozás** gombbal. Mellé jön egy teljes
   képernyős emlékeztető is (alapból bekapcsolva), ezt nehéz nem észrevenni; ha már hívásban vagy,
   nem jelenik meg.
-- **Bejövő Chat-hívásnál** egy kis panel ugrik fel **Felvesz** és **Elutasít** gombbal. A felvett hívás
+- **Bejövő Chat-hívásnál** egy kis panel ugrik fel **Felvesz** és **Elutasít** gombbal, és a Mac csörög, amíg nem reagálsz. A felvett hívás
   átkerül a Meet fülre.
 - **Letöltések.** A fájlok a Letöltések mappába kerülnek, a Chatből letöltöttek rögtön a Gyorsnézetben
   nyílnak meg.

@@ -76,7 +76,7 @@ app.
 - **New email** shows the sender and the subject, without sound.
 - **Meeting alerts** arrive 1 minute before the start, with a **Join** button. An optional
   full-screen reminder (on by default) is hard to miss; it is not shown while you are already in a call.
-- **Incoming Chat calls** pop up a small panel with **Answer** and **Decline**. An answered call moves
+- **Incoming Chat calls** pop up a small panel with **Answer** and **Decline**, and the Mac rings until you pick up. An answered call moves
   into the Meet tab.
 - **Download notifications.** Files land in your Downloads folder; files from Chat open in Quick Look.
 
