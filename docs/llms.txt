@@ -5,7 +5,7 @@
 > menu-bar item shows the next meeting, a countdown and unread chats, messages
 > arrive as native macOS notifications, and calls float in a small panel.
 > Built with Swift, AppKit and WKWebView: no Electron, no Google API key, no
-> OAuth app. Current version 0.3.1.
+> OAuth app. Current version 0.4.7.
 
 ## Key facts
 - Name: GDesk
@@ -33,6 +33,8 @@
 - Meet inside the app with camera, microphone, background effects and native-resolution screen sharing
 - Floating always-on-top mini call panel with mic, camera, leave and expand buttons
 - Global hotkeys: Opt-Cmd-M mic, Opt-Cmd-V camera, Opt-Cmd-J join next meeting, Opt-Cmd-K quick switcher
+- Participant card on hover in a call: photo, name, e-mail, with Email, Schedule, Chat and Copy e-mail buttons
+- Incoming Chat calls ring the Mac with an Answer/Decline panel
 - Join muted by default, system mic mute sync, automatic Do Not Disturb and email notification hold during calls
 - Quick switcher for Chat conversations and pop-out conversation windows
 - Strict link routing between Workspace tabs and the default browser; optional default-browser mode
