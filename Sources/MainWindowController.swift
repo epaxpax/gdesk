@@ -984,7 +984,7 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
     }
 
     private static let setStatusJS = """
-    const button = document.querySelector('[role="button"][aria-label^="Status:"]');
+    const button = document.querySelector('[role="button"][aria-label^="Status:"], [role="button"][aria-label^="Állapot:"]');
     if (!button) return false;
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     const pick = async (pattern) => {
@@ -999,9 +999,9 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
     };
     button.click();
     let ok = false;
-    if (kind === 'active') ok = await pick('^(automatic|turn off|clear)');
-    else if (kind === 'away') ok = await pick('set as away');
-    else ok = (await pick('^do not disturb')) && (await pick(dnd));
+    if (kind === 'active') ok = await pick('^(automatic|turn off|clear|automatikus)');
+    else if (kind === 'away') ok = await pick('set as away|beállítás távollévőként');
+    else ok = (await pick('^(do not disturb|ne zavarjanak)')) && (await pick(dnd));
     if (!ok) document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     return ok;
     """
@@ -1009,7 +1009,9 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
     func setChatStatus(_ status: ChatStatus, minutes: Int = 0) {
         guard let chat = panes[.chat], chat.isLoaded else { return }
         let kind = status == .active ? "active" : status == .away ? "away" : "dnd"
-        let dnd = minutes < 60 ? "for \(minutes) minutes" : minutes == 60 ? "for 1 hour," : "for \(minutes / 60) hours"
+        let en = minutes < 60 ? "for \(minutes) minutes" : minutes == 60 ? "for 1 hour," : "for \(minutes / 60) hours"
+        let hu = minutes < 60 ? "ennyi időre: \(minutes) perc," : "ennyi időre: \(minutes / 60) óra,"
+        let dnd = "\(en)|\(hu)"
         chat.webView.callAsyncJavaScript(Self.setStatusJS, arguments: ["kind": kind, "dnd": dnd], in: nil, in: .page) { result in
             WebPane.log.notice("set status \(kind, privacy: .public) \(minutes) -> \(String(describing: try? result.get()), privacy: .public)")
         }

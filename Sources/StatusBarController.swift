@@ -360,7 +360,7 @@ enum ChatStatus {
     init?(label: String) {
         let text = label.lowercased()
         if text.contains("do not disturb") || text.contains("ne zavarjanak") { self = .dnd }
-        else if text.contains("away") || text.contains("távol") { self = .away }
+        else if text.contains("away") || text.contains("távol") || text.contains("nincs a gépnél") { self = .away }
         else if text.contains("active") || text.contains("aktív") || text.contains("automatic") { self = .active }
         else { return nil }
     }
