@@ -38,7 +38,7 @@
       "applicationCategory": "BusinessApplication",
       "applicationSubCategory": "Productivity",
       "operatingSystem": "macOS 26+ (Apple Silicon)",
-      "softwareVersion": "0.3.1",
+      "softwareVersion": "0.4.7",
       "datePublished": "2026-11-09",
       "dateModified": "2026-11-29",
       "url": "https://epaxpax.github.io/gdesk/",
@@ -58,7 +58,7 @@
         "Join muted, system mic sync, automatic Do Not Disturb during calls",
         "Quick switcher for Chat conversations and pop-out conversation windows",
         "Strict link routing between the Workspace tabs and the default browser",
-        "No Electron, no Google API key, no OAuth app, no telemetry",
+        "No Electron, no Google API key, no OAuth app, no tracking; anonymous usage ping only if you opt in",
         "English and Hungarian UI"
       ],
       "description": "Lightweight native macOS app for Google Workspace built with Swift, AppKit and WKWebView. Calendar, Gmail, Chat, Meet and Drive in one window, a menu-bar meeting countdown, native notifications with Reply, and a floating mini call panel.",
@@ -203,7 +203,7 @@
   <img class="appicon" src="icon.png" width="112" height="112" alt="GDesk app icon">
   <h1>GDesk</h1>
   <p class="tag">A lightweight, native <strong>macOS app for Google Workspace</strong> — Calendar, Gmail, Chat, Meet and Drive in one window, with a menu-bar meeting countdown and real Mac notifications.</p>
-  <p class="trust"><strong>macOS 26+</strong> · <strong>Apple Silicon</strong> · <strong>Free</strong> · <strong>MIT</strong> open source · v0.3.1</p>
+  <p class="trust"><strong>macOS 26+</strong> · <strong>Apple Silicon</strong> · <strong>Free</strong> · <strong>MIT</strong> open source · v0.4.7</p>
   <div class="cta">
     <a class="btn primary" href="https://github.com/epaxpax/gdesk/releases/latest" data-goatcounter-click="releases" data-goatcounter-title="Download for macOS (hero)">Download for macOS</a>
     <a class="btn ghost" href="https://github.com/epaxpax/gdesk" data-goatcounter-click="github" data-goatcounter-title="View on GitHub (hero)">View on GitHub</a>
@@ -231,7 +231,7 @@
     <div class="feat"><h3>🔇 Calm calls</h3><p>Join muted by default, follow the Mac's mic mute, hold email notifications and set Do Not Disturb while you are in a call.</p></div>
     <div class="feat"><h3>🔎 Quick switcher</h3><p><kbd>⌘K</kbd> (or <kbd>⌥⌘K</kbd> from anywhere) finds a Chat conversation; pop any conversation out into its own window.</p></div>
     <div class="feat"><h3>🪶 Light on resources</h3><p>No Electron. Only Chat loads at launch, and idle tabs go to sleep — sooner when macOS reports memory pressure.</p></div>
-    <div class="feat"><h3>🔒 Private by design</h3><p>No telemetry, no API key, no OAuth app. Your calendar is read locally through EventKit and nothing is uploaded.</p></div>
+    <div class="feat"><h3>🔒 Private by design</h3><p>No tracking, no API key, no OAuth app. Your calendar is read locally through EventKit and nothing is uploaded. The anonymous usage ping is off unless you opt in.</p></div>
   </div>
 
   <h3>All features</h3>
@@ -256,13 +256,14 @@
     <li><strong>Optional default browser</strong> mode: Workspace links open in GDesk, every other link goes to your previous browser</li>
     <li><strong>Status URLs</strong> for Shortcuts: <code>gdesk://status/dnd/60</code>, <code>gdesk://status/away</code>, <code>gdesk://status/active</code></li>
     <li><strong>Hide meeting titles</strong> in the menu bar while you share your screen</li>
+    <li><strong>Update check</strong>: shortly after launch GDesk asks GitHub for the latest release and offers a download link when a newer version is out</li>
   </ul>
 
   <h2 id="menu-bar">Menu bar</h2>
   <div class="split">
     <img class="shot" src="images/menubar.svg" width="860" height="712" loading="lazy" decoding="async" alt="The GDesk menu-bar menu: Chat status, today's and tomorrow's meetings with Join buttons, unread counts and quick actions">
     <ul>
-      <li><strong>Chat icon</strong> with your unread count and a coloured dot for your Chat status.</li>
+      <li><strong>Chat icon</strong> with your unread count and a coloured dot for your Chat status (green, yellow or red), whether Google shows Chat in English or Hungarian.</li>
       <li><strong>Countdown</strong> from 30 minutes before a meeting; during a meeting the time remaining, during a call a red "In a call" indicator.</li>
       <li><strong>Meetings menu</strong>: today's meetings and up to six of tomorrow's, with one-click <strong>Join</strong>. All-day, cancelled and declined events are skipped.</li>
       <li><strong>Chat status</strong>: Automatic, Away or Do Not Disturb (30 minutes to 8 hours) without opening Chat.</li>
@@ -276,7 +277,7 @@
       <li><strong>Chat messages</strong> as native notifications with name, preview and avatar. <strong>Reply</strong> answers straight from the notification.</li>
       <li><strong>New email</strong> with sender and subject, without sound — even while the Mail tab is asleep.</li>
       <li><strong>Meeting alerts</strong> 1 minute before the start, with a <strong>Join</strong> button.</li>
-      <li><strong>Incoming Chat calls</strong> pop up a small panel with Answer and Decline.</li>
+      <li><strong>Incoming Chat calls</strong> pop up a small panel with Answer and Decline, and the Mac rings until you pick up. An answered call moves into the Meet tab.</li>
       <li>During a call, email is held back and summarised when the call ends; Chat still comes through.</li>
     </ul>
     <img class="shot" src="images/notification.svg" width="820" height="432" loading="lazy" decoding="async" alt="A native macOS notification for a Chat message from a fictional colleague, with an inline Reply field">
@@ -287,6 +288,7 @@
     <img class="shot" src="images/mini-call.svg" width="900" height="560" loading="lazy" decoding="async" alt="The floating mini call panel with microphone, camera, leave and expand buttons on top of another app">
     <ul>
       <li><strong>Mini call panel</strong>: switch tabs, close or minimise the window during a call and Meet moves into a small always-on-top panel. Make it bigger, or press <kbd>⌥⌘D</kbd>, and it becomes a normal window.</li>
+      <li><strong>Participant card</strong>: hover over someone in a call to see their photo, name and e-mail, with Email, Schedule, Chat and Copy e-mail buttons.</li>
       <li><strong>Join muted</strong>: mic and camera are off on Meet's pre-join screen by default.</li>
       <li><strong>Global hotkeys</strong> for mic, camera and joining the next meeting.</li>
       <li><strong>Screen sharing</strong> at your display's native resolution, tuned for sharp text.</li>

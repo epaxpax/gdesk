@@ -51,7 +51,8 @@ app.
 
 <sub>The menu bar menu: Chat status, today's and tomorrow's meetings, unread counts and quick actions.</sub>
 
-- **Chat icon** with your unread chat count and a coloured dot for your Chat status.
+- **Chat icon** with your unread chat count and a coloured dot for your Chat status (green, yellow or red). It works whether
+  Google shows Chat in English or Hungarian.
 - **Countdown.** From 30 minutes before a meeting the title and the time left appear next to the
   icon, turning orange at 5 minutes and red at 1 minute. During a meeting it shows the time
   remaining, and during a call a red "In a call" indicator.

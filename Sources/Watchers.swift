@@ -41,7 +41,7 @@ enum Watchers {
         const items = [...unreadRows].slice(0, 10).map(([id, [name, meeting]]) => [id, name, meeting]);
         const list = JSON.stringify(items);
         if (list !== lastList) { lastList = list; post({ type: 'unreadList', items }); }
-        const statusButton = document.querySelector('[role="button"][aria-label^="Status:"]');
+        const statusButton = document.querySelector('[role="button"][aria-label^="Status:"], [role="button"][aria-label^="Állapot:"]');
         const status = statusButton ? statusButton.getAttribute('aria-label') : '';
         if (status !== lastStatus) { lastStatus = status; post({ type: 'status', value: status }); }
       };

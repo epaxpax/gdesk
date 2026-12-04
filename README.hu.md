@@ -52,7 +52,8 @@ API-kulcs, és OAuth-app sincs mögötte.
 
 <sub>A menüsori menü: Chat-állapot, mai és holnapi meetingek, olvasatlanok és gyorsműveletek.</sub>
 
-- **Chat-ikon** az olvasatlan chatek számával és egy színes ponttal, ami a Chat-állapotodat mutatja.
+- **Chat-ikon** az olvasatlan chatek számával és egy színes ponttal, ami a Chat-állapotodat mutatja (zöld, sárga
+  vagy piros). Akkor is működik, ha a Google angolul, és akkor is, ha magyarul mutatja a Chatet.
 - **Visszaszámlálás.** A meeting előtti utolsó fél órában az ikon mellett megjelenik a címe és a
   hátralévő idő, 5 percnél narancssárgára, 1 percnél pirosra vált. Meeting közben a még hátralévő
   időt látod, hívás közben pedig egy piros „Hívásban” jelzést.
