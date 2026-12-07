@@ -33,6 +33,8 @@ app.
 - **Conversations in separate windows.** Pop any Chat conversation out into a small floating window
   (⇧⌘O).
 - **Zoom** from 67% to 200%, optionally text only, with back, forward and reload in the toolbar.
+- **Close a Doc, Sheet or Slides file** with the ✕ button in the toolbar. Back also leaves an edited
+  document in one step, and unsaved changes ask before leaving.
 - **Chat touch-ups.** Read spaces are dimmed in the sidebar, avatars are a bit larger, and an open
   conversation stays scrolled to the newest message.
 - **Light on resources.** Only Chat loads at launch; the other tabs load the first time you open

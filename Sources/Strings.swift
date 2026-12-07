@@ -68,6 +68,11 @@ enum L {
     static var textSize: String { t("Text Size", "Betűméret") }
     static var actualSize: String { t("Actual Size", "Eredeti méret") }
     static var back: String { t("Back", "Vissza") }
+    static var closeDocument: String { t("Close Document", "Dokumentum bezárása") }
+    static var leavePage: String { t("Leave this page?", "Elhagyod az oldalt?") }
+    static var leavePageInfo: String { t("Changes you made may not be saved.", "Lehet, hogy a módosítások még nincsenek elmentve.") }
+    static var leave: String { t("Leave", "Kilépés") }
+    static var stay: String { t("Stay", "Maradok") }
     static var forward: String { t("Forward", "Előre") }
     static var separateWindow: String { t("Meet in Separate Window", "Meet külön ablakban") }
     static var miniWindow: String { t("Mini Window", "Mini ablak") }

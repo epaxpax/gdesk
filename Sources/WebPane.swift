@@ -581,6 +581,30 @@ final class WebPane: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessa
         decisionHandler(origin.host.lowercased() == "meet.google.com" ? 1 : 0)
     }
 
+    var isInDocument: Bool { webView.url.flatMap(Self.documentKey) != nil }
+
+    func goBack() {
+        guard let target = documentExit() else { webView.goBack(); return }
+        webView.go(to: target)
+    }
+
+    func closeDocument() {
+        guard isInDocument else { return }
+        if let target = documentExit() { webView.go(to: target) } else { loadHome() }
+    }
+
+    private func documentExit() -> WKBackForwardListItem? {
+        guard let doc = webView.url.flatMap(Self.documentKey) else { return nil }
+        return webView.backForwardList.backList.last { Self.documentKey($0.url) != doc }
+    }
+
+    private static func documentKey(_ url: URL) -> String? {
+        guard url.host == "docs.google.com" else { return nil }
+        let parts = url.pathComponents
+        guard let i = parts.firstIndex(of: "d"), i + 1 < parts.count else { return nil }
+        return parts[i + 1]
+    }
+
     // MARK: Dialogs
 
     func webView(_ webView: WKWebView, runJavaScriptAlertPanelWithMessage message: String,
@@ -597,6 +621,17 @@ final class WebPane: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessa
         alert.messageText = message
         alert.addButton(withTitle: L.alertOK)
         alert.addButton(withTitle: L.cancel)
+        completionHandler(alert.runModal() == .alertFirstButtonReturn)
+    }
+
+    @objc(_webView:runBeforeUnloadConfirmPanelWithMessage:initiatedByFrame:completionHandler:)
+    func webView(_ webView: WKWebView, runBeforeUnloadConfirmPanelWithMessage message: String,
+                 initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping (Bool) -> Void) {
+        let alert = NSAlert()
+        alert.messageText = L.leavePage
+        alert.informativeText = L.leavePageInfo
+        alert.addButton(withTitle: L.leave)
+        alert.addButton(withTitle: L.stay)
         completionHandler(alert.runModal() == .alertFirstButtonReturn)
     }
 

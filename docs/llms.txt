@@ -5,7 +5,7 @@
 > menu-bar item shows the next meeting, a countdown and unread chats, messages
 > arrive as native macOS notifications, and calls float in a small panel.
 > Built with Swift, AppKit and WKWebView: no Electron, no Google API key, no
-> OAuth app. Current version 0.4.7.
+> OAuth app. Current version 0.4.8.
 
 ## Key facts
 - Name: GDesk
