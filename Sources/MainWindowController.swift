@@ -1,7 +1,7 @@
 import AppKit
 import WebKit
 
-final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDelegate {
+final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDelegate, NSToolbarItemValidation {
     private var panes: [Service: WebPane] = [:]
     private var buttons: [Service: SidebarButton] = [:]
     private let container = NSView()
@@ -519,7 +519,7 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
         zoomControl?.setLabel("\(Int((currentZoom * 100).rounded()))%", forSegment: 1)
     }
     var currentZoom: CGFloat { panes[current]?.zoom ?? 1 }
-    func goBack() { panes[current]?.webView.goBack() }
+    func goBack() { panes[current]?.goBack() }
     func goForward() { panes[current]?.webView.goForward() }
 
     // MARK: Toolbar
@@ -527,11 +527,12 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
     private static let backItem = NSToolbarItem.Identifier("back")
     private static let forwardItem = NSToolbarItem.Identifier("forward")
     private static let reloadItem = NSToolbarItem.Identifier("reload")
+    private static let closeDocItem = NSToolbarItem.Identifier("closeDocument")
     private static let zoomItem = NSToolbarItem.Identifier("zoom")
     private var zoomControl: NSSegmentedControl?
 
     func toolbarDefaultItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] {
-        [.sidebarTrackingSeparator, Self.backItem, Self.forwardItem, .flexibleSpace, Self.zoomItem, Self.reloadItem]
+        [.sidebarTrackingSeparator, Self.backItem, Self.forwardItem, Self.closeDocItem, .flexibleSpace, Self.zoomItem, Self.reloadItem]
     }
 
     func toolbarAllowedItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] {
@@ -562,6 +563,7 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
         case Self.backItem: spec = ("chevron.left", L.back, #selector(toolbarBack))
         case Self.forwardItem: spec = ("chevron.right", L.forward, #selector(toolbarForward))
         case Self.reloadItem: spec = ("arrow.clockwise", L.reload, #selector(toolbarReload))
+        case Self.closeDocItem: spec = ("xmark", L.closeDocument, #selector(toolbarCloseDocument))
         default: return nil
         }
         let item = NSToolbarItem(itemIdentifier: id)
@@ -577,6 +579,15 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
     @objc private func toolbarBack() { goBack() }
     @objc private func toolbarForward() { goForward() }
     @objc private func toolbarReload() { reloadCurrent() }
+    @objc private func toolbarCloseDocument() { panes[current]?.closeDocument() }
+
+    func validateToolbarItem(_ item: NSToolbarItem) -> Bool {
+        let inDoc = panes[current]?.isInDocument ?? false
+        if item.itemIdentifier == Self.backItem {
+            window?.toolbar?.items.first { $0.itemIdentifier == Self.closeDocItem }?.isHidden = !inDoc
+        }
+        return item.itemIdentifier == Self.closeDocItem ? inDoc : true
+    }
     @objc private func toolbarZoom(_ sender: NSSegmentedControl) { zoom([-1, 0, 1][sender.selectedSegment]) }
 
     // MARK: WebPaneRouter

@@ -34,6 +34,8 @@ API-kulcs, és OAuth-app sincs mögötte.
 - **Beszélgetés külön ablakban.** Bármelyik Chat-beszélgetés kivehető egy kis lebegő ablakba (⇧⌘O).
 - **Nagyítás** 67 és 200% között, igény szerint csak a szövegre, az eszköztáron vissza, előre és
   újratöltés gombbal.
+- **Doc, Sheet vagy Slides bezárása** az eszköztár ✕ gombjával. A Vissza egy lépésben kilép a
+  szerkesztett dokumentumból is, mentetlen változásnál pedig előbb rákérdez.
 - **Apró Chat-finomítások.** Az elolvasott terek halványabbak az oldalsávon, a profilképek kicsit
   nagyobbak, a nyitott beszélgetés pedig a legfrissebb üzenetnél marad.
 - **Takarékos.** Induláskor csak a Chat töltődik be, a többi fül az első megnyitáskor. A háttérben
