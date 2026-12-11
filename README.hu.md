@@ -38,6 +38,9 @@ API-kulcs, és OAuth-app sincs mögötte.
   szerkesztett dokumentumból is, mentetlen változásnál pedig előbb rákérdez.
 - **Apró Chat-finomítások.** Az elolvasott terek halványabbak az oldalsávon, a profilképek kicsit
   nagyobbak, a nyitott beszélgetés pedig a legfrissebb üzenetnél marad.
+- **A Chat alvás után újracsatlakozik.** Ha a Mac felébred, a Chat és a kiugrott beszélgetések
+  újratöltődnek, amint van hálózat, így nem ragad be a „Csatlakozni próbálunk” sáv. Hívás közben
+  és félbehagyott gépelésnél kimarad.
 - **Takarékos.** Induláskor csak a Chat töltődik be, a többi fül az első megnyitáskor. A háttérben
   álló füleket egy idő után elaltatja (a Meetet hamarabb, a Chatet soha), memóriaszűkében pedig még
   hamarabb. Azt a fület, ahol elküldetlen piszkozat vagy futó feltöltés van, nem bántja.

@@ -178,6 +178,13 @@ final class WebPane: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessa
         webView.load(URLRequest(url: url))
     }
 
+    func reloadAfterWake() {
+        guard webView.url != nil, !isAdopted else { return loadHome() }
+        loadedAt = Date()
+        baselineMB = nil
+        webView.reload()
+    }
+
     func hibernate() {
         Self.log.notice("hibernate \(self.service.title, privacy: .public)")
         isLoaded = false
