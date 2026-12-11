@@ -35,6 +35,10 @@ final class ChatPopout: NSPanel, WKNavigationDelegate, WKUIDelegate {
         webView.load(URLRequest(url: URL(string: "https://chat.google.com/u/0/app/chat/\(conversationID)")!))
     }
 
+    func reloadAfterWake() {
+        webView.reload()
+    }
+
     override func close() {
         webView.stopLoading()
         webView.navigationDelegate = nil

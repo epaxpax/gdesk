@@ -1,5 +1,6 @@
 import AppKit
 import WebKit
+import Network
 
 final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDelegate, NSToolbarItemValidation {
     private var panes: [Service: WebPane] = [:]
@@ -49,6 +50,7 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
     private static let recycleGrowthMB = 600
     private static let recycleAfter: TimeInterval = 1800
     private var inactiveSince: Date?
+    private var sleptAt: Date?
     let mailFeed = MailFeed()
     private var feedUnread = 0
     private static let hibernateAfter: TimeInterval = 600
@@ -121,6 +123,8 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
         memoryPressure = pressure
         NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(didWake),
                                                           name: NSWorkspace.didWakeNotification, object: nil)
+        NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(willSleep),
+                                                          name: NSWorkspace.willSleepNotification, object: nil)
         NotificationCenter.default.addObserver(forName: NSApplication.didResignActiveNotification, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated {
                 self?.inactiveSince = Date()
@@ -141,9 +145,46 @@ final class MainWindowController: NSWindowController, WebPaneRouter, NSToolbarDe
         if meetCall && current == .meet { moveMeetToMini() }
     }
 
+    @objc private func willSleep() {
+        sleptAt = Date()
+    }
+
     @objc private func didWake() {
         DispatchQueue.main.asyncAfter(deadline: .now() + 5) { [weak self] in self?.mailFeed.refresh() }
         DispatchQueue.main.asyncAfter(deadline: .now() + 30) { [weak self] in self?.checkChatHealth() }
+        guard let slept = sleptAt, Date().timeIntervalSince(slept) > 120 else { return }
+        sleptAt = nil
+        Self.whenOnline(timeout: 60) { [weak self] in
+            DispatchQueue.main.asyncAfter(deadline: .now() + 3) { self?.reloadChatAfterWake() }
+        }
+    }
+
+    private static func whenOnline(timeout: TimeInterval, _ action: @escaping @MainActor () -> Void) {
+        let monitor = NWPathMonitor()
+        var fired = false
+        let fire: @MainActor () -> Void = {
+            guard !fired else { return }
+            fired = true
+            monitor.cancel()
+            action()
+        }
+        monitor.pathUpdateHandler = { path in
+            guard path.status == .satisfied else { return }
+            DispatchQueue.main.async { MainActor.assumeIsolated { fire() } }
+        }
+        monitor.start(queue: .main)
+        DispatchQueue.main.asyncAfter(deadline: .now() + timeout) { MainActor.assumeIsolated { fire() } }
+    }
+
+    private func reloadChatAfterWake() {
+        guard !inCall else { return }
+        for popout in popouts.values { popout.reloadAfterWake() }
+        guard let chat = panes[.chat], chat.isLoaded else { return }
+        chat.hasUnsavedWork { [weak self] busy in
+            guard !busy, let self, !self.inCall else { return }
+            WebPane.log.notice("reload chat after wake")
+            chat.reloadAfterWake()
+        }
     }
 
     private func hibernateIdle() {

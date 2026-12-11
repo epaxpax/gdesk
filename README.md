@@ -37,6 +37,9 @@ app.
   document in one step, and unsaved changes ask before leaving.
 - **Chat touch-ups.** Read spaces are dimmed in the sidebar, avatars are a bit larger, and an open
   conversation stays scrolled to the newest message.
+- **Chat reconnects after sleep.** When the Mac wakes up, Chat and the popped-out chats reload once
+  the network is back, so the "Trying to connect" banner does not stick. Skipped during a call or
+  while you are typing.
 - **Light on resources.** Only Chat loads at launch; the other tabs load the first time you open
   them. Hidden tabs are put to sleep after a while (Meet sooner, Chat never), and more aggressively
   when macOS reports memory pressure. Tabs with an unsent draft or a running upload are left alone.
